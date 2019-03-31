@@ -1,0 +1,45 @@
+{
+  "name": "otwint-dashboard",
+  "version": "2.2.3",
+  "description": "OTwint Dashboard Progressive Web Application",
+  "scripts": {
+    "start": "pawjs --no-cache --env=development start",
+    "build": "pawjs --no-cache --config=./prod-pawconfig.json --env=production build",
+    "build:demo": "pawjs --no-cache --config=./demo-pawconfig.json --env=production build",
+    "lint": "pawjs lint",
+    "test": "pawjs --no-cache test",
+    "snyk-protect": "snyk protect",
+    "prepare": "npm run snyk-protect"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@pawjs/image-optimizer": "^2.2.0-beta.0",
+    "@pawjs/pawjs": "^2.4.0-beta.0",
+    "@pawjs/sass": "^2.2.0-beta.0",
+    "@pawjs/srcset": "^2.1.0-beta.0",
+    "@types/react": "^16.8.10",
+    "@types/react-dom": "^16.8.3",
+    "bulma": "^0.7.4",
+    "cloudinary": "^1.14.0",
+    "cors": "^2.8.5",
+    "d3": "^5.9.2",
+    "elasticsearch": "^15.4.1",
+    "eslint-import-resolver-webpack": "^0.11.0",
+    "firebase": "^5.9.1",
+    "fork-ts-checker-webpack-plugin": "^1.0.1",
+    "prop-types": "^15.7.2",
+    "react": "^16.8.5",
+    "react-css-grid": "^2.0.0-0",
+    "react-d3-graph": "^2.0.1",
+    "react-dom": "^16.8.6",
+    "react-grid-layout": "^0.16.6",
+    "react-router-config": "^5.0.0",
+    "react-router-dom": "^4.3.1",
+    "snyk": "^1.143.1",
+    "universal-fetch": "^1.0.0"
+  },
+  "snyk": false,
+  "devDependencies": {
+    "webpack-bundle-analyzer": "^3.1.0"
+  }
+}
