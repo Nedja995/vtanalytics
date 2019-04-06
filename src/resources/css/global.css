@@ -3,6 +3,10 @@
   color: #fff;
 }
 
+.container-full {
+  
+}
+
 @keyframes blink {
   0% { opacity: 0.7; }
   40% { opacity: 0.9; }

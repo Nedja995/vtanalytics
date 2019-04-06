@@ -3,53 +3,10 @@ import React from 'react';
 import { Client } from 'elasticsearch';
 import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
-// import { EXDEV } from 'constants';
-import { withFirebase } from './Firebase';
-// import firebase from 'firebase/firebase';
-import GuestLayout from './guest-layout';
-
-
-// const config = {
-//   apiKey: process.env.FIREBASE_API_KEY,
-//   authDomain: process.env.FIREBASE_AUTH_DOMAIN,
-//   databaseURL: process.env.FIREBASE_DATABASE_URL,
-//   projectId: process.env.FIREBASE_PROJECT_ID,
-//   storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
-//   messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
-// };
-
-const Card = (props) => {
-  const { title, description, link } = props;
-  return (
-    <div className="card">
-      <header className="card-header">
-        <p className="card-header-title">
-          {title}
-        </p>
-      </header>
-      <div className="card-content">
-        <div className="content">
-          {description}
-          {' '}
-          {!!link.length && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noreferrer noopener nofollow"
-          >
-                Read more
-          </a>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-Card.propTypes = {
-  title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  link: PropTypes.string.isRequired,
-};
+import { withFirebase } from '../Firebase';
+import GuestLayout from '../guest-layout';
+// import BarChart from '../viz/BarChart';
+import Card from './Card';
 
 class Dashboards extends React.Component {
   constructor(props) {
@@ -58,6 +15,9 @@ class Dashboards extends React.Component {
       count: 0,
       client: null,
       projects: [],
+      // data: [12, 5, 6, 6, 9, 10],
+      // width: 500,
+      // height: 300,
     };
   }
 
@@ -107,13 +67,15 @@ class Dashboards extends React.Component {
   }
 
   fetchProjects() {
-    console.log(this.props);
-    // const fb = firebase.initializeApp(config);
-    // const projectsRef = fb.db.ref('Projects/');
-    // projectsRef.on('value', (snapshot) => {
-    //   const projs = snapshot.val();
-    //   console.log(projs);
-    // });
+    const { firebase } = this.props;
+
+    const projectsRef = firebase.db.ref('Projects/');
+    projectsRef.on('value', (snapshot) => {
+      const projects = snapshot.val();
+      projects.forEach((element) => { element.key = element.name; });
+      console.log(projects);
+      this.setState({ projects });
+    });
   }
 
   connect() {
@@ -136,10 +98,10 @@ class Dashboards extends React.Component {
 
   render() {
     const {
-      count,
-      min_date,
-      max_date,
       projects,
+      data,
+      width,
+      height,
     } = this.state;
     return (
       <GuestLayout>
@@ -148,11 +110,18 @@ class Dashboards extends React.Component {
             <h4 className="title is-4">
           Dashboards
             </h4>
+            {/* <BarChart data={data} width={width} height={height} /> */}
             <Grid
               width={320}
               gap={24}
             >
-              {projects.map(item => Card(item))}
+              {projects.map(item => (
+                <Card
+                  key={item.key}
+                  name={item.name}
+                  description={item.description}
+                />
+              ))}
             </Grid>
           </div>
         </section>
@@ -160,4 +129,8 @@ class Dashboards extends React.Component {
     );
   }
 }
+Dashboards.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types
+  firebase: PropTypes.object.isRequired,
+};
 export default withFirebase(Dashboards);

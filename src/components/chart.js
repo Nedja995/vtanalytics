@@ -5,12 +5,17 @@
 import React from 'react';
 import { Graph } from 'react-d3-graph';
 import GuestLayout from './guest-layout';
+import BarChart from './viz/BarChart';
 
 // graph payload (with minimalist structure)
 const data = {
   nodes: [{ id: 'Harry' }, { id: 'Sally' }, { id: 'Alice' }],
   links: [{ source: 'Harry', target: 'Sally' }, { source: 'Harry', target: 'Alice' }],
 };
+const dataBar = [{
+  label: 'somethingA',
+  values: [{ x: 'SomethingA', y: 10 }, { x: 'SomethingB', y: 4 }, { x: 'SomethingC', y: 3 }],
+}];
 // the graph configuration, you only need to pass down properties
 // that you want to override, otherwise default ones will be used
 const myConfig = {
@@ -67,6 +72,18 @@ export default () => (
             onMouseOverLink={onMouseOverLink}
             onMouseOutLink={onMouseOutLink}
           />
+          <Graph
+            id="graph-id2" // id is mandatory, if no id is defined rd3g will throw an error
+            data={data}
+            config={myConfig}
+            onClickNode={onClickNode}
+            onClickLink={onClickLink}
+            onMouseOverNode={onMouseOverNode}
+            onMouseOutNode={onMouseOutNode}
+            onMouseOverLink={onMouseOverLink}
+            onMouseOutLink={onMouseOutLink}
+          />
+          {/* <BarChart data={[12, 5, 6, 6, 9, 10]} width={500} height={300} /> */}
         </div>
       </div>
     </div>

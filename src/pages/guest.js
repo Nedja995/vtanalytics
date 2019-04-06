@@ -20,7 +20,7 @@ export default [
   {
     path: '/dashboards',
     exact: true,
-    component: () => import('../components/dashboards'),
+    component: () => import('../components/Dashboards'),
     seo: {
       title: 'Dashboards | VTAnalytics',
       description: 'Be a part of larger family. Get involved with us and support our project ReactPWA',
@@ -33,6 +33,15 @@ export default [
     seo: {
       title: 'Chart | VTAnalytics',
       description: 'Be a part of larger family. Get involved with us and support our project ReactPWA',
+    },
+  },
+  {
+    path: '/project',
+    exact: true,
+    component: () => import('../components/ProjectView'),
+    seo: {
+      title: 'Project | VTAnalytics',
+      description: '',
     },
   },
 ];
