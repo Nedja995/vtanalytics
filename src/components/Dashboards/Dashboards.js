@@ -12,12 +12,8 @@ class Dashboards extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      count: 0,
       client: null,
       projects: [],
-      // data: [12, 5, 6, 6, 9, 10],
-      // width: 500,
-      // height: 300,
     };
   }
 

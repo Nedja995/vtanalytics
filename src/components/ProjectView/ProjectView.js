@@ -4,6 +4,7 @@ import { WidthProvider, Responsive } from 'react-grid-layout';
 import GuestLayout from '../guest-layout';
 import VizPlaceholder from '../VizPlaceholder';
 import BarChart from '../viz/BarChart';
+import BarChartUsers from '../viz/BarChartUsers';
 
 function getFromLS(key) {
   let ls = {};
@@ -31,6 +32,7 @@ function saveToLS(key, value) {
   }
 }
 
+
 class ProjectView extends React.Component {
   static defaultProps = {
     location: { state: undefined },
@@ -41,7 +43,7 @@ class ProjectView extends React.Component {
     this.state = {
       layouts: JSON.parse(JSON.stringify(originalLayouts)),
     };
-    console.log(this.props);
+    // console.log(this.props);
   }
 
 
@@ -51,7 +53,7 @@ class ProjectView extends React.Component {
   }
 
   handleHover = (...args) => {
-    console.log(args);
+    // console.log(args);
   };
 
   resetLayout() {
@@ -96,7 +98,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <BarChart data={[12, 5, 6, 6, 9, 10]} />
+                <BarChartUsers />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
               <VizPlaceholder

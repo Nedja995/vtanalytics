@@ -131,7 +131,7 @@ class BarChart extends Component {
 
   onResize = (width, height) => {
     // height = this.container.getBoundingClientRect().height;
-    console.log(`On resize ${width}x${height}`);
+    // console.log(`On resize ${width}x${height}`);
     this.setState({
       width,
       height,
@@ -150,8 +150,7 @@ class BarChart extends Component {
       width,
       height,
     } = this.state;
-    console.log(`barchart: ${width}x${height}`);
-    // spec.height = height;
+
     return (
       <div
         id={`#${this.props.id}`}
