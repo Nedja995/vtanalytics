@@ -24,7 +24,7 @@ const spec = {
       "type": "linear",
       "domain": {
         "data": "table",
-        "field": "amount",
+        "field": "doc_count",
       },
       "range": "width",
       "nice": true,
@@ -34,10 +34,10 @@ const spec = {
       "type": "band",
       "domain": {
         "data": "table",
-        "field": "category",
+        "field": "key",
         "sort": {
           "op": "max",
-          "field": "amount",
+          "field": "doc_count",
           "order": "descending",
         },
       },
@@ -70,11 +70,11 @@ const spec = {
           },
           "x2": {
             "scale": "xscale",
-            "field": "amount",
+            "field": "doc_count",
           },
           "y": {
             "scale": "yscale",
-            "field": "category",
+            "field": "key",
           },
           "height": {
             "scale": "yscale",

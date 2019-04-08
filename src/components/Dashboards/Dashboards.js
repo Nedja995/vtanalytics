@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import React from 'react';
-import { Client } from 'elasticsearch';
+// import { Client } from 'elasticsearch';
 import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
 import { withFirebase } from '../Firebase';
@@ -12,7 +12,7 @@ class Dashboards extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      client: null,
+      // client: null,
       projects: [],
     };
   }
@@ -22,45 +22,46 @@ class Dashboards extends React.Component {
     // this.connect();
   }
 
-  async getDocsCount() {
-    const { client } = this.state;
-    const { count } = await client.count({
-      index: 'tweets_1od5',
-    });
-    await this.getDateRange();
-    this.setState({ count });
-  }
+  // async getDocsCount() {
+  //   const { client } = this.state;
+  //   const { count } = await client.count({
+  //     index: 'tweets_1od5',
+  //   });
+  //   await this.getDateRange();
+  //   console.log(`ES Response count: ${count}`);
+  //   this.setState({ count });
+  // }
 
-  async getDateRange() {
-    const { client } = this.state;
-    await client.search({
-      index: 'tweets_1od5',
-      body: {
-        aggs: {
-          min_date: {
-            min: {
-              field: 'date',
-              format: 'yyyy-MM-dd',
-            },
-          },
-          max_date: {
-            max: {
-              field: 'date',
-              format: 'yyyy-MM-dd',
-            },
-          },
-        },
-      },
-    }).then((resp) => {
-      console.log(resp);
-      const { aggregations } = resp;
-      const min_date = aggregations.min_date.value_as_string;
-      const max_date = aggregations.max_date.value_as_string;
-      this.setState({ min_date, max_date });
-    }, (err) => {
-      console.trace(err.message);
-    });
-  }
+  // async getDateRange() {
+  //   const { client } = this.state;
+  //   await client.search({
+  //     index: 'tweets_1od5',
+  //     body: {
+  //       aggs: {
+  //         min_date: {
+  //           min: {
+  //             field: 'date',
+  //             format: 'yyyy-MM-dd',
+  //           },
+  //         },
+  //         max_date: {
+  //           max: {
+  //             field: 'date',
+  //             format: 'yyyy-MM-dd',
+  //           },
+  //         },
+  //       },
+  //     },
+  //   }).then((resp) => {
+  //     console.log(`ES Response: ${resp}`);
+  //     const { aggregations } = resp;
+  //     const min_date = aggregations.min_date.value_as_string;
+  //     const max_date = aggregations.max_date.value_as_string;
+  //     this.setState({ min_date, max_date });
+  //   }, (err) => {
+  //     console.trace(err.message);
+  //   });
+  // }
 
   fetchProjects() {
     const { firebase } = this.props;
@@ -69,28 +70,28 @@ class Dashboards extends React.Component {
     projectsRef.on('value', (snapshot) => {
       const projects = snapshot.val();
       projects.forEach((element) => { element.key = element.name; });
-      console.log(projects);
+      // console.log(projects);
       this.setState({ projects });
     });
   }
 
-  connect() {
-    const client = new Client({
-      host: 'localhost:9200',
-      log: 'trace',
-    });
-    client.ping({
-      requestTimeout: 30000,
-    }, (error) => {
-      if (error) {
-        console.error('elasticsearch cluster is down!');
-      } else {
-        console.log('All is well');
-        // eslint-disable-next-line react/no-unused-state
-        this.setState({ client }, this.getDocsCount.bind(this));
-      }
-    });
-  }
+  // connect() {
+  //   const client = new Client({
+  //     host: 'localhost:9200',
+  //     log: 'trace',
+  //   });
+  //   client.ping({
+  //     requestTimeout: 30000,
+  //   }, (error) => {
+  //     if (error) {
+  //       console.error('elasticsearch cluster is down!');
+  //     } else {
+  //       console.log('Connected to Elasticsearch');
+  //       // eslint-disable-next-line react/no-unused-state
+  //       this.setState({ client }, this.getDocsCount.bind(this));
+  //     }
+  //   });
+  // }
 
   render() {
     const {

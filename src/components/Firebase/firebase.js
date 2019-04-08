@@ -16,9 +16,9 @@ class Firebase {
     app.initializeApp(config);
 
     /* Helper */
-    console.log('firebase');
+    // console.log('firebase');
     this.serverValue = app.database.ServerValue;
-    console.log(this.serverValue);
+    // console.log(this.serverValue);
     /* Firebase APIs */
     this.db = app.database();
     // const projectsRef = this.db.ref('Projects/');

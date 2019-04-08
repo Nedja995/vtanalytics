@@ -1,36 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { WidthProvider, Responsive } from 'react-grid-layout';
+import { Client } from 'elasticsearch';
 import GuestLayout from '../guest-layout';
 import VizPlaceholder from '../VizPlaceholder';
 import BarChart from '../viz/BarChart';
 import BarChartUsers from '../viz/BarChartUsers';
-
-function getFromLS(key) {
-  let ls = {};
-  if (global.localStorage) {
-    try {
-      ls = JSON.parse(global.localStorage.getItem('rgl-8')) || {};
-    } catch (e) {
-      /* Ignore */
-    }
-  }
-  return ls[key];
-}
-
-const ResponsiveReactGridLayout = WidthProvider(Responsive);
-const originalLayouts = getFromLS('layouts') || {};
-
-function saveToLS(key, value) {
-  if (global.localStorage) {
-    global.localStorage.setItem(
-      'rgl-8',
-      JSON.stringify({
-        [key]: value,
-      }),
-    );
-  }
-}
+import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
 
 
 class ProjectView extends React.Component {
@@ -42,16 +17,30 @@ class ProjectView extends React.Component {
     super(props);
     this.state = {
       layouts: JSON.parse(JSON.stringify(originalLayouts)),
+      client: undefined,
     };
     // console.log(this.props);
   }
 
+  componentDidMount() {
+    this.connect();
+    // this.connect();
+  }
 
   onLayoutChange(layout, layouts) {
     saveToLS('layouts', layouts);
     this.setState({ layouts });
   }
 
+  async getDocsCount() {
+    const { client } = this.state;
+    const { count } = await client.count({
+      index: 'tweets_1od5',
+    });
+    console.log(`ES Response count: ${count}`);
+  }
+
+  // eslint-disable-next-line no-unused-vars
   handleHover = (...args) => {
     // console.log(args);
   };
@@ -61,17 +50,31 @@ class ProjectView extends React.Component {
   }
 
 
+  connect() {
+    const client = new Client({
+      host: 'localhost:9200',
+      log: 'info',
+    });
+    client.ping({
+      requestTimeout: 30000,
+    }, (error) => {
+      if (error) {
+        console.error(error);
+      } else {
+        // console.log('Connected to Elasticsearch');
+        this.setState({ client });
+      }
+    });
+  }
+
   render() {
     const {
       layouts,
+      client,
     } = this.state;
     const { location } = this.props;
     const { state } = location;
-    const {
-      name,
-      description,
-    } = state;
-
+    const { name } = state;
 
     return (
       <GuestLayout>
@@ -89,7 +92,7 @@ class ProjectView extends React.Component {
               }}
               rowHeight={80}
               layouts={layouts}
-              onLayoutChange={(layout, layouts) => this.onLayoutChange(layout, layouts)
+              onLayoutChange={(layout, layoutss) => this.onLayoutChange(layout, layoutss)
           }
             >
               <VizPlaceholder
@@ -98,7 +101,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <BarChartUsers />
+                <BarChartUsers elasticsearch={client} />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
               <VizPlaceholder
@@ -141,8 +144,6 @@ class ProjectView extends React.Component {
   }
 }
 ProjectView.propTypes = {
-  // name: PropTypes.string.isRequired,
-  // description: PropTypes.string.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   location: PropTypes.object,
 };
