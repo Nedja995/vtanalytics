@@ -1,0 +1,104 @@
+import React, { Component } from 'react';
+import ReactResizeDetector from 'react-resize-detector';
+import Vega from 'react-vega';
+import PropTypes from 'prop-types';
+import spec from './spec';
+import styles from './styles.css';
+
+class WordCloud extends Component {
+  // Set default props
+  static defaultProps = {
+    width: 500,
+    height: 300,
+    field: 'hashtags',
+    elasticsearch: undefined,
+  }
+
+  constructor(props) {
+    super(props);
+    this.state = {
+      width: props.width,
+      height: props.height,
+      data: [
+        { key: '1548975600000', doc_count: 28 },
+      ],
+    };
+  }
+
+  componentDidUpdate(prevProps) {
+    const { elasticsearch } = this.props;
+    // Typical usage (don't forget to compare props):
+    // eslint-disable-next-line react/prop-types
+    // eslint-disable-next-line react/destructuring-assignment
+    if (elasticsearch !== prevProps.elasticsearch) {
+      this.fetchData();
+    }
+  }
+
+  onResize = (width, height) => {
+    this.setState({
+      width,
+      height,
+    });
+  }
+
+  async fetchData() {
+    const {
+      elasticsearch,
+      field,
+    } = this.props;
+    await elasticsearch.search({
+      index: 'tweets_1od5',
+      body: {
+        aggs: {
+          words: {
+            terms: {
+              field,
+              size: 30,
+              order: {
+                _count: 'desc',
+              },
+            },
+          },
+        },
+      },
+    }).then((resp) => {
+      // console.log(resp);
+      const { buckets } = resp.aggregations.words;
+      this.setState({ data: buckets });
+    }, (err) => {
+      console.trace(err.message);
+    });
+  }
+
+  render() {
+    const {
+      width,
+      height,
+      data,
+    } = this.state;
+
+    return (
+      <div
+        className={`${styles.max}`}
+      >
+        <Vega
+          spec={spec}
+          width={width}
+          height={height}
+          data={{ table: data }}
+        />
+        <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
+      </div>
+    );
+  }
+}
+WordCloud.propTypes = {
+  width: PropTypes.number,
+  height: PropTypes.number,
+  field: PropTypes.string,
+  // eslint-disable-next-line react/forbid-prop-types
+  elasticsearch: PropTypes.object,
+};
+
+export default WordCloud;

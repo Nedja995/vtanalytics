@@ -61,13 +61,14 @@ class BarChartUsers extends Component {
           users: {
             terms: {
               field: 'username',
+              size: 30,
             },
           },
         },
       },
     }).then((resp) => {
       const { buckets } = resp.aggregations.users;
-      console.log(buckets);
+      // console.log(buckets);
       this.setState({ data: buckets });
     }, (err) => {
       console.trace(err.message);

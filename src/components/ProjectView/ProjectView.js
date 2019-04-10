@@ -5,6 +5,8 @@ import GuestLayout from '../guest-layout';
 import VizPlaceholder from '../VizPlaceholder';
 import BarChart from '../viz/BarChart';
 import BarChartUsers from '../viz/BarChartUsers';
+import LineChartActivity from '../viz/LineChartActivity';
+import WordCloud from '../viz/WordCloud';
 import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
 
 
@@ -110,7 +112,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <BarChart data={[12, 5, 6, 6, 9, 10]} />
+                <LineChartActivity elasticsearch={client} />
               </VizPlaceholder>
               <VizPlaceholder
                 key="3"
@@ -118,7 +120,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <BarChart data={[12, 5, 6, 6, 9, 10]} />
+                <WordCloud elasticsearch={client} />
               </VizPlaceholder>
               <VizPlaceholder
                 key="41"
@@ -126,7 +128,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <BarChart data={[12, 5, 6, 6, 9, 10]} />
+                <WordCloud elasticsearch={client} field="tweet" />
               </VizPlaceholder>
               <VizPlaceholder
                 key="5"
