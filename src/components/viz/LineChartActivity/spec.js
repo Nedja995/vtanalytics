@@ -1,3 +1,4 @@
+/* eslint-disable comma-dangle */
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const spec = {
@@ -8,7 +9,7 @@ const spec = {
   "autosize": {
     "type": "fit",
     "contains": "padding",
-    "resize": true,
+    "resize": true
   },
   "signals": [],
   "data": [
@@ -18,10 +19,10 @@ const spec = {
         "type": "json",
         "parse": {
           "key": "date",
-          "doc_count": "number",
-        },
-      },
-    },
+          "doc_count": "number"
+        }
+      }
+    }
   ],
   "scales": [
     {
@@ -31,8 +32,8 @@ const spec = {
       "range": "width",
       "domain": {
         "data": "table",
-        "field": "key",
-      },
+        "field": "key"
+      }
     },
     {
       "name": "y",
@@ -42,9 +43,9 @@ const spec = {
       "zero": true,
       "domain": {
         "data": "table",
-        "field": "doc_count",
-      },
-    },
+        "field": "doc_count"
+      }
+    }
   ],
   "axes": [
     {
@@ -56,45 +57,67 @@ const spec = {
         "labels": {
           "update": {
             "angle": {
-              "value": 90,
+              "value": 90
             },
             "align": {
-              "value": "left",
+              "value": "left"
             },
             "baseline": {
-              "value": "middle",
-            },
-          },
-        },
-      },
+              "value": "middle"
+            }
+          }
+        }
+      }
     },
     {
       "orient": "left",
-      "scale": "y",
-    },
+      "scale": "y"
+    }
   ],
   "marks": [
     {
       "type": "line",
       "from": {
-        "data": "table",
+        "data": "table"
       },
       "encode": {
         "enter": {
           "x": {
             "scale": "x",
-            "field": "key",
+            "field": "key"
           },
           "y": {
             "scale": "y",
-            "field": "doc_count",
+            "field": "doc_count"
           },
           "strokeWidth": {
-            "value": 2,
-          },
-        },
-      },
+            "value": 2
+          }
+        }
+      }
     },
-  ],
+    {
+      "type": "line",
+      "from": {
+        "data": "table"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "key"
+          },
+          "y": {
+            "scale": "y",
+            "field": "users.value"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "stroke": { "value": "#E41414" }
+        }
+      }
+    }
+  ]
 };
 export default spec;

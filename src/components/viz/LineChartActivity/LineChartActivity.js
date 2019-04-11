@@ -19,7 +19,7 @@ class LineChartActivity extends Component {
       width: props.width,
       height: props.height,
       data: [
-        { key: '1548975600000', doc_count: 28 },
+        { key: '1548975600000', doc_count: 28, users: { value: 45 } },
       ],
     };
   }
@@ -57,11 +57,18 @@ class LineChartActivity extends Component {
               time_zone: 'Europe/Berlin',
               min_doc_count: 1,
             },
+            aggs: {
+              users: {
+                cardinality: {
+                  field: 'username',
+                },
+              },
+            },
           },
         },
       },
     }).then((resp) => {
-      // console.log(resp);
+      console.log(resp);
       const { buckets } = resp.aggregations.tweets;
       this.setState({ data: buckets });
     }, (err) => {
