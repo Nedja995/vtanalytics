@@ -3,12 +3,27 @@
   "width": 400,
   "height": 400,
   "padding": 5,
-  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "autosize": {"type": "fit", "contains": "padding", "resize": false},
   "signals": [
     {
       "name": "k",
       "value": 20,
       "bind": {"input": "range", "min": 10, "max": 50, "step": 1}
+    },
+     {
+      "name": "tooltip",
+      "value": {},
+      "on": [
+        {"events": "rect:mouseover", "update": "datum"},
+        {"events": "rect:mouseout",  "update": "{}"}
+      ]
+    },
+    {
+      name: "click",
+      value: {},
+      on: [
+        { events: "rect:click", update: "datum" }
+      ]
     }
   ],
   "data": [
@@ -91,6 +106,26 @@
           "x2": {"scale": "xscale", "field": "doc_count"},
           "y": {"scale": "yscale", "field": "key"},
           "height": {"scale": "yscale", "band": 1}
+          
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "align": {"value": "center"},
+          "baseline": {"value": "bottom"},
+          "fill": {"value": "#333"}
+        },
+        "update": {
+          "x": {"scale": "xscale", "signal": "tooltip.doc_count", "band": 1},
+          "y": {"scale": "yscale", "signal": "tooltip.key", "offset": -2},
+          "text": {"signal": "tooltip.doc_count"},
+          "fillOpacity": [
+            {"test": "datum === tooltip", "value": 0},
+            {"value": 1}
+          ]
         }
       }
     }

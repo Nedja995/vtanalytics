@@ -41,6 +41,10 @@ class BarChartUsers extends Component {
     });
   }
 
+  onSignalClick = (...args) => {
+    console.log(args);
+  }
+
   async fetchData() {
     const {
       elasticsearch,
@@ -86,6 +90,7 @@ class BarChartUsers extends Component {
           width={width}
           height={height - buttomMargin}
           data={{ table: data }}
+          onSignalClick={this.onSignalClick}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>

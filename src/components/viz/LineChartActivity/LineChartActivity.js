@@ -68,7 +68,7 @@ class LineChartActivity extends Component {
         },
       },
     }).then((resp) => {
-      console.log(resp);
+      // console.log(resp);
       const { buckets } = resp.aggregations.tweets;
       this.setState({ data: buckets });
     }, (err) => {

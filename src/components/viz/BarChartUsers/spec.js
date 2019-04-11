@@ -5,15 +5,30 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 400,
   "height": 400,
-  "padding": 8,
-  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "padding": 5,
+  "autosize": { "type": "fit", "contains": "padding", "resize": false },
   "signals": [
     {
-      "name": "count",
+      "name": "k",
       "value": 20,
       "bind": {
-        "input": "range", "min": 5, "max": 50, "step": 1
+        "input": "range", "min": 10, "max": 50, "step": 1
       }
+    },
+    {
+      "name": "tooltip",
+      "value": {},
+      "on": [
+        { "events": "rect:mouseover", "update": "datum" },
+        { "events": "rect:mouseout", "update": "{}" }
+      ]
+    },
+    {
+      "name": "click",
+      "value": {},
+      "on": [
+        { "events": "rect:click", "update": "datum" }
+      ]
     }
   ],
   "data": [
@@ -26,7 +41,7 @@ const spec = {
           "ops": ["row_number"],
           "as": ["rank"]
         },
-        { "type": "filter", "expr": "datum.rank <= count" }
+        { "type": "filter", "expr": "datum.rank <= k" }
       ]
     }
   ],
@@ -64,6 +79,27 @@ const spec = {
           "x2": { "scale": "xscale", "field": "doc_count" },
           "y": { "scale": "yscale", "field": "key" },
           "height": { "scale": "yscale", "band": 1 }
+
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+
+        },
+        "update": {
+          "align": { "value": "center" },
+          "baseline": { "value": "bottom" },
+          "fill": { "value": "#333" },
+          "x": { "scale": "xscale", "signal": "tooltip.doc_count", "band": 1 },
+          "y": { "scale": "yscale", "signal": "tooltip.key", "offset": -2 },
+          "text": { "signal": "tooltip.doc_count" },
+          "fillOpacity": [
+            { "test": "datum === tooltip", "value": 0 },
+            { "value": 1 }
+          ]
         }
       }
     }
