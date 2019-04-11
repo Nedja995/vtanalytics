@@ -21,6 +21,7 @@ class ProjectView extends React.Component {
     this.state = {
       layouts: JSON.parse(JSON.stringify(originalLayouts)),
       client: undefined,
+      filterUsername: undefined,
     };
     // console.log(this.props);
   }
@@ -44,8 +45,12 @@ class ProjectView extends React.Component {
   }
 
   // eslint-disable-next-line no-unused-vars
-  handleHover = (...args) => {
+  onFilterUsername = (...args) => {
     // console.log(args);
+    if ('key' in args[1]) {
+      console.log(`Filter username ${args[1].key}`);
+      this.setState({ filterUsername: args[1].key });
+    }
   };
 
   resetLayout() {
@@ -74,6 +79,7 @@ class ProjectView extends React.Component {
     const {
       layouts,
       client,
+      filterUsername,
     } = this.state;
     const {
       name,
@@ -107,7 +113,12 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <BarChartUsers elasticsearch={client} index={index} />
+                <BarChartUsers
+                  elasticsearch={client}
+                  index={index}
+                  onFilter={this.onFilterUsername}
+                  filterUsername={filterUsername}
+                />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
               <VizPlaceholder
@@ -116,7 +127,11 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <LineChartActivity elasticsearch={client} index={index} />
+                <LineChartActivity
+                  elasticsearch={client}
+                  index={index}
+                  filterUsername={filterUsername}
+                />
               </VizPlaceholder>
               <VizPlaceholder
                 key="3"
@@ -124,7 +139,11 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <WordCloud elasticsearch={client} index={index} />
+                <WordCloud
+                  elasticsearch={client}
+                  index={index}
+                  filterUsername={filterUsername}
+                />
               </VizPlaceholder>
               <VizPlaceholder
                 key="41"
@@ -132,7 +151,12 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <WordCloud elasticsearch={client} index={index} field="tweet" />
+                <WordCloud
+                  elasticsearch={client}
+                  index={index}
+                  field="tweet"
+                  filterUsername={filterUsername}
+                />
               </VizPlaceholder>
               <VizPlaceholder
                 key="5"
@@ -140,7 +164,11 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 8, minW: 2, minH: 3,
                 }}
               >
-                <PieChartMedias elasticsearch={client} index={index} />
+                <PieChartMedias
+                  elasticsearch={client}
+                  index={index}
+                  filterUsername={filterUsername}
+                />
               </VizPlaceholder>
             </ResponsiveReactGridLayout>
           </div>

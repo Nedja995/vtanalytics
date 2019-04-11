@@ -13,6 +13,7 @@ class PieChartMedias extends Component {
     width: 500,
     height: 300,
     elasticsearch: undefined,
+    filterUsername: undefined,
   }
 
   constructor(props) {
@@ -20,16 +21,20 @@ class PieChartMedias extends Component {
     this.state = {
       width: props.width,
       height: props.height,
-      data: [{ key: 'User neki', doc_count: 28 }],
+      data: [{ key: 'sample', doc_count: 28 }],
     };
   }
 
   componentDidUpdate(prevProps) {
-    const { elasticsearch } = this.props;
+    const {
+      elasticsearch,
+      filterUsername,
+    } = this.props;
     // Typical usage (don't forget to compare props):
     // eslint-disable-next-line react/prop-types
     // eslint-disable-next-line react/destructuring-assignment
-    if (elasticsearch !== prevProps.elasticsearch) {
+    if (elasticsearch !== prevProps.elasticsearch
+        || filterUsername !== prevProps.filterUsername) {
       this.fetchData();
     }
   }
@@ -45,8 +50,10 @@ class PieChartMedias extends Component {
     const {
       elasticsearch,
       index,
+      filterUsername,
     } = this.props;
-    await elasticsearch.search({
+    console.log(`filter username: ${filterUsername}`);
+    const query = {
       index,
       body: {
         aggs: {
@@ -66,7 +73,24 @@ class PieChartMedias extends Component {
           },
         },
       },
-    }).then((resp) => {
+    };
+    if (filterUsername !== undefined) {
+      console.log('add filter');
+      query.body.query = {
+        bool: {
+          must: [
+            {
+              match_phrase: {
+                username: {
+                  query: filterUsername,
+                },
+              },
+            },
+          ],
+        },
+      };
+    }
+    await elasticsearch.search(query).then((resp) => {
       const { buckets } = resp.aggregations.medias;
       // console.log(buckets);
       this.setState({ data: buckets });
@@ -104,6 +128,7 @@ PieChartMedias.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   index: PropTypes.string.isRequired,
+  filterUsername: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

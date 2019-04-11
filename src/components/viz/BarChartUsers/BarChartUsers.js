@@ -13,6 +13,8 @@ class BarChartUsers extends Component {
     width: 500,
     height: 300,
     elasticsearch: undefined,
+    // eslint-disable-next-line no-unused-vars
+    onFilter: (...args) => {},
   }
 
   constructor(props) {
@@ -41,9 +43,9 @@ class BarChartUsers extends Component {
     });
   }
 
-  onSignalClick = (...args) => {
-    console.log(args);
-  }
+  // onSignalClick = (...args) => {
+  //   console.log(args);
+  // }
 
   async fetchData() {
     const {
@@ -77,6 +79,9 @@ class BarChartUsers extends Component {
       height,
       data,
     } = this.state;
+    const {
+      onFilter,
+    } = this.props;
 
     return (
       <div
@@ -90,7 +95,7 @@ class BarChartUsers extends Component {
           width={width}
           height={height - buttomMargin}
           data={{ table: data }}
-          onSignalClick={this.onSignalClick}
+          onSignalClick={onFilter}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>
@@ -101,6 +106,7 @@ BarChartUsers.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   index: PropTypes.string.isRequired,
+  onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

@@ -11,6 +11,7 @@ class LineChartActivity extends Component {
     width: 500,
     height: 300,
     elasticsearch: undefined,
+    filterUsername: undefined,
   }
 
   constructor(props) {
@@ -25,11 +26,15 @@ class LineChartActivity extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    const { elasticsearch } = this.props;
+    const {
+      elasticsearch,
+      filterUsername,
+    } = this.props;
     // Typical usage (don't forget to compare props):
     // eslint-disable-next-line react/prop-types
     // eslint-disable-next-line react/destructuring-assignment
-    if (elasticsearch !== prevProps.elasticsearch) {
+    if (elasticsearch !== prevProps.elasticsearch
+      || filterUsername !== prevProps.filterUsername) {
       this.fetchData();
     }
   }
@@ -45,8 +50,9 @@ class LineChartActivity extends Component {
     const {
       elasticsearch,
       index,
+      filterUsername,
     } = this.props;
-    await elasticsearch.search({
+    const query = {
       index,
       body: {
         aggs: {
@@ -67,7 +73,23 @@ class LineChartActivity extends Component {
           },
         },
       },
-    }).then((resp) => {
+    };
+    if (filterUsername !== undefined) {
+      query.body.query = {
+        bool: {
+          must: [
+            {
+              match_phrase: {
+                username: {
+                  query: filterUsername,
+                },
+              },
+            },
+          ],
+        },
+      };
+    }
+    await elasticsearch.search(query).then((resp) => {
       // console.log(resp);
       const { buckets } = resp.aggregations.tweets;
       this.setState({ data: buckets });
@@ -102,6 +124,7 @@ LineChartActivity.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   index: PropTypes.string.isRequired,
+  filterUsername: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

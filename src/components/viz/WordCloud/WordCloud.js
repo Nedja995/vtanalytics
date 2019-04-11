@@ -12,6 +12,7 @@ class WordCloud extends Component {
     height: 300,
     field: 'hashtags',
     elasticsearch: undefined,
+    filterUsername: undefined,
   }
 
   constructor(props) {
@@ -26,11 +27,15 @@ class WordCloud extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    const { elasticsearch } = this.props;
+    const {
+      elasticsearch,
+      filterUsername,
+    } = this.props;
     // Typical usage (don't forget to compare props):
     // eslint-disable-next-line react/prop-types
     // eslint-disable-next-line react/destructuring-assignment
-    if (elasticsearch !== prevProps.elasticsearch) {
+    if (elasticsearch !== prevProps.elasticsearch
+      || filterUsername !== prevProps.filterUsername) {
       this.fetchData();
     }
   }
@@ -47,8 +52,9 @@ class WordCloud extends Component {
       elasticsearch,
       field,
       index,
+      filterUsername,
     } = this.props;
-    await elasticsearch.search({
+    const query = {
       index,
       body: {
         aggs: {
@@ -63,7 +69,23 @@ class WordCloud extends Component {
           },
         },
       },
-    }).then((resp) => {
+    };
+    if (filterUsername !== undefined) {
+      query.body.query = {
+        bool: {
+          must: [
+            {
+              match_phrase: {
+                username: {
+                  query: filterUsername,
+                },
+              },
+            },
+          ],
+        },
+      };
+    }
+    await elasticsearch.search(query).then((resp) => {
       // console.log(resp);
       const { buckets } = resp.aggregations.words;
       this.setState({ data: buckets });
@@ -99,6 +121,7 @@ WordCloud.propTypes = {
   height: PropTypes.number,
   field: PropTypes.string,
   index: PropTypes.string.isRequired,
+  filterUsername: PropTypes.string,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };
