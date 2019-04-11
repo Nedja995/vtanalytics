@@ -4,8 +4,13 @@ import Vega from 'react-vega';
 import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
+import {
+  addFilterUsername,
+  addFilterMedia,
+} from '../../../libs/data/elasticsearch';
 
-const buttomMargin = 30;
+const heightMargin = 50;
+const widthMargin = 20;
 
 class BarChartUsers extends Component {
   // Set default props
@@ -13,6 +18,8 @@ class BarChartUsers extends Component {
     width: 500,
     height: 300,
     elasticsearch: undefined,
+    filterUsername: undefined,
+    filterMedia: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => {},
   }
@@ -27,11 +34,15 @@ class BarChartUsers extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    const { elasticsearch } = this.props;
-    // Typical usage (don't forget to compare props):
-    // eslint-disable-next-line react/prop-types
-    // eslint-disable-next-line react/destructuring-assignment
-    if (elasticsearch !== prevProps.elasticsearch) {
+    const {
+      elasticsearch,
+      filterUsername,
+      filterMedia,
+    } = this.props;
+
+    if (elasticsearch !== prevProps.elasticsearch
+      || filterUsername !== prevProps.filterUsername
+      || filterMedia !== prevProps.filterMedia) {
       this.fetchData();
     }
   }
@@ -51,8 +62,10 @@ class BarChartUsers extends Component {
     const {
       elasticsearch,
       index,
+      filterUsername,
+      filterMedia,
     } = this.props;
-    await elasticsearch.search({
+    let query = {
       index,
       body: {
         aggs: {
@@ -64,7 +77,14 @@ class BarChartUsers extends Component {
           },
         },
       },
-    }).then((resp) => {
+    };
+    if (filterUsername !== undefined) {
+      query = addFilterUsername(query, filterUsername);
+    }
+    if (filterMedia !== undefined) {
+      query = addFilterMedia(query, filterMedia);
+    }
+    await elasticsearch.search(query).then((resp) => {
       const { buckets } = resp.aggregations.users;
       // console.log(buckets);
       this.setState({ data: buckets });
@@ -92,8 +112,8 @@ class BarChartUsers extends Component {
       >
         <Vega
           spec={spec}
-          width={width}
-          height={height - buttomMargin}
+          width={width - widthMargin}
+          height={height - heightMargin}
           data={{ table: data }}
           onSignalClick={onFilter}
         />
@@ -106,6 +126,8 @@ BarChartUsers.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   index: PropTypes.string.isRequired,
+  filterUsername: PropTypes.string,
+  filterMedia: PropTypes.string,
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,

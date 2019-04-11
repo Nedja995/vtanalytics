@@ -4,6 +4,10 @@ import Vega from 'react-vega';
 import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
+import {
+  addFilterUsername,
+  addFilterMedia,
+} from '../../../libs/data/elasticsearch';
 
 class WordCloud extends Component {
   // Set default props
@@ -13,6 +17,9 @@ class WordCloud extends Component {
     field: 'hashtags',
     elasticsearch: undefined,
     filterUsername: undefined,
+    filterMedia: undefined,
+    // eslint-disable-next-line no-unused-vars
+    onFilter: (...args) => {},
   }
 
   constructor(props) {
@@ -30,12 +37,12 @@ class WordCloud extends Component {
     const {
       elasticsearch,
       filterUsername,
+      filterMedia,
     } = this.props;
-    // Typical usage (don't forget to compare props):
-    // eslint-disable-next-line react/prop-types
-    // eslint-disable-next-line react/destructuring-assignment
+
     if (elasticsearch !== prevProps.elasticsearch
-      || filterUsername !== prevProps.filterUsername) {
+      || filterUsername !== prevProps.filterUsername
+      || filterMedia !== prevProps.filterMedia) {
       this.fetchData();
     }
   }
@@ -53,8 +60,9 @@ class WordCloud extends Component {
       field,
       index,
       filterUsername,
+      filterMedia,
     } = this.props;
-    const query = {
+    let query = {
       index,
       body: {
         aggs: {
@@ -71,19 +79,10 @@ class WordCloud extends Component {
       },
     };
     if (filterUsername !== undefined) {
-      query.body.query = {
-        bool: {
-          must: [
-            {
-              match_phrase: {
-                username: {
-                  query: filterUsername,
-                },
-              },
-            },
-          ],
-        },
-      };
+      query = addFilterUsername(query, filterUsername);
+    }
+    if (filterMedia !== undefined) {
+      query = addFilterMedia(query, filterMedia);
     }
     await elasticsearch.search(query).then((resp) => {
       // console.log(resp);
@@ -100,7 +99,7 @@ class WordCloud extends Component {
       height,
       data,
     } = this.state;
-
+    const { onFilter } = this.props;
     return (
       <div
         className={`${styles.max}`}
@@ -110,6 +109,7 @@ class WordCloud extends Component {
           width={width}
           height={height}
           data={{ table: data }}
+          onSignalClick={onFilter}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>
@@ -122,6 +122,8 @@ WordCloud.propTypes = {
   field: PropTypes.string,
   index: PropTypes.string.isRequired,
   filterUsername: PropTypes.string,
+  filterMedia: PropTypes.string,
+  onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

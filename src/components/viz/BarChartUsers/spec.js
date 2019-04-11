@@ -5,8 +5,10 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 400,
   "height": 400,
-  "padding": 5,
-  "autosize": { "type": "fit", "contains": "padding", "resize": false },
+  "padding": {
+    "left": 20, "top": 5, "right": 10, "bottom": 5
+  },
+  "autosize": { "type": "fit", "contains": "content", "resize": false },
   "signals": [
     {
       "name": "k",
@@ -74,6 +76,9 @@ const spec = {
       "type": "rect",
       "from": { "data": "table" },
       "encode": {
+        "enter": {
+
+        },
         "update": {
           "x": { "scale": "xscale", "value": 0 },
           "x2": { "scale": "xscale", "field": "doc_count" },

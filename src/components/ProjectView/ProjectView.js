@@ -22,6 +22,7 @@ class ProjectView extends React.Component {
       layouts: JSON.parse(JSON.stringify(originalLayouts)),
       client: undefined,
       filterUsername: undefined,
+      filterMedia: undefined,
     };
     // console.log(this.props);
   }
@@ -44,12 +45,19 @@ class ProjectView extends React.Component {
     console.log(`ES Response count: ${count}`);
   }
 
-  // eslint-disable-next-line no-unused-vars
   onFilterUsername = (...args) => {
     // console.log(args);
     if ('key' in args[1]) {
       console.log(`Filter username ${args[1].key}`);
       this.setState({ filterUsername: args[1].key });
+    }
+  };
+
+  onFilterMedia = (...args) => {
+    // console.log(args);
+    if ('key' in args[1]) {
+      // console.log(`Filter media ${args[1].key}`);
+      this.setState({ filterMedia: args[1].key });
     }
   };
 
@@ -80,6 +88,7 @@ class ProjectView extends React.Component {
       layouts,
       client,
       filterUsername,
+      filterMedia,
     } = this.state;
     const {
       name,
@@ -118,6 +127,7 @@ class ProjectView extends React.Component {
                   index={index}
                   onFilter={this.onFilterUsername}
                   filterUsername={filterUsername}
+                  filterMedia={filterMedia}
                 />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
@@ -131,6 +141,7 @@ class ProjectView extends React.Component {
                   elasticsearch={client}
                   index={index}
                   filterUsername={filterUsername}
+                  filterMedia={filterMedia}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -143,6 +154,7 @@ class ProjectView extends React.Component {
                   elasticsearch={client}
                   index={index}
                   filterUsername={filterUsername}
+                  filterMedia={filterMedia}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -156,6 +168,7 @@ class ProjectView extends React.Component {
                   index={index}
                   field="tweet"
                   filterUsername={filterUsername}
+                  filterMedia={filterMedia}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -168,6 +181,7 @@ class ProjectView extends React.Component {
                   elasticsearch={client}
                   index={index}
                   filterUsername={filterUsername}
+                  onFilter={this.onFilterMedia}
                 />
               </VizPlaceholder>
             </ResponsiveReactGridLayout>

@@ -19,10 +19,10 @@
       ]
     },
     {
-      name: "click",
-      value: {},
-      on: [
-        { events: "rect:click", update: "datum" }
+      "name": "click",
+      "value": {},
+      "on": [
+        { "events": "rect:click", "update": "datum" }
       ]
     }
   ],

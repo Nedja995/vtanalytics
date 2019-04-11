@@ -9,6 +9,13 @@ const spec = {
   "padding": 5,
   "style": "cell",
   "signals": [
+    {
+      "name": "click",
+      "value": {},
+      "on": [
+        { "events": "arc:click", "update": "datum" }
+      ]
+    }
   ],
   "data": [
     {
