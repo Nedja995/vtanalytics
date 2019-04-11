@@ -7,6 +7,7 @@ const Card = (props) => {
   const {
     // key,
     name,
+    index,
     description,
   } = props;
 
@@ -19,6 +20,7 @@ const Card = (props) => {
             state: {
               name,
               description,
+              index,
             },
           }}
           >

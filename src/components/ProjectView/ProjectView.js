@@ -74,10 +74,13 @@ class ProjectView extends React.Component {
       layouts,
       client,
     } = this.state;
-    const { location } = this.props;
-    const { state } = location;
-    const { name } = state;
-
+    const {
+      name,
+      index,
+    // eslint-disable-next-line react/destructuring-assignment
+    } = this.props.location.state;
+    console.log(`Project ${name}`);
+    console.log(this.props.location.state);
     return (
       <GuestLayout>
         <section className="m-t-lg">
@@ -103,7 +106,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <BarChartUsers elasticsearch={client} />
+                <BarChartUsers elasticsearch={client} index={index} />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
               <VizPlaceholder
@@ -112,7 +115,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 0, minW: 2, minH: 3,
                 }}
               >
-                <LineChartActivity elasticsearch={client} />
+                <LineChartActivity elasticsearch={client} index={index} />
               </VizPlaceholder>
               <VizPlaceholder
                 key="3"
@@ -120,7 +123,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 0, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <WordCloud elasticsearch={client} />
+                <WordCloud elasticsearch={client} index={index} />
               </VizPlaceholder>
               <VizPlaceholder
                 key="41"
@@ -128,7 +131,7 @@ class ProjectView extends React.Component {
                   w: 5, h: 4, x: 5, y: 4, minW: 2, minH: 3,
                 }}
               >
-                <WordCloud elasticsearch={client} field="tweet" />
+                <WordCloud elasticsearch={client} index={index} field="tweet" />
               </VizPlaceholder>
               <VizPlaceholder
                 key="5"

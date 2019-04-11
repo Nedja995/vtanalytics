@@ -46,9 +46,10 @@ class WordCloud extends Component {
     const {
       elasticsearch,
       field,
+      index,
     } = this.props;
     await elasticsearch.search({
-      index: 'tweets_1od5',
+      index,
       body: {
         aggs: {
           words: {
@@ -97,6 +98,7 @@ WordCloud.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   field: PropTypes.string,
+  index: PropTypes.string.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

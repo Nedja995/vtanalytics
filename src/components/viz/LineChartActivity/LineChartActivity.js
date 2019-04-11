@@ -42,9 +42,12 @@ class LineChartActivity extends Component {
   }
 
   async fetchData() {
-    const { elasticsearch } = this.props;
+    const {
+      elasticsearch,
+      index,
+    } = this.props;
     await elasticsearch.search({
-      index: 'tweets_1od5',
+      index,
       body: {
         aggs: {
           tweets: {
@@ -91,6 +94,7 @@ class LineChartActivity extends Component {
 LineChartActivity.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
+  index: PropTypes.string.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

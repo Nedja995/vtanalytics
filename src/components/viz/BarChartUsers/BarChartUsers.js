@@ -5,18 +5,7 @@ import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
 
-// const sampleData = {
-//   table: [
-//     { category: 'User neki', amount: 28 },
-//     { category: 'blabla', amount: 55 },
-//     { category: 'hahahah', amount: 43 },
-//     { category: 'dfdsdfds', amount: 91 },
-//     { category: '43fscdcs', amount: 81 },
-//     { category: 'hyjt', amount: 53 },
-//     { category: 'nedjaa', amount: 19 },
-//     { category: 'lolololo', amount: 87 },
-//   ],
-// };
+const buttomMargin = 30;
 
 class BarChartUsers extends Component {
   // Set default props
@@ -53,15 +42,18 @@ class BarChartUsers extends Component {
   }
 
   async fetchData() {
-    const { elasticsearch } = this.props;
+    const {
+      elasticsearch,
+      index,
+    } = this.props;
     await elasticsearch.search({
-      index: 'tweets_1od5',
+      index,
       body: {
         aggs: {
           users: {
             terms: {
               field: 'username',
-              size: 30,
+              size: 50,
             },
           },
         },
@@ -92,7 +84,7 @@ class BarChartUsers extends Component {
         <Vega
           spec={spec}
           width={width}
-          height={height}
+          height={height - buttomMargin}
           data={{ table: data }}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
@@ -103,6 +95,7 @@ class BarChartUsers extends Component {
 BarChartUsers.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
+  index: PropTypes.string.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
 };

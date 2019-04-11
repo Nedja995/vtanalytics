@@ -57,7 +57,7 @@ const spec = {
         "data": "table",
       },
       "encode": {
-        "enter": {
+        "update": {
           "text": {
             "field": "key",
           },

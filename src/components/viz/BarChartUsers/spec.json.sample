@@ -1,0 +1,98 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "width": 400,
+  "height": 400,
+  "padding": 5,
+  "autosize": {"type": "fit", "contains": "padding", "resize": true},
+  "signals": [
+    {
+      "name": "k",
+      "value": 20,
+      "bind": {"input": "range", "min": 10, "max": 50, "step": 1}
+    }
+  ],
+  "data": [
+    {
+      "name": "table",
+      "values": [
+        {"key": "STOPkrvavim", "doc_count": 281},
+        {"key": "zarkobns", "doc_count": 156},
+        {"key": "SDIS02676730", "doc_count": 105},
+        {"key": "BalkanInsight", "doc_count": 96},
+        {"key": "tamodaleko", "doc_count": 85},
+        {"key": "NovaStranka", "doc_count": 77},
+        {"key": "autonomijandnv", "doc_count": 77},
+        {"key": "OsmehSaStavom", "doc_count": 76},
+        {"key": "OnlineDanas", "doc_count": 70},
+        {"key": "scandalousladyB", "doc_count": 69},
+        {"key": "turkMen032", "doc_count": 65},
+        {"key": "1od5milionaN", "doc_count": 60},
+        {"key": "Jacic012", "doc_count": 55},
+        {"key": "StrankaNarodna", "doc_count": 54},
+        {"key": "comradehas", "doc_count": 54},
+        {"key": "juznevesti", "doc_count": 54},
+        {"key": "Goloc", "doc_count": 53},
+        {"key": "DugosevicVeljko", "doc_count": 51},
+        {"key": "GordonUsher1", "doc_count": 46},
+        {"key": "milos_agathon", "doc_count": 45},
+        {"key": "pricac_dpm", "doc_count": 45},
+        {"key": "IvanGunjic", "doc_count": 44},
+        {"key": "RadisaMilosevi1", "doc_count": 44},
+        {"key": "haarppp", "doc_count": 42},
+        {"key": "N1infoBG", "doc_count": 40},
+        {"key": "vukomand", "doc_count": 38},
+        {"key": "SRBin__", "doc_count": 37},
+        {"key": "gradjanskifront", "doc_count": 37},
+        {"key": "istinomer", "doc_count": 36},
+        {"key": "BojanaLeko", "doc_count": 32}
+      ],
+      "transform": [
+        {
+          "type": "window",
+          "sort": {"field": "doc_count", "order": "descending"},
+          "ops": ["row_number"],
+          "as": ["rank"]
+        },
+        {"type": "filter", "expr": "datum.rank <= k"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "xscale",
+      "type": "linear",
+      "domain": {"data": "table", "field": "doc_count"},
+      "range": "width",
+      "nice": true
+    },
+    {
+      "name": "yscale",
+      "type": "band",
+      "domain": {
+        "data": "table",
+        "field": "key",
+        "sort": {"op": "max", "field": "doc_count", "order": "descending"}
+      },
+      "range": "height",
+      "padding": 0.1
+    }
+  ],
+  "axes": [
+    {"orient": "bottom", "scale": "xscale"},
+    {"orient": "left", "scale": "yscale"}
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {"data": "table"},
+      "encode": {
+        "update": {
+          "x": {"scale": "xscale", "value": 0},
+          "x2": {"scale": "xscale", "field": "doc_count"},
+          "y": {"scale": "yscale", "field": "key"},
+          "height": {"scale": "yscale", "band": 1}
+        }
+      }
+    }
+  ]
+}
