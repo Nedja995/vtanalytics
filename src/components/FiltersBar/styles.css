@@ -1,0 +1,8 @@
+.row {
+    display:flex;
+    flex-direction:row;
+    background-color: blanchedalmond;
+}
+.button {
+    margin: 10px
+}

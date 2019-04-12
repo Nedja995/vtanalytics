@@ -9,7 +9,7 @@ class Firebase {
     app.initializeApp(config);
 
     /* Helper */
-    console.log('firebase');
+    // console.log('firebase');
     this.serverValue = app.database.ServerValue;
     console.log(this.serverValue);
     /* Firebase APIs */

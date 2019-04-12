@@ -10,7 +10,7 @@ export default class AppRoot extends Component {
   }
 
   componentDidMount() {
-    console.log('mount');
+    // console.log('mount');
     const firebase = new Firebase();
     this.setState({ firebase });
     // this.connect();

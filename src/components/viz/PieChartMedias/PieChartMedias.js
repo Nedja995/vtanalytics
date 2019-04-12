@@ -60,7 +60,7 @@ class PieChartMedias extends Component {
       filterUsername,
       filterMedia,
     } = this.props;
-    console.log(`filter username: ${filterUsername}`);
+    // console.log(`filter username: ${filterUsername}`);
     let query = {
       index,
       body: {

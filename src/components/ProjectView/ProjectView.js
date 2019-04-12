@@ -9,7 +9,7 @@ import LineChartActivity from '../viz/LineChartActivity';
 import WordCloud from '../viz/WordCloud';
 import PieChartMedias from '../viz/PieChartMedias';
 import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
-
+import FilterBar from '../FiltersBar';
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -21,8 +21,7 @@ class ProjectView extends React.Component {
     this.state = {
       layouts: JSON.parse(JSON.stringify(originalLayouts)),
       client: undefined,
-      filterUsername: undefined,
-      filterMedia: undefined,
+      filters: [],
     };
     // console.log(this.props);
   }
@@ -45,11 +44,30 @@ class ProjectView extends React.Component {
     console.log(`ES Response count: ${count}`);
   }
 
+  addFilter = ({ name, value }) => {
+    let { filters } = this.state;
+    if (!filters.some(e => e.name === name && e.value === value)) {
+      // filters.length = 0;
+      // ALLOW ONE MEDIA IN FILTER
+      if (name === 'media') {
+        filters = filters.filter(el => el.name !== 'media');
+      }
+      filters.push({ name, value });
+      this.setState({ filters });
+    }
+  }
+
+  removeFilter = ({ name, value }) => {
+    let { filters } = this.state;
+    filters = filters.filter(el => el.name !== name || el.value !== value);
+    this.setState({ filters });
+  }
+
   onFilterUsername = (...args) => {
     // console.log(args);
     if ('key' in args[1]) {
-      console.log(`Filter username ${args[1].key}`);
-      this.setState({ filterUsername: args[1].key });
+      // console.log(`Filter username ${args[1].key}`);
+      this.addFilter({ name: 'username', value: args[1].key });
     }
   };
 
@@ -57,9 +75,15 @@ class ProjectView extends React.Component {
     // console.log(args);
     if ('key' in args[1]) {
       // console.log(`Filter media ${args[1].key}`);
-      this.setState({ filterMedia: args[1].key });
+      this.addFilter({ name: 'media', value: args[1].key });
     }
   };
+
+  onFilterRemove = (name, value) => {
+    // console.log(`Remove filter: ${name} - ${value}`);
+    this.removeFilter({ name, value });
+    // this.setState({ filters });
+  }
 
   resetLayout() {
     this.setState({ layouts: {} });
@@ -87,8 +111,7 @@ class ProjectView extends React.Component {
     const {
       layouts,
       client,
-      filterUsername,
-      filterMedia,
+      filters,
     } = this.state;
     const {
       name,
@@ -97,6 +120,14 @@ class ProjectView extends React.Component {
     } = this.props.location.state;
     // console.log(`Project ${name}`);
     // console.log(this.props.location.state);
+    // console.log(filters);
+    let filterUsername;
+    let filterMedia;
+    const foundFilterUname = filters.find(e => e.name === 'username');
+    const foundFilterMedia = filters.find(e => e.name === 'media');
+    if (foundFilterUname !== undefined) { filterUsername = foundFilterUname.value; }
+    if (foundFilterMedia !== undefined) { filterMedia = foundFilterMedia.value; }
+
     return (
       <GuestLayout>
         <section className="m-t-lg">
@@ -105,6 +136,7 @@ class ProjectView extends React.Component {
             {' '}
             { name }
           </h4>
+          <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
             <ResponsiveReactGridLayout
               className="layout"
