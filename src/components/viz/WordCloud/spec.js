@@ -5,16 +5,22 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 600,
   "height": 400,
-  "padding": {
-    "left": 5, "top": 5, "right": 5, "bottom": 180
-  },
   "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "padding": {
+    "left": 20, "top": 10, "right": 20, "bottom": 20
+  },
   "signals": [
     {
       "name": "click",
       "value": {},
+      "on": [{ "events": "text:click", "update": "datum" }]
+    },
+    {
+      "name": "tooltip",
+      "value": {},
       "on": [
-        { "events": "text:click", "update": "datum" }
+        { "events": "text:mouseover", "update": "datum" },
+        { "events": "text:mouseout", "update": "{}" }
       ]
     }
   ],
@@ -53,7 +59,11 @@ const spec = {
           "x": { "field": "x" },
           "y": { "field": "y" },
           "fontSize": { "field": "fontSize" },
-          "fill": { "scale": "color", "field": "key" }
+          "fill": { "scale": "color", "field": "key" },
+          "fontWeight": { "value": "normal" }
+        },
+        "hover": {
+          "fontWeight": { "value": "bold" }
         }
       }
     }

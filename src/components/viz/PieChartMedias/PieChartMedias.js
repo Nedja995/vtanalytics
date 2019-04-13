@@ -12,6 +12,7 @@ import {
 } from '../../../libs/data/elasticsearch';
 
 // const buttomMargin = 30;
+const horizontalMargin = 0;
 
 class PieChartMedias extends Component {
   // Set default props
@@ -126,7 +127,7 @@ class PieChartMedias extends Component {
         <div className={`${styles.title}`}>Shared Medias</div>
         <Vega
           spec={spec}
-          width={width}
+          width={width - horizontalMargin}
           height={height}
           data={{ table: data }}
           onSignalClick={onFilter}

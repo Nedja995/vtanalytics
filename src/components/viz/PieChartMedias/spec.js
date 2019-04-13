@@ -3,11 +3,11 @@
 /* eslint-disable quote-props */
 const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "width": 400,
-  "height": 400,
-  "autosize": { "type": "fit", "contains": "content", "resize": true },
+  "width": 300,
+  "height": 300,
+  "autosize": { "type": "fit", "contains": "padding", "resize": false },
   "padding": {
-    "left": 20, "top": 5, "right": 10, "bottom": 20
+    "left": 20, "top": 10, "right": 20, "bottom": 20
   },
   "signals": [
     {
@@ -47,7 +47,8 @@ const spec = {
       "encode": {
         "enter": {
           "fill": { "scale": "color", "field": "key" },
-          "tooltip": { "signal": "datum.tooltip" }
+          "tooltip": { "signal": "datum.tooltip" },
+          "stroke": { "value": "#f00" }
         },
         "update": {
           "x": { "signal": "width / 2" },
@@ -55,9 +56,14 @@ const spec = {
           "startAngle": { "field": "startAngle" },
           "endAngle": { "field": "endAngle" },
           "outerRadius": { "signal": "width / 2" },
-          "fillOpacity": [{ "value": 1 }]
+          "fillOpacity": [{ "value": 1 }],
+          "strokeWidth": { "value": 0 }
         },
-        "hover": { "fillOpacity": [{ "value": 0.8 }] }
+        "hover": {
+          "fillOpacity": [{ "value": 0.8 }],
+          "outerRadius": { "signal": "width / 1.9" },
+          "strokeWidth": { "value": 1 }
+        }
       }
     }
   ]

@@ -8,7 +8,7 @@ const spec = {
   "padding": {
     "left": 20, "top": 5, "right": 10, "bottom": 5
   },
-  "autosize": { "type": "fit", "contains": "content", "resize": false },
+  "autosize": { "type": "fit", "contains": "padding", "resize": false },
   "signals": [
     {
       "name": "k",
