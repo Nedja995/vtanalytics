@@ -39,7 +39,8 @@
     "react-vega": "^6.0.1",
     "snyk": "^1.143.1",
     "universal-fetch": "^1.0.0",
-    "vega": "^5.3.4"
+    "vega": "^5.3.4",
+    "vega-tooltip": "^0.17.0"
   },
   "snyk": false,
   "devDependencies": {

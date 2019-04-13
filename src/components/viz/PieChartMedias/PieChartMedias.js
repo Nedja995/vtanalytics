@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import ReactResizeDetector from 'react-resize-detector';
 import Vega from 'react-vega';
+import { Handler } from 'vega-tooltip';
 import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
@@ -129,6 +130,7 @@ class PieChartMedias extends Component {
           height={height}
           data={{ table: data }}
           onSignalClick={onFilter}
+          tooltip={new Handler().call}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>

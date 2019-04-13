@@ -76,15 +76,15 @@ const spec = {
       "type": "rect",
       "from": { "data": "table" },
       "encode": {
-        "enter": {
-
-        },
         "update": {
           "x": { "scale": "xscale", "value": 0 },
           "x2": { "scale": "xscale", "field": "doc_count" },
           "y": { "scale": "yscale", "field": "key" },
-          "height": { "scale": "yscale", "band": 1 }
-
+          "height": { "scale": "yscale", "band": 1 },
+          "fill": { "value": "steelblue" }
+        },
+        "hover": {
+          "fill": { "value": "red" }
         }
       }
     },
