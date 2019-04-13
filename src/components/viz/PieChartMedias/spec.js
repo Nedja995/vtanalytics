@@ -6,8 +6,9 @@ const spec = {
   "width": 300,
   "height": 300,
   "autosize": { "type": "fit", "contains": "padding", "resize": true },
-  "padding": 5,
-  "style": "cell",
+  "padding": {
+    "left": 20, "top": 5, "right": 10, "bottom": 20
+  },
   "signals": [
     {
       "name": "click",

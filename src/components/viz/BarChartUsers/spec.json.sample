@@ -2,7 +2,9 @@
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 400,
   "height": 400,
-  "padding": 5,
+  "padding": {
+    "left": 20, "top": 5, "right": 10, "bottom": 5
+  },
   "autosize": {"type": "fit", "contains": "padding", "resize": false},
   "signals": [
     {

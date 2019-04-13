@@ -7,6 +7,7 @@ import styles from './styles.css';
 import {
   addFilterUsername,
   addFilterMedia,
+  addFilterHashtag,
 } from '../../../libs/data/elasticsearch';
 
 // const buttomMargin = 30;
@@ -19,6 +20,7 @@ class PieChartMedias extends Component {
     elasticsearch: undefined,
     filterUsername: undefined,
     filterMedia: undefined,
+    filterHashtag: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => {},
   }
@@ -37,11 +39,13 @@ class PieChartMedias extends Component {
       elasticsearch,
       filterUsername,
       filterMedia,
+      filterHashtag,
     } = this.props;
 
     if (elasticsearch !== prevProps.elasticsearch
       || filterUsername !== prevProps.filterUsername
-      || filterMedia !== prevProps.filterMedia) {
+      || filterMedia !== prevProps.filterMedia
+      || filterHashtag !== prevProps.filterHashtag) {
       this.fetchData();
     }
   }
@@ -59,6 +63,7 @@ class PieChartMedias extends Component {
       index,
       filterUsername,
       filterMedia,
+      filterHashtag,
     } = this.props;
     // console.log(`filter username: ${filterUsername}`);
     let query = {
@@ -88,6 +93,9 @@ class PieChartMedias extends Component {
     if (filterMedia !== undefined) {
       query = addFilterMedia(query, filterMedia);
     }
+    if (filterHashtag !== undefined) {
+      query = addFilterHashtag(query, filterHashtag);
+    }
     await elasticsearch.search(query).then((resp) => {
       const { buckets } = resp.aggregations.medias;
       // console.log(buckets);
@@ -114,6 +122,7 @@ class PieChartMedias extends Component {
         // ref={c => (this.container = c)}
         // {...this.props}
       >
+        <div className={`${styles.title}`}>Shared Medias</div>
         <Vega
           spec={spec}
           width={width}
@@ -132,6 +141,7 @@ PieChartMedias.propTypes = {
   index: PropTypes.string.isRequired,
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,
+  filterHashtag: PropTypes.string,
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,

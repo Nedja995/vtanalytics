@@ -47,6 +47,19 @@
         "data": "table",
         "field": "doc_count"
       }
+    },
+    {
+      "name": "color",
+      "type": "ordinal",
+      "range": ["#1f77b4", "#E41414"]
+    }
+  ],
+  "legends": [
+     {
+      "fill": "color",
+      "title": "Legend",
+      "offset": 0,
+      "values": ["Tweets", "Users"]
     }
   ],
   "axes": [

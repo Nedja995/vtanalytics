@@ -7,6 +7,7 @@ import styles from './styles.css';
 import {
   addFilterUsername,
   addFilterMedia,
+  addFilterHashtag,
 } from '../../../libs/data/elasticsearch';
 
 class LineChartActivity extends Component {
@@ -17,6 +18,7 @@ class LineChartActivity extends Component {
     elasticsearch: undefined,
     filterUsername: undefined,
     filterMedia: undefined,
+    filterHashtag: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => {},
   }
@@ -37,11 +39,13 @@ class LineChartActivity extends Component {
       elasticsearch,
       filterUsername,
       filterMedia,
+      filterHashtag,
     } = this.props;
 
     if (elasticsearch !== prevProps.elasticsearch
       || filterUsername !== prevProps.filterUsername
-      || filterMedia !== prevProps.filterMedia) {
+      || filterMedia !== prevProps.filterMedia
+      || filterHashtag !== prevProps.filterHashtag) {
       this.fetchData();
     }
   }
@@ -59,6 +63,7 @@ class LineChartActivity extends Component {
       index,
       filterUsername,
       filterMedia,
+      filterHashtag,
     } = this.props;
     let query = {
       index,
@@ -88,6 +93,9 @@ class LineChartActivity extends Component {
     if (filterMedia !== undefined) {
       query = addFilterMedia(query, filterMedia);
     }
+    if (filterHashtag !== undefined) {
+      query = addFilterHashtag(query, filterHashtag);
+    }
     await elasticsearch.search(query).then((resp) => {
       // console.log(resp);
       const { buckets } = resp.aggregations.tweets;
@@ -108,6 +116,7 @@ class LineChartActivity extends Component {
       <div
         className={`${styles.max}`}
       >
+        <div className={`${styles.title}`}>Tweets and Users per Day</div>
         <Vega
           spec={spec}
           width={width}
@@ -125,6 +134,7 @@ LineChartActivity.propTypes = {
   index: PropTypes.string.isRequired,
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,
+  filterHashtag: PropTypes.string,
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,

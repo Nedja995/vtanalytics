@@ -40,6 +40,7 @@ class ProjectView extends React.Component {
     const { client } = this.state;
     const { count } = await client.count({
       index: 'tweets_1od5',
+      log: 'trace',
     });
     console.log(`ES Response count: ${count}`);
   }
@@ -52,6 +53,10 @@ class ProjectView extends React.Component {
       if (name === 'media') {
         filters = filters.filter(el => el.name !== 'media');
       }
+      // // ALLOW ONE HASHTAG IN FILTER
+      // if (name === 'hashtag') {
+      //   filters = filters.filter(el => el.name !== 'hashtag');
+      // }
       filters.push({ name, value });
       this.setState({ filters });
     }
@@ -76,6 +81,14 @@ class ProjectView extends React.Component {
     if ('key' in args[1]) {
       // console.log(`Filter media ${args[1].key}`);
       this.addFilter({ name: 'media', value: args[1].key });
+    }
+  };
+
+  onFilterHashtag = (...args) => {
+    // console.log(args);
+    if ('key' in args[1]) {
+      // console.log(`Filter username ${args[1].key}`);
+      this.addFilter({ name: 'hashtag', value: args[1].key });
     }
   };
 
@@ -123,10 +136,13 @@ class ProjectView extends React.Component {
     // console.log(filters);
     let filterUsername;
     let filterMedia;
+    let filterHashtag;
     const foundFilterUname = filters.find(e => e.name === 'username');
     const foundFilterMedia = filters.find(e => e.name === 'media');
+    const foundFilterHashtag = filters.find(e => e.name === 'hashtag');
     if (foundFilterUname !== undefined) { filterUsername = foundFilterUname.value; }
     if (foundFilterMedia !== undefined) { filterMedia = foundFilterMedia.value; }
+    if (foundFilterHashtag !== undefined) { filterHashtag = foundFilterHashtag.value; }
 
     return (
       <GuestLayout>
@@ -160,6 +176,7 @@ class ProjectView extends React.Component {
                   onFilter={this.onFilterUsername}
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
+                  filterHashtag={filterHashtag}
                 />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
@@ -174,6 +191,7 @@ class ProjectView extends React.Component {
                   index={index}
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
+                  filterHashtag={filterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -187,6 +205,8 @@ class ProjectView extends React.Component {
                   index={index}
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
+                  filterHashtag={filterHashtag}
+                  onFilter={this.onFilterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -199,8 +219,11 @@ class ProjectView extends React.Component {
                   elasticsearch={client}
                   index={index}
                   field="tweet"
+                  title="Words"
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
+                  filterHashtag={filterHashtag}
+                  onFilter={this.onFilterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder
@@ -213,6 +236,7 @@ class ProjectView extends React.Component {
                   elasticsearch={client}
                   index={index}
                   filterUsername={filterUsername}
+                  filterHashtag={filterHashtag}
                   onFilter={this.onFilterMedia}
                 />
               </VizPlaceholder>

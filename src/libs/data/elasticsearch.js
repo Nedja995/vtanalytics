@@ -42,3 +42,19 @@ export function addFilterMedia(query, name) {
   query.body.query.bool.must.push(targetQuery);
   return query;
 }
+
+
+export function addFilterHashtag(query, value) {
+  // Target query to add
+  const targetQuery = {
+    match_phrase: {
+      hashtags: {
+        query: value,
+      },
+    },
+  };
+  query = checkQuery(query);
+  // Add
+  query.body.query.bool.must.push(targetQuery);
+  return query;
+}

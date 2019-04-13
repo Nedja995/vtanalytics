@@ -5,7 +5,9 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 500,
   "height": 200,
-  "padding": 5,
+  "padding": {
+    "left": 20, "top": 5, "right": 10, "bottom": 30
+  },
   "autosize": {
     "type": "fit",
     "contains": "padding",
@@ -45,6 +47,19 @@ const spec = {
         "data": "table",
         "field": "doc_count"
       }
+    },
+    {
+      "name": "color",
+      "type": "ordinal",
+      "range": ["#1f77b4", "#E41414"]
+    }
+  ],
+  "legends": [
+    {
+      "fill": "color",
+      "title": "Legend",
+      "offset": 0,
+      "values": ["Tweets", "Users"]
     }
   ],
   "axes": [
