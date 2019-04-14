@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import ReactResizeDetector from 'react-resize-detector';
 import Vega from 'react-vega';
+import { Handler } from 'vega-tooltip';
 import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
@@ -122,6 +123,7 @@ class LineChartActivity extends Component {
           width={width}
           height={height}
           data={{ table: data }}
+          tooltip={new Handler().call}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>

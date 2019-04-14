@@ -223,7 +223,7 @@ class ProjectView extends React.Component {
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
                   filterHashtag={filterHashtag}
-                  onFilter={this.onFilterHashtag}
+                  // onFilter={this.onFilterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder

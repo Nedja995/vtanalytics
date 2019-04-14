@@ -3,8 +3,8 @@
 /* eslint-disable quote-props */
 const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "width": 300,
-  "height": 300,
+  "width": 150,
+  "height": 150,
   "autosize": { "type": "fit", "contains": "padding", "resize": false },
   "padding": {
     "left": 20, "top": 10, "right": 20, "bottom": 20
