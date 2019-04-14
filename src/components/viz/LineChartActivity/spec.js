@@ -5,9 +5,9 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 500,
   "height": 300,
-  "padding": {
-    "left": 5, "top": 10, "right": 5, "bottom": 30
-  },
+  "padding": { 
+"left": 5, "top": 10, "right": 5, "bottom": 30 
+},
   "autosize": { "type": "fit", "contains": "padding", "resize": true },
   "signals": [
     {
@@ -131,7 +131,7 @@ const spec = {
           "y": { "scale": "y", "field": "doc_count" },
           "opacity": { "value": 1 },
           "tooltip": {
-            "signal": "{\"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
           }
         },
         "hover": { "opacity": { "value": 0.5 } }
@@ -147,7 +147,7 @@ const spec = {
           "y": { "scale": "y", "field": "users.value" },
           "opacity": { "value": 1 },
           "tooltip": {
-            "signal": "{\"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
           }
         },
         "hover": { "opacity": { "value": 0.5 } }

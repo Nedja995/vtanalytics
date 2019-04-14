@@ -131,7 +131,7 @@
           "y": {"scale": "y", "field": "doc_count"},
           "opacity": {"value": 1},
           "tooltip": {
-            "signal": "{\"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
           }
         },
         "hover": {"opacity": {"value": 0.5}}
@@ -147,7 +147,7 @@
           "y": {"scale": "y", "field": "users.value"},
           "opacity": {"value": 1},
           "tooltip": {
-            "signal": "{\"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
           }
         },
         "hover": {"opacity": {"value": 0.5}}
