@@ -8,6 +8,7 @@ import BarChartUsers from '../viz/BarChartUsers';
 import LineChartActivity from '../viz/LineChartActivity';
 import WordCloud from '../viz/WordCloud';
 import PieChartMedias from '../viz/PieChartMedias';
+import DatetimeChart from '../viz/DatetimeChart';
 import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
 import FilterBar from '../FiltersBar';
 
@@ -47,7 +48,17 @@ class ProjectView extends React.Component {
 
   addFilter = ({ name, value }) => {
     let { filters } = this.state;
-    if (!filters.some(e => e.name === name && e.value === value)) {
+    // console.log(`add filter ${name}`);
+    if (name === 'daterange') {
+      // console.log(`from: ${value[0]} - ${value[1]}`);
+      filters = filters.filter(el => el.name !== 'daterange');
+      if (value[0] !== undefined) {
+        filters.push({ name, value });
+        this.setState({ filters });
+      } else {
+        this.removeFilter({ name, value });
+      }
+    } else if (!filters.some(e => e.name === name && e.value === value)) {
       // filters.length = 0;
       // ALLOW ONE MEDIA IN FILTER
       if (name === 'media') {
@@ -64,7 +75,12 @@ class ProjectView extends React.Component {
 
   removeFilter = ({ name, value }) => {
     let { filters } = this.state;
+    // console.log(`remove filter ${name}`);
     filters = filters.filter(el => el.name !== name || el.value !== value);
+    // dirty
+    if (name === 'daterange') {
+      filters = filters.filter(el => el.name !== 'daterange');
+    }
     this.setState({ filters });
   }
 
@@ -74,6 +90,17 @@ class ProjectView extends React.Component {
       // console.log(`Filter username ${args[1].key}`);
       this.addFilter({ name: 'username', value: args[1].key });
     }
+  };
+
+  onFilterDateRange = (from, to) => {
+    // console.log(args);
+    // if ('yearmonthdate_key_as_string' in args[1]) {
+    // console.log(`Filter username ${args[1].key}`);
+    this.addFilter({
+      name: 'daterange',
+      value: [from, to],
+    });
+    // }
   };
 
   onFilterMedia = (...args) => {
@@ -137,12 +164,15 @@ class ProjectView extends React.Component {
     let filterUsername;
     let filterMedia;
     let filterHashtag;
+    let filterDaterange;
     const foundFilterUname = filters.find(e => e.name === 'username');
     const foundFilterMedia = filters.find(e => e.name === 'media');
     const foundFilterHashtag = filters.find(e => e.name === 'hashtag');
+    const foundFilterDaterange = filters.find(e => e.name === 'daterange');
     if (foundFilterUname !== undefined) { filterUsername = foundFilterUname.value; }
     if (foundFilterMedia !== undefined) { filterMedia = foundFilterMedia.value; }
     if (foundFilterHashtag !== undefined) { filterHashtag = foundFilterHashtag.value; }
+    if (foundFilterDaterange !== undefined) { filterDaterange = foundFilterDaterange.value; }
 
     return (
       <GuestLayout>
@@ -156,6 +186,7 @@ class ProjectView extends React.Component {
           <div className="full-container">
             <ResponsiveReactGridLayout
               className="layout"
+              // isDraggable={false}
               cols={{
                 lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
               }}
@@ -167,7 +198,22 @@ class ProjectView extends React.Component {
               <VizPlaceholder
                 key="1"
                 data-grid={{
-                  w: 5, h: 4, x: 0, y: 0, minW: 2, minH: 3,
+                  w: 12, h: 2, x: 0, y: 0, minW: 2, minH: 2, static: true,
+                }}
+              >
+                <DatetimeChart
+                  elasticsearch={client}
+                  index={index}
+                  // filterUsername={filterUsername}
+                  // filterMedia={filterMedia}
+                  // filterHashtag={filterHashtag}
+                  onFilter={this.onFilterDateRange}
+                />
+              </VizPlaceholder>
+              <VizPlaceholder
+                key="2"
+                data-grid={{
+                  w: 5, h: 4, x: 0, y: 2, minW: 2, minH: 3,
                 }}
               >
                 <BarChartUsers
@@ -177,13 +223,14 @@ class ProjectView extends React.Component {
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
                   filterHashtag={filterHashtag}
+                  filterDaterange={filterDaterange}
                 />
                 {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
               </VizPlaceholder>
               <VizPlaceholder
-                key="2"
+                key="3"
                 data-grid={{
-                  w: 5, h: 4, x: 5, y: 0, minW: 2, minH: 3,
+                  w: 5, h: 4, x: 5, y: 2, minW: 2, minH: 3,
                 }}
               >
                 <LineChartActivity
@@ -192,12 +239,13 @@ class ProjectView extends React.Component {
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
                   filterHashtag={filterHashtag}
+                  filterDaterange={filterDaterange}
                 />
               </VizPlaceholder>
               <VizPlaceholder
-                key="3"
+                key="4"
                 data-grid={{
-                  w: 5, h: 4, x: 0, y: 4, minW: 2, minH: 3,
+                  w: 5, h: 4, x: 0, y: 6, minW: 2, minH: 3,
                 }}
               >
                 <WordCloud
@@ -206,13 +254,14 @@ class ProjectView extends React.Component {
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
                   filterHashtag={filterHashtag}
+                  filterDaterange={filterDaterange}
                   onFilter={this.onFilterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder
-                key="41"
+                key="5"
                 data-grid={{
-                  w: 5, h: 4, x: 5, y: 4, minW: 2, minH: 3,
+                  w: 5, h: 4, x: 5, y: 6, minW: 2, minH: 3,
                 }}
               >
                 <WordCloud
@@ -223,13 +272,14 @@ class ProjectView extends React.Component {
                   filterUsername={filterUsername}
                   filterMedia={filterMedia}
                   filterHashtag={filterHashtag}
+                  filterDaterange={filterDaterange}
                   // onFilter={this.onFilterHashtag}
                 />
               </VizPlaceholder>
               <VizPlaceholder
-                key="5"
+                key="6"
                 data-grid={{
-                  w: 5, h: 4, x: 0, y: 8, minW: 2, minH: 3,
+                  w: 5, h: 4, x: 0, y: 10, minW: 2, minH: 3,
                 }}
               >
                 <PieChartMedias
@@ -237,9 +287,11 @@ class ProjectView extends React.Component {
                   index={index}
                   filterUsername={filterUsername}
                   filterHashtag={filterHashtag}
+                  filterDaterange={filterDaterange}
                   onFilter={this.onFilterMedia}
                 />
               </VizPlaceholder>
+
             </ResponsiveReactGridLayout>
           </div>
         </section>

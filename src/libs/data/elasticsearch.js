@@ -58,3 +58,19 @@ export function addFilterHashtag(query, value) {
   query.body.query.bool.must.push(targetQuery);
   return query;
 }
+
+export function addFilterDateRange(query, from, to) {
+  const targetQuery = {
+    range: {
+      date: {
+        gte: from,
+        lt: to,
+        format: 'epoch_millis',
+      },
+    },
+  };
+  query = checkQuery(query);
+  // Add
+  query.body.query.bool.must.push(targetQuery);
+  return query;
+}

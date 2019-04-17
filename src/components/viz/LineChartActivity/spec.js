@@ -5,9 +5,9 @@ const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "width": 500,
   "height": 300,
-  "padding": { 
-"left": 5, "top": 10, "right": 5, "bottom": 30 
-},
+  "padding": {
+    "left": 5, "top": 10, "right": 5, "bottom": 30
+  },
   "autosize": { "type": "fit", "contains": "padding", "resize": true },
   "signals": [
     {

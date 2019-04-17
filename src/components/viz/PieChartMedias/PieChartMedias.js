@@ -9,6 +9,7 @@ import {
   addFilterUsername,
   addFilterMedia,
   addFilterHashtag,
+  addFilterDateRange,
 } from '../../../libs/data/elasticsearch';
 
 // const buttomMargin = 30;
@@ -23,6 +24,7 @@ class PieChartMedias extends Component {
     filterUsername: undefined,
     filterMedia: undefined,
     filterHashtag: undefined,
+    filterDaterange: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => {},
   }
@@ -42,12 +44,14 @@ class PieChartMedias extends Component {
       filterUsername,
       filterMedia,
       filterHashtag,
+      filterDaterange,
     } = this.props;
 
     if (elasticsearch !== prevProps.elasticsearch
       || filterUsername !== prevProps.filterUsername
       || filterMedia !== prevProps.filterMedia
-      || filterHashtag !== prevProps.filterHashtag) {
+      || filterHashtag !== prevProps.filterHashtag
+      || filterDaterange !== prevProps.filterDaterange) {
       this.fetchData();
     }
   }
@@ -66,6 +70,7 @@ class PieChartMedias extends Component {
       filterUsername,
       filterMedia,
       filterHashtag,
+      filterDaterange,
     } = this.props;
     // console.log(`filter username: ${filterUsername}`);
     let query = {
@@ -97,6 +102,9 @@ class PieChartMedias extends Component {
     }
     if (filterHashtag !== undefined) {
       query = addFilterHashtag(query, filterHashtag);
+    }
+    if (filterDaterange !== undefined) {
+      query = addFilterDateRange(query, filterDaterange[0], filterDaterange[1]);
     }
     await elasticsearch.search(query).then((resp) => {
       const { buckets } = resp.aggregations.medias;
@@ -145,6 +153,7 @@ PieChartMedias.propTypes = {
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,
   filterHashtag: PropTypes.string,
+  filterDaterange: PropTypes.arrayOf(PropTypes.number),
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,

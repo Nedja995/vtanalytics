@@ -15,7 +15,9 @@ const Button = (props) => {
     <div className={`${styles.button}`}>
       <b>{name}</b>
       {':  '}
-      {value}
+      {(name === 'daterange')
+        ? `${new Date(value[0]).toDateString()} - ${new Date(value[1]).toDateString()}`
+        : value}
       {' '}
       <button
         type="button"
@@ -26,9 +28,12 @@ const Button = (props) => {
     </div>
   );
 };
+Button.defaultProps = {
+};
 Button.propTypes = {
   name: PropTypes.string.isRequired,
-  value: PropTypes.string.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  value: PropTypes.any.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
 export default Button;

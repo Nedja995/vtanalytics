@@ -8,6 +8,7 @@ import {
   addFilterUsername,
   addFilterMedia,
   addFilterHashtag,
+  addFilterDateRange,
 } from '../../../libs/data/elasticsearch';
 
 const heightMargin = 70;
@@ -22,6 +23,7 @@ class BarChartUsers extends Component {
     filterUsername: undefined,
     filterMedia: undefined,
     filterHashtag: undefined,
+    filterDaterange: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => {},
   }
@@ -41,12 +43,14 @@ class BarChartUsers extends Component {
       filterUsername,
       filterMedia,
       filterHashtag,
+      filterDaterange,
     } = this.props;
 
     if (elasticsearch !== prevProps.elasticsearch
       || filterUsername !== prevProps.filterUsername
       || filterMedia !== prevProps.filterMedia
-      || filterHashtag !== prevProps.filterHashtag) {
+      || filterHashtag !== prevProps.filterHashtag
+      || filterDaterange !== prevProps.filterDaterange) {
       this.fetchData();
     }
   }
@@ -69,6 +73,7 @@ class BarChartUsers extends Component {
       filterUsername,
       filterMedia,
       filterHashtag,
+      filterDaterange,
     } = this.props;
     let query = {
       index,
@@ -91,6 +96,9 @@ class BarChartUsers extends Component {
     }
     if (filterHashtag !== undefined) {
       query = addFilterHashtag(query, filterHashtag);
+    }
+    if (filterDaterange !== undefined) {
+      query = addFilterDateRange(query, filterDaterange[0], filterDaterange[1]);
     }
     await elasticsearch.search(query).then((resp) => {
       const { buckets } = resp.aggregations.users;
@@ -138,6 +146,7 @@ BarChartUsers.propTypes = {
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,
   filterHashtag: PropTypes.string,
+  filterDaterange: PropTypes.arrayOf(PropTypes.number),
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,

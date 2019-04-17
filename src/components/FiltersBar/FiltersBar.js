@@ -22,7 +22,7 @@ FiltersBar.defaultProps = {
 FiltersBar.propTypes = {
   filters: PropTypes.arrayOf(PropTypes.shape({
     name: PropTypes.string.isRequried,
-    value: PropTypes.string.isRequired,
+    value: PropTypes.any.isRequired,
   })),
   onRemove: PropTypes.func.isRequired,
 };
