@@ -8,7 +8,11 @@ const spec = {
   "padding": {
     "left": 5, "top": 10, "right": 5, "bottom": 30
   },
-  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "autosize": {
+    "type": "fit",
+    "contains": "padding",
+    "resize": true
+  },
   "signals": [
     {
       "name": "indexDate",
@@ -51,6 +55,7 @@ const spec = {
       "fill": "color",
       "title": "Legend",
       "offset": 0,
+      "labelFontSize": 16,
       "values": ["Tweets", "Users"]
     }
   ],
@@ -59,7 +64,8 @@ const spec = {
       "orient": "bottom",
       "scale": "x",
       "labelAngle": 0,
-      "format": "%Y-%m-%d",
+      "labelFontSize": 16,
+      "format": "%d-%m-%Y",
       "encode": {
         "labels": {
           "update": {
@@ -70,14 +76,18 @@ const spec = {
         }
       }
     },
-    { "orient": "left", "scale": "y" }
+    {
+      "orient": "left",
+      "scale": "y",
+      "labelFontSize": 14
+    }
   ],
   "marks": [
     {
       "type": "line",
       "from": { "data": "table" },
       "encode": {
-        "enter": {
+        "update": {
           "x": { "scale": "x", "field": "key" },
           "y": { "scale": "y", "field": "doc_count" },
           "strokeWidth": { "value": 2 }
@@ -88,7 +98,7 @@ const spec = {
       "type": "line",
       "from": { "data": "table" },
       "encode": {
-        "enter": {
+        "update": {
           "x": { "scale": "x", "field": "key" },
           "y": { "scale": "y", "field": "users.value" },
           "strokeWidth": { "value": 2 },
@@ -117,7 +127,9 @@ const spec = {
           "y2": { "scale": "y", "signal": "" },
           "align": { "value": "center" },
           "text": { "signal": "timeFormat(indexDate, '%b %Y %d')" },
-          "fill": { "value": "red" }
+          "fill": { "value": "red" },
+          "fontSize": { "value": 16 }
+
         }
       }
     },
@@ -131,7 +143,8 @@ const spec = {
           "y": { "scale": "y", "field": "doc_count" },
           "opacity": { "value": 1 },
           "tooltip": {
-            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "fontSize": { "value": 16 },
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value, \"Ratio\": format(datum.users.value / datum.doc_count, '0.1%')}"
           }
         },
         "hover": { "opacity": { "value": 0.5 } }
@@ -147,7 +160,7 @@ const spec = {
           "y": { "scale": "y", "field": "users.value" },
           "opacity": { "value": 1 },
           "tooltip": {
-            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value}"
+            "signal": "{\"Date\": timeFormat(indexDate, '%b %Y %d'), \"Tweets\": datum.doc_count, \"Users\": datum.users.value, \"Ratio\": format(datum.users.value / datum.doc_count, '0.1%')}"
           }
         },
         "hover": { "opacity": { "value": 0.5 } }

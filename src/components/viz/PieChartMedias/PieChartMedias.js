@@ -12,8 +12,10 @@ import {
   addFilterDateRange,
 } from '../../../libs/data/elasticsearch';
 
-// const buttomMargin = 30;
-const horizontalMargin = 0;
+
+const tooltipOptions = {
+  theme: 'custom',
+};
 
 class PieChartMedias extends Component {
   // Set default props
@@ -135,11 +137,11 @@ class PieChartMedias extends Component {
         <div className={`${styles.title}`}>Shared Medias</div>
         <Vega
           spec={spec}
-          width={width - horizontalMargin}
+          width={width}
           height={height}
           data={{ table: data }}
           onSignalClick={onFilter}
-          tooltip={new Handler().call}
+          tooltip={new Handler(tooltipOptions).call}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>

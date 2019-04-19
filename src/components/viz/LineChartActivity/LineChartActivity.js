@@ -12,6 +12,10 @@ import {
   addFilterDateRange,
 } from '../../../libs/data/elasticsearch';
 
+const tooltipOptions = {
+  theme: 'custom',
+};
+
 class LineChartActivity extends Component {
   // Set default props
   static defaultProps = {
@@ -131,7 +135,7 @@ class LineChartActivity extends Component {
           width={width}
           height={height}
           data={{ table: data }}
-          tooltip={new Handler().call}
+          tooltip={new Handler(tooltipOptions).call}
         />
         <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
       </div>

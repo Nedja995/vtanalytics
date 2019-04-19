@@ -3,8 +3,8 @@
 /* eslint-disable quote-props */
 const spec = {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "width": 150,
-  "height": 150,
+  "width": 350,
+  "height": 350,
   "autosize": { "type": "fit", "contains": "padding", "resize": false },
   "padding": {
     "left": 20, "top": 10, "right": 20, "bottom": 20
@@ -21,7 +21,11 @@ const spec = {
       "name": "table",
       "transform": [
         { "type": "pie", "field": "doc_count", "sort": true },
-        { "type": "formula", "as": "tooltip", "expr": "datum.key + ' ' + datum.doc_count" }
+        {
+          "type": "formula",
+          "as": "tooltip",
+          "expr": "datum.key + ' ' + datum.doc_count"
+        }
       ]
     }
   ],
@@ -37,6 +41,7 @@ const spec = {
     {
       "fill": "color",
       "title": "Legend",
+      "labelFontSize": 16,
       "encode": { "symbols": { "update": { "shape": { "value": "square" } } } }
     }
   ],

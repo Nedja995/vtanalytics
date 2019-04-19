@@ -28,9 +28,7 @@ const spec = {
     {
       "name": "click",
       "value": {},
-      "on": [
-        { "events": "rect:click", "update": "datum" }
-      ]
+      "on": [{ "events": "rect:click", "update": "datum" }]
     }
   ],
   "data": [
@@ -68,8 +66,8 @@ const spec = {
     }
   ],
   "axes": [
-    { "orient": "bottom", "scale": "xscale" },
-    { "orient": "left", "scale": "yscale" }
+    { "orient": "bottom", "scale": "xscale", "labelFontSize": 12 },
+    { "orient": "left", "scale": "yscale", "labelFontSize": 12 }
   ],
   "marks": [
     {
@@ -81,26 +79,25 @@ const spec = {
           "x2": { "scale": "xscale", "field": "doc_count" },
           "y": { "scale": "yscale", "field": "key" },
           "height": { "scale": "yscale", "band": 1 },
-          "fill": { "value": "steelblue" }
+          "fill": { "value": "steelblue" },
+          "tooltip": {
+            "signal": "{\"User\": datum.key, \"Tweets\": datum.doc_count}"
+          }
         },
-        "hover": {
-          "fill": { "value": "red" }
-        }
+        "hover": { "fill": { "value": "red" } }
       }
     },
     {
       "type": "text",
       "encode": {
-        "enter": {
-
-        },
+        "enter": { "fill": { "value": "#333" } },
         "update": {
-          "align": { "value": "center" },
-          "baseline": { "value": "bottom" },
-          "fill": { "value": "#333" },
           "x": { "scale": "xscale", "signal": "tooltip.doc_count", "band": 1 },
-          "y": { "scale": "yscale", "signal": "tooltip.key", "offset": -2 },
+          "y": { "scale": "yscale", "signal": "tooltip.key", "offset": 8 },
           "text": { "signal": "tooltip.doc_count" },
+          "fontSize": { "value": 16 },
+          "fontWeight": { "value": "bold" },
+          "baseline": { "value": "middle" },
           "fillOpacity": [
             { "test": "datum === tooltip", "value": 0 },
             { "value": 1 }

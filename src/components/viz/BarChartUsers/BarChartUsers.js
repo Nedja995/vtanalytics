@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import ReactResizeDetector from 'react-resize-detector';
 import Vega from 'react-vega';
 import PropTypes from 'prop-types';
+import { Handler } from 'vega-tooltip';
 import spec from './spec';
 import styles from './styles.css';
 import {
@@ -13,6 +14,10 @@ import {
 
 const heightMargin = 70;
 const widthMargin = 20;
+
+const tooltipOptions = {
+  theme: 'custom',
+};
 
 class BarChartUsers extends Component {
   // Set default props
@@ -131,6 +136,7 @@ class BarChartUsers extends Component {
           spec={spec}
           width={width - widthMargin}
           height={height - heightMargin}
+          tooltip={new Handler(tooltipOptions).call}
           data={{ table: data }}
           onSignalClick={onFilter}
         />

@@ -26,3 +26,7 @@
 footer.footer a {
   color: #17386d !important;
 }
+#vg-tooltip-element.vg-tooltip.custom-theme {
+  color: red;
+  font-size: 1.2em;
+}
