@@ -204,9 +204,10 @@ class ProjectView extends React.Component {
                 <DatetimeChart
                   elasticsearch={client}
                   index={index}
-                  // filterUsername={filterUsername}
-                  // filterMedia={filterMedia}
-                  // filterHashtag={filterHashtag}
+                  filterUsername={filterUsername}
+                  filterMedia={filterMedia}
+                  filterHashtag={filterHashtag}
+                  // filterDaterange={filterDaterange}
                   onFilter={this.onFilterDateRange}
                 />
               </VizPlaceholder>

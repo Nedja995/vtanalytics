@@ -5,6 +5,12 @@ import VegaLite from 'react-vega-lite';
 import PropTypes from 'prop-types';
 import spec from './spec';
 import styles from './styles.css';
+import {
+  addFilterUsername,
+  addFilterMedia,
+  addFilterHashtag,
+  // addFilterDateRange,
+} from '../../../libs/data/elasticsearch';
 
 class DatetimeChart extends Component {
   // Set default props
@@ -12,6 +18,10 @@ class DatetimeChart extends Component {
     width: 500,
     height: 300,
     elasticsearch: undefined,
+    filterUsername: undefined,
+    filterMedia: undefined,
+    filterHashtag: undefined,
+    // filterDaterange: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => { },
   }
@@ -37,12 +47,20 @@ class DatetimeChart extends Component {
     } = this.state;
     const {
       elasticsearch,
+      filterUsername,
+      filterMedia,
+      filterHashtag,
+      // filterDaterange,
     } = this.props;
 
     if (data.length !== nextState.data.length
       || elasticsearch !== nextProps.elasticsearch
       || width !== nextState.width
-      || height !== nextState.height) {
+      || height !== nextState.height
+      || filterUsername !== nextProps.filterUsername
+      || filterMedia !== nextProps.filterMedia
+      || filterHashtag !== nextProps.filterHashtag) {
+      // || filterDaterange !== nextProps.filterDaterange) {
       return true;
     }
     return false;
@@ -51,9 +69,17 @@ class DatetimeChart extends Component {
   componentDidUpdate(prevProps) {
     const {
       elasticsearch,
+      filterUsername,
+      filterMedia,
+      filterHashtag,
+      // filterDaterange,
     } = this.props;
 
-    if (elasticsearch !== prevProps.elasticsearch) {
+    if (elasticsearch !== prevProps.elasticsearch
+      || filterUsername !== prevProps.filterUsername
+      || filterMedia !== prevProps.filterMedia
+      || filterHashtag !== prevProps.filterHashtag) {
+      // || filterDaterange !== prevProps.filterDaterange) {
       this.fetchData();
     }
   }
@@ -88,8 +114,12 @@ class DatetimeChart extends Component {
     const {
       elasticsearch,
       index,
+      filterUsername,
+      filterMedia,
+      filterHashtag,
+      // filterDaterange,
     } = this.props;
-    const query = {
+    let query = {
       index,
       body: {
         aggs: {
@@ -104,6 +134,18 @@ class DatetimeChart extends Component {
         },
       },
     };
+    if (filterUsername !== undefined) {
+      query = addFilterUsername(query, filterUsername);
+    }
+    if (filterMedia !== undefined) {
+      query = addFilterMedia(query, filterMedia);
+    }
+    if (filterHashtag !== undefined) {
+      query = addFilterHashtag(query, filterHashtag);
+    }
+    // if (filterDaterange !== undefined) {
+    //   query = addFilterDateRange(query, filterDaterange[0], filterDaterange[1]);
+    // }
     await elasticsearch.search(query).then((resp) => {
       // console.log(resp);
       const { buckets } = resp.aggregations.tweets;
@@ -126,7 +168,7 @@ class DatetimeChart extends Component {
         className={`${styles.max}`}
         onMouseUp={this.onMouseUp}
       >
-        <div className={`${styles.title}`}>Tweets and Users per Day</div>
+        <div className={`${styles.title}`}>Date filter</div>
         <VegaLite
           spec={spec}
           width={width}
@@ -145,6 +187,10 @@ DatetimeChart.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   index: PropTypes.string.isRequired,
+  filterUsername: PropTypes.string,
+  filterMedia: PropTypes.string,
+  filterHashtag: PropTypes.string,
+  // filterDaterange: PropTypes.arrayOf(PropTypes.number),
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object,
