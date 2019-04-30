@@ -1,0 +1,23 @@
+{
+    "description" : "Hashtags #1od5miliona",
+    "index" : "tweets_1od5",
+    "name" : "1od5miliona",
+    "graphs": [
+        {
+            "type": "wordcloud",
+            "data-grid": { 
+                "w": 5, "h": 4, 
+                "x": 0, "y": 6, 
+                "minW": 2, "minH": 3
+            }
+        },
+        {
+            "type": "pichart-medias",
+            "data-grid": { 
+                "w": 5, "h": 4, 
+                "x": 0, "y": 10, 
+                "minW": 2, "minH": 3
+            }
+        }
+    ]
+}

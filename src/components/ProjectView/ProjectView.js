@@ -1,16 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Client } from 'elasticsearch';
+import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 import VizPlaceholder from '../VizPlaceholder';
 // import BarChart from '../viz/BarChart';
-import BarChartUsers from '../viz/BarChartUsers';
-import LineChartActivity from '../viz/LineChartActivity';
-import WordCloud from '../viz/WordCloud';
-import PieChartMedias from '../viz/PieChartMedias';
-import DatetimeChart from '../viz/DatetimeChart';
+
 import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
 import FilterBar from '../FiltersBar';
+import LayoutBar from '../LayoutBar';
+import { createChart } from './create-charts';
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -19,20 +18,39 @@ class ProjectView extends React.Component {
 
   constructor(props) {
     super(props);
+    const { item } = props.location.state;
+    const { layouts } = item;
+    console.log(layouts);
     this.state = {
-      layouts: JSON.parse(JSON.stringify(originalLayouts)),
+      layouts: layouts ? JSON.parse(JSON.stringify(layouts)) : {},
       client: undefined,
       filters: [],
+      item,
     };
     // console.log(this.props);
   }
 
   componentDidMount() {
-    this.connect();
-    // this.connect();
+    const client = new Client({
+      host: 'localhost:9200',
+      log: 'info',
+    });
+    client.ping({
+      requestTimeout: 30000,
+    }, (error) => {
+      if (error) {
+        console.error(error);
+      } else {
+        // console.log('Connected to Elasticsearch');
+        this.setState({ client });
+      }
+    });
   }
 
   onLayoutChange(layout, layouts) {
+    console.log('layout change');
+    //  console.log(layout);
+    // console.log(layouts);
     saveToLS('layouts', layouts);
     this.setState({ layouts });
   }
@@ -84,67 +102,36 @@ class ProjectView extends React.Component {
     this.setState({ filters });
   }
 
-  onFilterUsername = (...args) => {
-    // console.log(args);
-    if ('key' in args[1]) {
-      // console.log(`Filter username ${args[1].key}`);
-      this.addFilter({ name: 'username', value: args[1].key });
-    }
-  };
-
-  onFilterDateRange = (from, to) => {
-    // console.log(args);
-    // if ('yearmonthdate_key_as_string' in args[1]) {
-    // console.log(`Filter username ${args[1].key}`);
-    this.addFilter({
-      name: 'daterange',
-      value: [from, to],
-    });
-    // }
-  };
-
-  onFilterMedia = (...args) => {
-    // console.log(args);
-    if ('key' in args[1]) {
-      // console.log(`Filter media ${args[1].key}`);
-      this.addFilter({ name: 'media', value: args[1].key });
-    }
-  };
-
-  onFilterHashtag = (...args) => {
-    // console.log(args);
-    if ('key' in args[1]) {
-      // console.log(`Filter username ${args[1].key}`);
-      this.addFilter({ name: 'hashtag', value: args[1].key });
-    }
-  };
-
   onFilterRemove = (name, value) => {
     // console.log(`Remove filter: ${name} - ${value}`);
     this.removeFilter({ name, value });
     // this.setState({ filters });
   }
 
-  resetLayout() {
-    this.setState({ layouts: {} });
-  }
-
-
-  connect() {
-    const client = new Client({
-      host: 'localhost:9200',
-      log: 'info',
-    });
-    client.ping({
-      requestTimeout: 30000,
+  onLayoutSaveToServer = () => {
+    const {
+      item,
+      layouts,
+    } = this.state;
+    item.layouts = layouts;
+    const { firebase } = this.props;
+    const { projectsRef } = firebase;
+    const data = JSON.parse(JSON.stringify(item));
+    projectsRef.child(item.uuid).set({
+      ...data,
     }, (error) => {
       if (error) {
-        console.error(error);
+        // The write failed...
+        console.warn('failed');
       } else {
-        // console.log('Connected to Elasticsearch');
-        this.setState({ client });
+        // Data saved successfully!
+        console.log('success SAVE DATA');
       }
     });
+  }
+
+  resetLayout() {
+    this.setState({ layouts: {} });
   }
 
   render() {
@@ -152,27 +139,21 @@ class ProjectView extends React.Component {
       layouts,
       client,
       filters,
+      item,
     } = this.state;
+    // console.log('layouts');
+    // console.log(layouts);
+    // eslint-disable-next-line react/destructuring-assignment
     const {
       name,
       index,
-    // eslint-disable-next-line react/destructuring-assignment
-    } = this.props.location.state;
+      visualizations,
+    } = item;
+    // console.log('visualizations');
+    // console.log(visualizations);
     // console.log(`Project ${name}`);
     // console.log(this.props.location.state);
     // console.log(filters);
-    let filterUsername;
-    let filterMedia;
-    let filterHashtag;
-    let filterDaterange;
-    const foundFilterUname = filters.find(e => e.name === 'username');
-    const foundFilterMedia = filters.find(e => e.name === 'media');
-    const foundFilterHashtag = filters.find(e => e.name === 'hashtag');
-    const foundFilterDaterange = filters.find(e => e.name === 'daterange');
-    if (foundFilterUname !== undefined) { filterUsername = foundFilterUname.value; }
-    if (foundFilterMedia !== undefined) { filterMedia = foundFilterMedia.value; }
-    if (foundFilterHashtag !== undefined) { filterHashtag = foundFilterHashtag.value; }
-    if (foundFilterDaterange !== undefined) { filterDaterange = foundFilterDaterange.value; }
 
     return (
       <GuestLayout>
@@ -182,6 +163,7 @@ class ProjectView extends React.Component {
             {' '}
             { name }
           </h4>
+          <LayoutBar onSaveToServer={this.onLayoutSaveToServer} />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
             <ResponsiveReactGridLayout
@@ -195,104 +177,16 @@ class ProjectView extends React.Component {
               onLayoutChange={(layout, layoutss) => this.onLayoutChange(layout, layoutss)
           }
             >
-              <VizPlaceholder
-                key="1"
-                data-grid={{
-                  w: 12, h: 2, x: 0, y: 0, minW: 2, minH: 2, static: true,
-                }}
-              >
-                <DatetimeChart
-                  elasticsearch={client}
-                  index={index}
-                  filterUsername={filterUsername}
-                  filterMedia={filterMedia}
-                  filterHashtag={filterHashtag}
-                  // filterDaterange={filterDaterange}
-                  onFilter={this.onFilterDateRange}
-                />
-              </VizPlaceholder>
-              <VizPlaceholder
-                key="2"
-                data-grid={{
-                  w: 5, h: 4, x: 0, y: 2, minW: 2, minH: 3,
-                }}
-              >
-                <BarChartUsers
-                  elasticsearch={client}
-                  index={index}
-                  onFilter={this.onFilterUsername}
-                  filterUsername={filterUsername}
-                  filterMedia={filterMedia}
-                  filterHashtag={filterHashtag}
-                  filterDaterange={filterDaterange}
-                />
-                {/* <BarChart onSignalHover={this.handleHover} width={200} height={200} /> */}
-              </VizPlaceholder>
-              <VizPlaceholder
-                key="3"
-                data-grid={{
-                  w: 5, h: 4, x: 5, y: 2, minW: 2, minH: 3,
-                }}
-              >
-                <LineChartActivity
-                  elasticsearch={client}
-                  index={index}
-                  filterUsername={filterUsername}
-                  filterMedia={filterMedia}
-                  filterHashtag={filterHashtag}
-                  filterDaterange={filterDaterange}
-                />
-              </VizPlaceholder>
-              <VizPlaceholder
-                key="4"
-                data-grid={{
-                  w: 5, h: 4, x: 0, y: 6, minW: 2, minH: 3,
-                }}
-              >
-                <WordCloud
-                  elasticsearch={client}
-                  index={index}
-                  filterUsername={filterUsername}
-                  filterMedia={filterMedia}
-                  filterHashtag={filterHashtag}
-                  filterDaterange={filterDaterange}
-                  onFilter={this.onFilterHashtag}
-                />
-              </VizPlaceholder>
-              <VizPlaceholder
-                key="5"
-                data-grid={{
-                  w: 5, h: 4, x: 5, y: 6, minW: 2, minH: 3,
-                }}
-              >
-                <WordCloud
-                  elasticsearch={client}
-                  index={index}
-                  field="tweet"
-                  title="Words"
-                  filterUsername={filterUsername}
-                  filterMedia={filterMedia}
-                  filterHashtag={filterHashtag}
-                  filterDaterange={filterDaterange}
-                  // onFilter={this.onFilterHashtag}
-                />
-              </VizPlaceholder>
-              <VizPlaceholder
-                key="6"
-                data-grid={{
-                  w: 5, h: 4, x: 0, y: 10, minW: 2, minH: 3,
-                }}
-              >
-                <PieChartMedias
-                  elasticsearch={client}
-                  index={index}
-                  filterUsername={filterUsername}
-                  filterHashtag={filterHashtag}
-                  filterDaterange={filterDaterange}
-                  onFilter={this.onFilterMedia}
-                />
-              </VizPlaceholder>
-
+              {visualizations.map(viz => (
+                <VizPlaceholder
+                  key={viz.id}
+                  data-grid={{
+                    w: 5, h: 4, x: 0, y: 2, minW: 2, minH: 3, // Load from saved layout
+                  }}
+                >
+                  {createChart(viz, client, index, this.addFilter, filters)}
+                </VizPlaceholder>
+              ))}
             </ResponsiveReactGridLayout>
           </div>
         </section>
@@ -303,5 +197,7 @@ class ProjectView extends React.Component {
 ProjectView.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
   location: PropTypes.object,
+  // eslint-disable-next-line react/forbid-prop-types
+  firebase: PropTypes.object.isRequired,
 };
-export default ProjectView;
+export default withFirebase(ProjectView);

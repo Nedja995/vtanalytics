@@ -18,20 +18,22 @@ class Dashboards extends React.Component {
   }
 
   componentDidMount() {
-    this.fetchProjects();
-    // this.connect();
+    const { firebase } = this.props;
+    const { projectsRef } = firebase;
+    projectsRef.on('value', this.onDataChange);
   }
 
-  fetchProjects() {
+  componentWillUnmount() {
     const { firebase } = this.props;
+    const { projectsRef } = firebase;
+    projectsRef.off('value', this.onDataChange);
+  }
 
-    const projectsRef = firebase.db.ref('Projects/');
-    projectsRef.on('value', (snapshot) => {
-      const projects = snapshot.val();
-      projects.forEach((element) => { element.key = element.name; });
-      // console.log(projects);
-      this.setState({ projects });
-    });
+  onDataChange = (snapshot) => {
+    const projects = snapshot.val();
+    console.log(projects);
+    projects.forEach((element) => { element.key = element.name; });
+    this.setState({ projects });
   }
 
   render() {
@@ -56,9 +58,7 @@ class Dashboards extends React.Component {
               {projects.map(item => (
                 <Card
                   key={item.key}
-                  name={item.name}
-                  index={item.index}
-                  description={item.description}
+                  item={item}
                 />
               ))}
             </Grid>

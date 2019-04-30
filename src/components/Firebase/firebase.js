@@ -21,7 +21,7 @@ class Firebase {
     // console.log(this.serverValue);
     /* Firebase APIs */
     this.db = app.database();
-    // const projectsRef = this.db.ref('Projects/');
+    this.projectsRef = this.db.ref('Projects/');
     // projectsRef.on('value', (snapshot) => {
     //   const projs = snapshot.val();
     //   console.log(projs);

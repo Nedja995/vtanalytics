@@ -16,8 +16,8 @@ class WordCloud extends Component {
   static defaultProps = {
     width: 500,
     height: 300,
-    field: 'hashtags',
-    title: 'Hashtags',
+    // field: 'hashtags',
+    // title: 'Hashtags',
     elasticsearch: undefined,
     filterUsername: undefined,
     filterMedia: undefined,
@@ -118,7 +118,7 @@ class WordCloud extends Component {
     } = this.state;
     const {
       onFilter,
-      title,
+      field,
     } = this.props;
     // const specFinal = Object.create(spec);
     // specFinal.title = title;
@@ -126,12 +126,12 @@ class WordCloud extends Component {
       <div
         className={`${styles.max}`}
       >
-        <div className={`${styles.title}`}>{title}</div>
+        <div className={`${styles.title}`}>{field}</div>
         <Vega
           spec={spec}
           width={width}
           height={height}
-          title={title}
+          title={field}
           data={{ table: data }}
           onSignalClick={onFilter}
         />
@@ -143,8 +143,8 @@ class WordCloud extends Component {
 WordCloud.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
-  title: PropTypes.string,
-  field: PropTypes.string,
+  // title: PropTypes.string,
+  field: PropTypes.string.isRequired,
   index: PropTypes.string.isRequired,
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,

@@ -1,0 +1,31 @@
+
+import React from 'react';
+import PropTypes from 'prop-types';
+import styles from './styles.css';
+
+const Button = (props) => {
+  const {
+    // key,
+    label,
+    onPress,
+  } = props;
+
+  return (
+    <div className={`${styles.button}`}>
+      <button
+        type="button"
+        onClick={() => onPress()}
+      >
+        {label}
+      </button>
+    </div>
+  );
+};
+Button.defaultProps = {
+};
+Button.propTypes = {
+  label: PropTypes.string.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  onPress: PropTypes.func.isRequired,
+};
+export default Button;

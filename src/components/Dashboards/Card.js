@@ -4,12 +4,11 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
 const Card = (props) => {
+  const { item } = props;
   const {
-    // key,
     name,
-    index,
     description,
-  } = props;
+  } = item;
 
   return (
     <div className="card" {...props}>
@@ -18,9 +17,7 @@ const Card = (props) => {
           <Link to={{
             pathname: '/project',
             state: {
-              name,
-              description,
-              index,
+              item,
             },
           }}
           >
@@ -46,8 +43,10 @@ const Card = (props) => {
   );
 };
 Card.propTypes = {
-  name: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
+  item: PropTypes.shape({
+    name: PropTypes.string,
+    description: PropTypes.string,
+  }).isRequired,
   // link: PropTypes.string.isRequired,
 };
 export default Card;

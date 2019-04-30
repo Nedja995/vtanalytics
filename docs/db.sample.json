@@ -1,0 +1,270 @@
+{
+  "Projects" : [ null, {
+    "description" : "Hashtags #1od5miliona",
+    "index" : "tweets_1od5",
+    "key" : "1od5miliona",
+    "layouts" : {
+      "lg" : [ {
+        "h" : 2,
+        "i" : "1",
+        "minH" : 2,
+        "minW" : 2,
+        "moved" : false,
+        "static" : true,
+        "w" : 12,
+        "x" : 0,
+        "y" : 0
+      }, {
+        "h" : 13,
+        "i" : "2",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 2
+      }, {
+        "h" : 5,
+        "i" : "3",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 7,
+        "x" : 5,
+        "y" : 2
+      }, {
+        "h" : 4,
+        "i" : "4",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 12
+      }, {
+        "h" : 5,
+        "i" : "5",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 7,
+        "x" : 5,
+        "y" : 7
+      }, {
+        "h" : 4,
+        "i" : "6",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 15
+      } ]
+    },
+    "name" : "1od5miliona",
+    "uuid" : 1,
+    "visualizations" : [ {
+      "id" : "1",
+      "type" : "DatetimeChart"
+    }, {
+      "id" : "2",
+      "type" : "BarChartUsers"
+    }, {
+      "id" : "3",
+      "type" : "LineChartActivity"
+    }, {
+      "id" : "4",
+      "type" : "WordCloud"
+    }, {
+      "field" : "tweet",
+      "id" : "5",
+      "type" : "WordCloud"
+    }, {
+      "id" : "6",
+      "type" : "PieChartMedias"
+    } ]
+  }, {
+    "description" : "Protests in france",
+    "index" : "tweets_giletsjaunes",
+    "key" : "Gilets Jaunes",
+    "layouts" : {
+      "lg" : [ {
+        "h" : 2,
+        "i" : "1",
+        "minH" : 2,
+        "minW" : 2,
+        "moved" : false,
+        "static" : true,
+        "w" : 12,
+        "x" : 0,
+        "y" : 0
+      }, {
+        "h" : 6,
+        "i" : "2",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 2
+      }, {
+        "h" : 4,
+        "i" : "3",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 6
+      }, {
+        "h" : 4,
+        "i" : "4",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 10
+      }, {
+        "h" : 4,
+        "i" : "5",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 2
+      }, {
+        "h" : 4,
+        "i" : "6",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 8
+      } ]
+    },
+    "visualizations" : [ {
+      "id" : "1",
+      "type" : "DatetimeChart"
+    }, {
+      "id" : "2",
+      "type" : "BarChartUsers"
+    }, {
+      "id" : "3",
+      "type" : "LineChartActivity"
+    }, {
+      "id" : "4",
+      "type" : "WordCloud"
+    }, {
+      "field" : "tweet",
+      "id" : "5",
+      "type" : "WordCloud"
+    }, {
+      "id" : "6",
+      "type" : "PieChartMedias"
+    } ],
+    "name" : "Gilets Jaunes",
+    "uuid" : 2
+  }, {
+    "description" : "19-3-1 -> 19-4-14",
+    "index" : "tweets_1od52",
+    "key" : "1od5miliona 2",
+    "layouts" : {
+      "lg" : [ {
+        "h" : 2,
+        "i" : "1",
+        "minH" : 2,
+        "minW" : 2,
+        "moved" : false,
+        "static" : true,
+        "w" : 12,
+        "x" : 0,
+        "y" : 0
+      }, {
+        "h" : 4,
+        "i" : "2",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 7
+      }, {
+        "h" : 4,
+        "i" : "3",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 7
+      }, {
+        "h" : 4,
+        "i" : "4",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 0,
+        "y" : 11
+      }, {
+        "h" : 4,
+        "i" : "5",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 5,
+        "x" : 5,
+        "y" : 11
+      }, {
+        "h" : 5,
+        "i" : "6",
+        "minH" : 3,
+        "minW" : 2,
+        "moved" : false,
+        "static" : false,
+        "w" : 6,
+        "x" : 0,
+        "y" : 2
+      } ]
+    },
+    "visualizations" : [ {
+      "id" : "1",
+      "type" : "DatetimeChart"
+    }, {
+      "id" : "2",
+      "type" : "BarChartUsers"
+    }, {
+      "id" : "3",
+      "type" : "LineChartActivity"
+    }, {
+      "id" : "4",
+      "type" : "WordCloud"
+    }, {
+      "field" : "tweet",
+      "id" : "5",
+      "type" : "WordCloud"
+    }, {
+      "id" : "6",
+      "type" : "PieChartMedias"
+    } ],
+    "name" : "1od5miliona 2",
+    "uuid" : 3
+  } ]
+}
