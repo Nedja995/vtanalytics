@@ -3,6 +3,7 @@ import React from 'react';
 // import { Client } from 'elasticsearch';
 import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
+import { Link } from 'react-router-dom';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 // import BarChart from '../viz/BarChart';
@@ -32,16 +33,18 @@ class Dashboards extends React.Component {
   onDataChange = (snapshot) => {
     const projects = snapshot.val();
     console.log(projects);
-    projects.forEach((element) => { element.key = element.name; });
+    // eslint-disable-next-line no-param-reassign
+    // projects.forEach((element) => { element.key = element.name; });
+    // Object.keys(projects).forEach((key) => {
+    //   console.log(projects[key]);
+    //   projects[key] = projects[key].name;
+    // });
     this.setState({ projects });
   }
 
   render() {
     const {
       projects,
-      data,
-      width,
-      height,
     } = this.state;
     return (
       <GuestLayout>
@@ -49,18 +52,24 @@ class Dashboards extends React.Component {
           <div className="container p-l-md p-r-md">
             <h4 className="title is-4">
           Dashboards
+              <Link to={{
+                pathname: '/startProject',
+              }}
+              >
+                Add new project
+              </Link>
             </h4>
-            {/* <BarChart data={data} width={width} height={height} /> */}
             <Grid
               width={320}
               gap={24}
             >
-              {projects.map(item => (
-                <Card
-                  key={item.key}
-                  item={item}
-                />
-              ))}
+              {Object.entries(projects)
+                .map(([key, value]) => (
+                  <Card
+                    key={key}
+                    item={value}
+                  />
+                ))}
             </Grid>
           </div>
         </section>

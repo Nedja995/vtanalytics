@@ -44,4 +44,13 @@ export default [
       description: '',
     },
   },
+  {
+    path: '/startProject',
+    exact: true,
+    component: () => import('../components/StartProject'),
+    seo: {
+      title: 'StartProject | VTAnalytics',
+      description: '',
+    },
+  },
 ];

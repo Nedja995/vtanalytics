@@ -78,6 +78,7 @@
       "id" : "3",
       "type" : "LineChartActivity"
     }, {
+      "field" : "hashtags",
       "id" : "4",
       "type" : "WordCloud"
     }, {
@@ -155,6 +156,8 @@
         "y" : 8
       } ]
     },
+    "name" : "Gilets Jaunes",
+    "uuid" : 2,
     "visualizations" : [ {
       "id" : "1",
       "type" : "DatetimeChart"
@@ -165,6 +168,7 @@
       "id" : "3",
       "type" : "LineChartActivity"
     }, {
+      "field" : "hashtags",
       "id" : "4",
       "type" : "WordCloud"
     }, {
@@ -174,9 +178,7 @@
     }, {
       "id" : "6",
       "type" : "PieChartMedias"
-    } ],
-    "name" : "Gilets Jaunes",
-    "uuid" : 2
+    } ]
   }, {
     "description" : "19-3-1 -> 19-4-14",
     "index" : "tweets_1od52",
@@ -193,25 +195,25 @@
         "x" : 0,
         "y" : 0
       }, {
-        "h" : 4,
+        "h" : 5,
         "i" : "2",
         "minH" : 3,
         "minW" : 2,
         "moved" : false,
         "static" : false,
-        "w" : 5,
+        "w" : 6,
         "x" : 0,
-        "y" : 7
+        "y" : 9
       }, {
-        "h" : 4,
+        "h" : 5,
         "i" : "3",
         "minH" : 3,
         "minW" : 2,
         "moved" : false,
         "static" : false,
-        "w" : 5,
-        "x" : 5,
-        "y" : 7
+        "w" : 6,
+        "x" : 6,
+        "y" : 2
       }, {
         "h" : 4,
         "i" : "4",
@@ -219,21 +221,21 @@
         "minW" : 2,
         "moved" : false,
         "static" : false,
-        "w" : 5,
+        "w" : 6,
         "x" : 0,
-        "y" : 11
+        "y" : 14
       }, {
-        "h" : 4,
+        "h" : 5,
         "i" : "5",
         "minH" : 3,
         "minW" : 2,
         "moved" : false,
         "static" : false,
-        "w" : 5,
-        "x" : 5,
-        "y" : 11
+        "w" : 6,
+        "x" : 6,
+        "y" : 7
       }, {
-        "h" : 5,
+        "h" : 7,
         "i" : "6",
         "minH" : 3,
         "minW" : 2,
@@ -244,6 +246,8 @@
         "y" : 2
       } ]
     },
+    "name" : "1od5miliona 2",
+    "uuid" : 3,
     "visualizations" : [ {
       "id" : "1",
       "type" : "DatetimeChart"
@@ -254,6 +258,7 @@
       "id" : "3",
       "type" : "LineChartActivity"
     }, {
+      "field" : "hashtags",
       "id" : "4",
       "type" : "WordCloud"
     }, {
@@ -263,8 +268,6 @@
     }, {
       "id" : "6",
       "type" : "PieChartMedias"
-    } ],
-    "name" : "1od5miliona 2",
-    "uuid" : 3
+    } ]
   } ]
 }

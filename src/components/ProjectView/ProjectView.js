@@ -130,6 +130,34 @@ class ProjectView extends React.Component {
     });
   }
 
+  onLoadDefault = () => {
+    const {
+      item,
+    } = this.state;
+    item.visualizations = [{
+      id: '1',
+      type: 'DatetimeChart',
+    }, {
+      id: '2',
+      type: 'BarChartUsers',
+    }, {
+      id: '3',
+      type: 'LineChartActivity',
+    }, {
+      field: 'hashtags',
+      id: '4',
+      type: 'WordCloud',
+    }, {
+      field: 'tweet',
+      id: '5',
+      type: 'WordCloud',
+    }, {
+      id: '6',
+      type: 'PieChartMedias',
+    }];
+    this.setState({ item });
+  }
+
   resetLayout() {
     this.setState({ layouts: {} });
   }
@@ -150,7 +178,7 @@ class ProjectView extends React.Component {
       visualizations,
     } = item;
     // console.log('visualizations');
-    // console.log(visualizations);
+    console.log(visualizations);
     // console.log(`Project ${name}`);
     // console.log(this.props.location.state);
     // console.log(filters);
@@ -163,7 +191,10 @@ class ProjectView extends React.Component {
             {' '}
             { name }
           </h4>
-          <LayoutBar onSaveToServer={this.onLayoutSaveToServer} />
+          <LayoutBar
+            onSaveToServer={this.onLayoutSaveToServer}
+            onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
+          />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
             <ResponsiveReactGridLayout
@@ -177,7 +208,7 @@ class ProjectView extends React.Component {
               onLayoutChange={(layout, layoutss) => this.onLayoutChange(layout, layoutss)
           }
             >
-              {visualizations.map(viz => (
+              {(visualizations) ? visualizations.map(viz => (
                 <VizPlaceholder
                   key={viz.id}
                   data-grid={{
@@ -186,7 +217,7 @@ class ProjectView extends React.Component {
                 >
                   {createChart(viz, client, index, this.addFilter, filters)}
                 </VizPlaceholder>
-              ))}
+              )) : undefined}
             </ResponsiveReactGridLayout>
           </div>
         </section>
