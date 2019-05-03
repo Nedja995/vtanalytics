@@ -6,7 +6,7 @@ import WordCloud from '../viz/WordCloud';
 import PieChartMedias from '../viz/PieChartMedias';
 import DatetimeChart from '../viz/DatetimeChart';
 
-export function createChart(item, esclient, esindex, addFilter, filters = []) {
+export function createChart(item, esclient, esindex, addFilter, filters = [], refresh = false) {
   let filterUsername;
   let filterMedia;
   let filterHashtag;
@@ -27,6 +27,7 @@ export function createChart(item, esclient, esindex, addFilter, filters = []) {
         filterUsername={filterUsername}
         filterMedia={filterMedia}
         filterHashtag={filterHashtag}
+        refresh={refresh}
             // filterDaterange={filterDaterange} this.addFilter({
         onFilter={(from, to) => {
           addFilter({

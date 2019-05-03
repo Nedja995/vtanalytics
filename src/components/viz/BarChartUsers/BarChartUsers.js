@@ -3,6 +3,7 @@ import ReactResizeDetector from 'react-resize-detector';
 import Vega from 'react-vega';
 import PropTypes from 'prop-types';
 import { Handler } from 'vega-tooltip';
+import { rangeType } from 'vega-lite/build/src/channel';
 import spec from './spec';
 import styles from './styles.css';
 import {
@@ -14,6 +15,8 @@ import {
 
 const heightMargin = 70;
 const widthMargin = 20;
+
+const randomString = () => Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 
 const tooltipOptions = {
   theme: 'custom',
@@ -38,7 +41,7 @@ class BarChartUsers extends Component {
     this.state = {
       width: props.width,
       height: props.height,
-      data: [{ key: 'User neki', doc_count: 28 }],
+      data: [...Array(20)].map(i => ({ key: randomString(), doc_count: Math.random() })),
     };
   }
 
@@ -105,13 +108,10 @@ class BarChartUsers extends Component {
     if (filterDaterange !== undefined) {
       query = addFilterDateRange(query, filterDaterange[0], filterDaterange[1]);
     }
-    await elasticsearch.search(query).then((resp) => {
-      const { buckets } = resp.aggregations.users;
-      // console.log(buckets);
-      this.setState({ data: buckets });
-    }, (err) => {
-      console.trace(err.message);
-    });
+    const resp = await elasticsearch.search(query);
+
+    const { buckets } = resp.aggregations.users;
+    this.setState({ data: buckets });
   }
 
   render() {

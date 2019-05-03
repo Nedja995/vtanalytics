@@ -4,9 +4,19 @@ export default [
   {
     path: '/login',
     exact: true,
-    component: () => import('../components/login'),
+    component: () => import('../components/User/Login'),
     seo: {
       title: 'Login | VTAnalytics',
+      description: 'Implementing Auth with ReactPWA is simple. Check out this fake auth example for more details',
+      image: LoginImage,
+    },
+  },
+  {
+    path: '/register',
+    exact: true,
+    component: () => import('../components/User/Register'),
+    seo: {
+      title: 'Register | VTAnalytics',
       description: 'Implementing Auth with ReactPWA is simple. Check out this fake auth example for more details',
       image: LoginImage,
     },

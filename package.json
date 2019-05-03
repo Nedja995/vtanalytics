@@ -23,7 +23,7 @@
     "cloudinary": "^1.14.0",
     "cors": "^2.8.5",
     "d3": "^5.9.2",
-    "elasticsearch": "^15.4.1",
+    "elasticsearch": "^16.0.0",
     "eslint-import-resolver-webpack": "^0.11.0",
     "firebase": "^5.9.1",
     "fork-ts-checker-webpack-plugin": "^1.0.1",

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Redirect } from 'react-router-dom';
-import GuestLayout from './guest-layout';
-import cookie from '../libs/cookie';
-import Authenticator from './fake-authenticator';
+import GuestLayout from '../../guest-layout';
+import cookie from '../../../libs/cookie';
+import Authenticator from '../../fake-authenticator';
 
-export default class Login extends React.Component {
-  onLoginRedirectUrl = '/dashboard';
+export default class Register extends React.Component {
+  onLoginRedirectUrl = '/login';
 
   constructor(props) {
     super(props);
@@ -34,12 +34,12 @@ export default class Login extends React.Component {
   handleSubmit(e) {
     if (e && e.preventDefault) e.preventDefault();
     const loginData = new FormData(e.target);
-    const username = loginData.get('username');
+    const email = loginData.get('email');
     const password = loginData.get('password');
-    if (username !== 'demo' || password !== 'demo') {
+    if (email !== 'demo' || password !== 'demo') {
       this.setState({
-        error: username !== 'demo' ? 'username' : 'password',
-        errorMsg: 'Please use username:password as demo:demo',
+        error: email !== 'demo' ? 'email' : 'password',
+        errorMsg: 'Please use email:password as demo:demo',
       });
     } else {
       cookie.setItem('secretKey', 'allowmein');
@@ -65,18 +65,18 @@ export default class Login extends React.Component {
         <div className="columns is-centered p-t-xl p-r-md p-l-md">
           <div className="column is-half">
             <div className="box">
-              <h1 className="title">Login</h1>
+              <h1 className="title">Register</h1>
               <form onSubmit={e => this.handleSubmit(e)}>
                 <div className="field">
-                  <label className="label" htmlFor="username">
-                    username
+                  <label className="label" htmlFor="email">
+                    email
                     <div className="control">
                       <input
                         defaultValue="demo"
-                        id="username"
-                        name="username"
-                        className={`input ${error === 'username' ? 'is-danger' : ''}`}
-                        type="text"
+                        id="email"
+                        name="email"
+                        className={`input ${error === 'email' ? 'is-danger' : ''}`}
+                        type="email"
                         placeholder="Username input"
                       />
                     </div>
@@ -99,7 +99,7 @@ export default class Login extends React.Component {
                 </div>
                 <div className="field is-grouped">
                   <div className="control">
-                    <button type="submit" className="button is-link">Login</button>
+                    <button type="submit" className="button is-link">Register</button>
                   </div>
                 </div>
                 {

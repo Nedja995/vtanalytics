@@ -1,13 +1,17 @@
 import React from 'react';
+import { Redirect } from 'react-router-dom';
 import GuestLayout from '../guest-layout';
 import { startScrapping } from '../../libs/data/scrapper';
 
 export default class StartProject extends React.Component {
+  onLoginRedirectUrl = '/dashboards';
+
   constructor(props) {
     super(props);
     this.state = {
       error: '',
       errorMsg: '',
+      redirect: false,
     };
   }
 
@@ -38,8 +42,11 @@ export default class StartProject extends React.Component {
     const {
       error,
       errorMsg,
+      redirect,
     } = this.state;
-
+    if (redirect) {
+      return <Redirect to={this.onLoginRedirectUrl} />;
+    }
     return (
       <GuestLayout>
         <div className="columns is-centered p-t-xl p-r-md p-l-md">

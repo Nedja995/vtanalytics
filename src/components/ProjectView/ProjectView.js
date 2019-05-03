@@ -6,10 +6,13 @@ import GuestLayout from '../guest-layout';
 import VizPlaceholder from '../VizPlaceholder';
 // import BarChart from '../viz/BarChart';
 
-import ResponsiveReactGridLayout, { originalLayouts, saveToLS } from './layout-utils';
+import ResponsiveReactGridLayout, { localLayouts, saveToLS, defaultLayouts } from './layout-utils';
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
 import { createChart } from './create-charts';
+import { TwitterVizualization } from '../TwitterVizualization';
+// import { create } from './default-layout';
+import styles from './styles.css';
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -19,10 +22,21 @@ class ProjectView extends React.Component {
   constructor(props) {
     super(props);
     const { item } = props.location.state;
-    const { layouts } = item;
-    console.log(layouts);
+    let { layouts } = item;
+    // if (!layouts) {
+    //   // eslint-disable-next-line prefer-destructuring
+    //   layouts = props.layouts;
+    // }
+    if (layouts === undefined || layouts.length) {
+      console.log('use local layout');
+      layouts = localLayouts(item.uuid);
+      // item.layouts = layouts;
+    }
+    // item.layouts = layouts;
+    console.log('item');
+    console.log(item);
     this.state = {
-      layouts: layouts ? JSON.parse(JSON.stringify(layouts)) : {},
+      layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
       client: undefined,
       filters: [],
       item,
@@ -31,6 +45,7 @@ class ProjectView extends React.Component {
   }
 
   componentDidMount() {
+    // ELASTICSEARCH
     const client = new Client({
       host: 'localhost:9200',
       log: 'info',
@@ -47,12 +62,18 @@ class ProjectView extends React.Component {
     });
   }
 
-  onLayoutChange(layout, layouts) {
+  onLayoutChange = (layout, layouts) => {
     console.log('layout change');
-    //  console.log(layout);
+    // console.log(layout);
+    // console.log(JSON.stringify(layouts));
+    // if (layouts.length > 0) {
+    // const { item } = this.state;
+
     // console.log(layouts);
-    saveToLS('layouts', layouts);
+    // saveToLS('layouts', layouts);
+    // item.layouts = layouts;
     this.setState({ layouts });
+    // }
   }
 
   async getDocsCount() {
@@ -130,59 +151,76 @@ class ProjectView extends React.Component {
     });
   }
 
+  onLayoutSaveToLocal = () => {
+    console.log('Save local');
+    const { layouts, item } = this.state;
+    console.log(layouts);
+    saveToLS(item.uuid, 'layouts', layouts);
+  }
+
+  onLoadLocal = () => {
+    console.log('Load local');
+    const { item } = this.state;
+    // item.layouts = localLayouts;
+    this.setState({ layouts: localLayouts(item.uuid) });
+  }
+
+  onLoadServer = () => {
+    console.log('Load server');
+    const { firebase } = this.props;
+    const { item } = this.state;
+    firebase.db.ref(`Projects/${item.uuid}/layouts`)
+      .once('value', (snap) => {
+        const layouts = snap.val();
+        this.setState({ layouts });
+      });
+  }
+
   onLoadDefault = () => {
+    console.log('load default');
     const {
       item,
     } = this.state;
     item.visualizations = [{
-      id: '1',
+      id: '0',
       type: 'DatetimeChart',
     }, {
-      id: '2',
+      id: '1',
       type: 'BarChartUsers',
     }, {
-      id: '3',
+      id: '2',
       type: 'LineChartActivity',
     }, {
       field: 'hashtags',
-      id: '4',
+      id: '3',
       type: 'WordCloud',
     }, {
       field: 'tweet',
-      id: '5',
+      id: '4',
       type: 'WordCloud',
     }, {
-      id: '6',
+      id: '5',
       type: 'PieChartMedias',
     }];
-    this.setState({ item });
-  }
-
-  resetLayout() {
-    this.setState({ layouts: {} });
+    item.layouts = defaultLayouts;
+    this.setState({
+      item,
+      layouts: defaultLayouts,
+    });
   }
 
   render() {
     const {
-      layouts,
       client,
       filters,
+      layouts,
       item,
     } = this.state;
-    // console.log('layouts');
-    // console.log(layouts);
-    // eslint-disable-next-line react/destructuring-assignment
     const {
       name,
       index,
       visualizations,
     } = item;
-    // console.log('visualizations');
-    console.log(visualizations);
-    // console.log(`Project ${name}`);
-    // console.log(this.props.location.state);
-    // console.log(filters);
-
     return (
       <GuestLayout>
         <section className="m-t-lg">
@@ -193,32 +231,43 @@ class ProjectView extends React.Component {
           </h4>
           <LayoutBar
             onSaveToServer={this.onLayoutSaveToServer}
-            onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
+            // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
+            onLoadDefault={this.onLoadDefault}
+            onLoadServer={this.onLoadServer}
+            onSaveToLocal={this.onLayoutSaveToLocal}
+            onLoadLocal={this.onLoadLocal}
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
+            {(client && visualizations)
+            && (
             <ResponsiveReactGridLayout
               className="layout"
+              onLayoutChange={this.onLayoutChange}
               // isDraggable={false}
               cols={{
                 lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
               }}
               rowHeight={80}
               layouts={layouts}
-              onLayoutChange={(layout, layoutss) => this.onLayoutChange(layout, layoutss)
-          }
             >
-              {(visualizations) ? visualizations.map(viz => (
-                <VizPlaceholder
-                  key={viz.id}
-                  data-grid={{
-                    w: 5, h: 4, x: 0, y: 2, minW: 2, minH: 3, // Load from saved layout
-                  }}
+              {visualizations.map(viz => (
+                <div
+                  // className={`${styles.max}`}
+                  key={viz.id.toString()}
                 >
-                  {createChart(viz, client, index, this.addFilter, filters)}
-                </VizPlaceholder>
-              )) : undefined}
+                  {TwitterVizualization(
+                    client,
+                    index,
+                    viz.type,
+                    {},
+                    filters,
+                  )}
+                </div>
+              ))}
             </ResponsiveReactGridLayout>
+            )
+            }
           </div>
         </section>
       </GuestLayout>

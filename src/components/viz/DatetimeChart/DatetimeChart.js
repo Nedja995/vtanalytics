@@ -21,6 +21,7 @@ class DatetimeChart extends Component {
     filterUsername: undefined,
     filterMedia: undefined,
     filterHashtag: undefined,
+    refresh: false,
     // filterDaterange: undefined,
     // eslint-disable-next-line no-unused-vars
     onFilter: (...args) => { },
@@ -156,6 +157,7 @@ class DatetimeChart extends Component {
   }
 
   render() {
+    const { refresh } = this.props;
     const {
       width,
       height,
@@ -190,6 +192,7 @@ DatetimeChart.propTypes = {
   filterUsername: PropTypes.string,
   filterMedia: PropTypes.string,
   filterHashtag: PropTypes.string,
+  refresh: PropTypes.bool,
   // filterDaterange: PropTypes.arrayOf(PropTypes.number),
   onFilter: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
