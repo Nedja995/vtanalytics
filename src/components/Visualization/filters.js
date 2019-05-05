@@ -1,3 +1,5 @@
+/* eslint-disable no-plusplus */
+import _ from 'lodash';
 import { getSpecs } from '../TwitterVizualization';
 
 const specs = getSpecs();
@@ -21,18 +23,20 @@ const addFilter = (query, filterQuery) => {
 
 export default function getFiltersQuery(query, filters = []) {
   const retQuery = query;
-  // eslint-disable-next-line no-plusplus
   for (let j = 0; j < filters.length; j++) {
     const filter = filters[j];
     // Find spec with this filter
     const spec = specs.find(i => i.filterName === filter.name);
-    let targetQuery = {};
-    if (spec.makeFilterQuery) {
-      targetQuery = spec.makeFilterQuery(spec.filterQuery, filter.value);
-      addFilter(retQuery, targetQuery);
-    } else if (spec.filterQuery) {
-      targetQuery = spec.filterQuery;
-      addFilter(retQuery, targetQuery);
+    if (spec.filterQuery && spec.filterValuesPath) {
+      const filterQ = Object.assign({}, spec.filterQuery);
+      if (Array.isArray(filter.value)) {
+        for (let x = 0; x < filter.value.length; x++) {
+          _.set(filterQ, spec.filterValuesPath[x], filter.value[x]);
+        }
+      } else {
+        _.set(filterQ, spec.filterValuesPath[0], filter.value);
+      }
+      addFilter(retQuery, filterQ);
     } else {
       // No filter query defined
       console.log(`No filterQuery in spec ${spec.name}`);

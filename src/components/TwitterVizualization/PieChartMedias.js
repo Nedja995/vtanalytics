@@ -23,6 +23,9 @@ const PieChartMedias = {
     }
   },
   "responseDataPath": "aggregations.medias.buckets",
+  "filterValuesPath": [
+    "script.script.params.value"
+  ],
   "filterQuery": {
     "script": {
       "script": {
@@ -33,11 +36,6 @@ const PieChartMedias = {
         }
       }
     }
-  },
-  makeFilterQuery: (query, value) => {
-    const clone = query;
-    clone.script.script.params.value = value;
-    return clone;
   },
   "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",

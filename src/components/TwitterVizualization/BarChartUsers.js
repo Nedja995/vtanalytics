@@ -16,17 +16,15 @@ const BarChartUsers = {
     }
   },
   "responseDataPath": "aggregations.users.buckets",
+  "filterValuesPath": [
+    "match_phrase.username.query"
+  ],
   "filterQuery": {
     "match_phrase": {
       "username": {
         "query": 'value'
       }
     }
-  },
-  makeFilterQuery: (query, value) => {
-    const clone = Object.assign({}, query);
-    clone.match_phrase.username.query = value;
-    return clone;
   },
   "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",

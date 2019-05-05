@@ -18,17 +18,15 @@ export default {
     }
   },
   "responseDataPath": "aggregations.words.buckets",
+  "filterValuesPath": [
+    "match_phrase.hashtags.query"
+  ],
   "filterQuery": {
     "match_phrase": {
       "hashtags": {
         "query": "value"
       }
     }
-  },
-  makeFilterQuery: (query, value) => {
-    const clone = query;
-    clone.match_phrase.hashtags.query = value;
-    return clone;
   },
   "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",

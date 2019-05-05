@@ -32,14 +32,6 @@ export default {
       }
     }
   },
-  makeFilterQuery: (query, value) => {
-    const clone = Object.assign({}, query);
-    const from = value[0];
-    const to = value[1];
-    clone.range.date.gte = from;
-    clone.range.date.lt = to;
-    return clone;
-  },
   "spec": {
     "$schema": "https://vega.github.io/schema/vega-lite/v3.json",
     "width": 500,
