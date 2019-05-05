@@ -38,7 +38,7 @@ const PieChartMedias = {
     }
   },
   "vegaSpec": {
-    "schema": "https://vega.github.io/schema/vega/v5.json",
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 350,
     "height": 350,
     "autosize": { "type": "fit", "contains": "padding", "resize": false },

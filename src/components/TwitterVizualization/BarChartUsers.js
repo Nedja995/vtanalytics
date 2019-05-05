@@ -27,7 +27,7 @@ const BarChartUsers = {
     }
   },
   "vegaSpec": {
-    "schema": "https://vega.github.io/schema/vega/v5.json",
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 400,
     "height": 400,
     "padding": {

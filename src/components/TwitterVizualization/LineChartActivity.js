@@ -24,7 +24,7 @@ const LineChartActivity = {
   },
   "responseDataPath": "aggregations.tweets.buckets",
   "vegaSpec": {
-    "schema": "https://vega.github.io/schema/vega/v5.json",
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 500,
     "height": 300,
     "padding": {

@@ -29,12 +29,4 @@ export default [
       title: 'Logging out...',
     },
   },
-  {
-    path: '/dashboard',
-    exact: true,
-    component: () => import('../components/dashboard'),
-    seo: {
-      title: 'User dashboard | VTAnalytics',
-    },
-  },
 ];

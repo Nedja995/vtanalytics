@@ -2,6 +2,9 @@
 # Otwint Dashboard
 Progressive Web Application
 
+TODO:
+vrati onaj symbol u vega spec baca warning i usporava
+
 ### Quick Start
 Install the dependencies:
 ```bash

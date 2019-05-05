@@ -29,7 +29,7 @@ export default {
     }
   },
   "vegaSpec": {
-    "schema": "https://vega.github.io/schema/vega/v5.json",
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 600,
     "height": 400,
     "autosize": { "type": "fit", "contains": "padding", "resize": true },
