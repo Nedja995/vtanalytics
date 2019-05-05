@@ -1,12 +1,11 @@
 import GuestRoutes from './pages/guest';
 import AuthRoutes from './pages/auth';
-// import SplashScreen from './pages/splash';
 
 export default class Routes {
   // eslint-disable-next-line
   apply(routeHandler) {
     routeHandler.setPwaSchema({
-      name: 'VincaTect Analytics',
+      name: 'VT Analytics',
       short_name: 'VTAnalytics',
     });
     routeHandler.setDefaultSeoSchema({
@@ -16,7 +15,6 @@ export default class Routes {
     const routes = [
       ...GuestRoutes,
       ...AuthRoutes,
-      // ...SplashScreen,
     ];
 
     routeHandler.hooks.initRoutes.tapPromise('AppRoutes', async () => {

@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactPWAIcon from './resources/img/react-pwa.png';
-// import Firebase, { FirebaseContext } from './components/Firebase';
 
 export default class Server {
   // eslint-disable-next-line

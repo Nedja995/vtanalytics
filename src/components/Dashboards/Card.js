@@ -24,8 +24,6 @@ const Card = (props) => {
     min_date,
     max_date,
   } = item;
-  // console.log(min_date);
-  // console.log(progress);
   return (
     <div className="card" {...props} style={{ backgroundColor: getColor(progress) }}>
       <header className="card-header">
@@ -59,15 +57,6 @@ const Card = (props) => {
         {(min_date) ? <p>{`${min_date} --> ${max_date}`}</p> : undefined}
         <div className="content">
           {description}
-          {/* {!!link.length && (
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer noopener nofollow"
-            >
-                  Read more
-            </a>
-            )} */}
         </div>
       </div>
     </div>
@@ -83,6 +72,5 @@ Card.propTypes = {
     description: PropTypes.string,
   }).isRequired,
   // onRemoveFunc: PropTypes.func,
-  // link: PropTypes.string.isRequired,
 };
 export default Card;

@@ -14,8 +14,6 @@ const config = {
 class Firebase {
   constructor() {
     app.initializeApp(config);
-
-    /* Helper */
     // console.log('firebase');
     this.serverValue = app.database.ServerValue;
     // console.log(this.serverValue);
@@ -23,34 +21,30 @@ class Firebase {
     this.db = app.database();
     this.auth = app.auth();
     this.projectsRef = this.db.ref('Projects/');
-    // projectsRef.on('value', (snapshot) => {
-    //   const projs = snapshot.val();
-    //   console.log(projs);
-    // });
     /* Social Sign In Method Provider */
   }
 
   // *** Auth API ***
 
-  doCreateUserWithEmailAndPassword = (email, password) =>
-    // eslint-disable-next-line implicit-arrow-linebreak
-    this.auth.createUserWithEmailAndPassword(email, password)
+  // doCreateUserWithEmailAndPassword = (email, password) =>
+  //   // eslint-disable-next-line implicit-arrow-linebreak
+  //   this.auth.createUserWithEmailAndPassword(email, password)
 
-  doSignInWithEmailAndPassword = (email, password) =>
-    // eslint-disable-next-line implicit-arrow-linebreak
-    this.auth.signInWithEmailAndPassword(email, password)
+  // doSignInWithEmailAndPassword = (email, password) =>
+  //   // eslint-disable-next-line implicit-arrow-linebreak
+  //   this.auth.signInWithEmailAndPassword(email, password)
 
-  doSignOut = () =>
-    // eslint-disable-next-line implicit-arrow-linebreak
-    this.auth.signOut()
+  // doSignOut = () =>
+  //   // eslint-disable-next-line implicit-arrow-linebreak
+  //   this.auth.signOut()
 
-  doPasswordReset = email =>
-    // eslint-disable-next-line implicit-arrow-linebreak
-    this.auth.sendPasswordResetEmail(email)
+  // doPasswordReset = email =>
+  //   // eslint-disable-next-line implicit-arrow-linebreak
+  //   this.auth.sendPasswordResetEmail(email)
 
-  doPasswordUpdate = password =>
-    // eslint-disable-next-line implicit-arrow-linebreak
-    this.auth.currentUser.updatePassword(password)
+  // doPasswordUpdate = password =>
+  //   // eslint-disable-next-line implicit-arrow-linebreak
+  //   this.auth.currentUser.updatePassword(password)
 
   // *** User API ***
 

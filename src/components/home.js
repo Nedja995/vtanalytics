@@ -44,68 +44,127 @@ export default () => (
       <div className="hero-body">
         <div className="container">
           <h1 className="title">
-            VincaTec Analytics
+            VT Analytics
           </h1>
           <h2 className="subtitle">
-            Track & Analyze Twitter Trends
+            OpenSource Vega-ElasticSearch Dashboard
           </h2>
         </div>
       </div>
     </section>
+
     <section className="m-t-lg">
       <div className="container p-l-md p-r-md">
+        <h5 className="title is-5">
+        Inspired by Kibana. Currently can be consider as twint dashboard.
+        </h5>
+        <div className="columns">
+          <Column
+            title="Progressive Web Application"
+            description="Works on mobile devices without installing and offline when you already download data."
+            link="/dashboards"
+          />
+          {/* <Column
+            title="Dashboards"
+            description="Explore dashboard for interesting projects/analysis."
+            link="/dashboards"
+          /> */}
+          <Column
+            title="Easy extensible"
+            description="Define new visualization in JSON specification, embeding Kibana spec and ElasticSearch queries."
+            link="/howto/visualization"
+          />
+          <Column
+            title="Hosting public"
+            description="This is maked for public host and use, not like Kibana which is more for in-house."
+            link="/howto/host"
+          />
+
+        </div>
+        <div className="columns">
+          <Column
+            title="Overview - Requirements"
+            description="ElasticSearch.
+            Firebase Realtime for storing projects metadata.
+            VTAnalytics_server(flask,celery) for making new projects."
+            link="/howto/overview"
+          />
+          <Column
+            title="Project View"
+            description="Dynamically add/remove visualizations or make new layout
+            with simple drag&drop in the flexible grid layout."
+            link="/howto/project"
+          />
+          <Column
+            title="User Roles"
+            description="Only loged users can edit or start new projects.
+            Currently no roles so only admin are allowed to register new users (they all will have full control)."
+            link="/howto/overview"
+          />
+        </div>
         <h4 className="title is-4">
-          Watch on twitter trends with this Progressive Web Application. Works also offline and on mobile devices without installing.
+          Features - Twitter
         </h4>
         <div className="columns">
           <Column
-            title="Dashboards"
-            description="Explore DASHBOARDS for Interesting Projects/Analysis."
-            link="/dashboards"
+            title="Twint"
+            description="Currently may be consider as dashboard only for twint."
+            link="https://github.com/twintproject/twint"
           />
           <Column
-            title="Find Promoted Campaigns"
-            description="Detect Anomalies with DETAIL AND CONFIGURABLE GRAPHS"
-            link=""
+            title="Easy twitter scrapping"
+            description="Make new project with simple dialog and start scrapping."
+            link="/startProject"
           />
           <Column
-            title="Detect Influencers and Media Sharing Trends"
-            description="Detect most influent Profiles and look at most shared Media."
-            link=""
+            title="Project types"
+            description="Can do different analysis. eg. User, Hashtags/keywords."
+            link="/howto/projecttypes"
           />
         </div>
         <div className="columns">
           <Column
             title="Detect Comunities and Micro-Comunities"
             description="Detect Target Comunity on Node Graph and export for further use."
-            link=""
+            link="/howto/twitter/community"
           />
           <Column
-            title="Write Comments and Share"
-            description="Discuss about Topics and share it."
-            link=""
+            title="Detect automated profiles"
+            description="There is visualization for showing automated profiles."
+            link="/howto/twitter/automated"
+          />
+          <Column
+            title="Brand metrics"
+            description="Watch at trend impacts with usual visualizations."
+            link="/howto/twitter/brand"
           />
         </div>
         <h4 className="title is-4">
-          Guide
+          Features - Media Monitoring
         </h4>
         <div className="columns">
           <Column
-            title="Tut 1"
-            description="Fan of SASS and PostCSS/CSSNext? well @pawjs/sass can help you
-            add sass support very easily to your project."
-            link="https://www.reactpwa.com/docs/en/plugin-sass.html"
+            title="Data scrapping"
+            description="Again twiter because every media have profiles there
+            and publishing all their news so it is easy to scrap headlines and urls."
+            link="/howto/media/scrapping"
           />
           <Column
-            title="Tut 2"
-            description="Oh yes it is very simple to deploy and we already have tutorials for Heroku, Amazon EC2 & Digital Ocean"
-            link="https://www.reactpwa.com/docs/en/deploying-to-heroku.html"
+            title="Headlines"
+            description="Analyze most used words or phrases."
+            link="/howto/media/headlines"
           />
+        </div>
+        <h4 className="title is-4">
+          More
+        </h4>
+        <div className="columns">
           <Column
-            title="Tut 3"
-            description=""
-            link=""
+            title="ReactPWA & PawJS"
+            description="Used ReactPWA boilerplate which is based on PawJS. Great things!"
+            link="https://github.com/Atyantik/react-pwa"
           />
+
         </div>
       </div>
     </section>

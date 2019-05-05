@@ -92,12 +92,7 @@ class Dashboards extends React.Component {
   onDataChange = (snapshot) => {
     const projects = snapshot.val();
     // console.log(projects);
-    // eslint-disable-next-line no-param-reassign
     // projects.forEach((element) => { element.key = element.name; });
-    // Object.keys(projects).forEach((key) => {
-    //   console.log(projects[key]);
-    //   projects[key] = projects[key].name;
-    // });
     this.setState({ projects }, this.updateDocsCount);
   }
 
@@ -125,7 +120,6 @@ class Dashboards extends React.Component {
         this.setState({ projects });
       }
     }
-    // this.setState({ projects });
   }
 
   render() {

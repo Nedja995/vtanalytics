@@ -7,7 +7,7 @@ export default [
     component: () => import('../components/User/Login'),
     seo: {
       title: 'Login | VTAnalytics',
-      description: 'Implementing Auth with ReactPWA is simple. Check out this fake auth example for more details',
+      description: 'Login to access more features like making new projects and edit existing',
       image: LoginImage,
     },
   },
@@ -17,7 +17,7 @@ export default [
     component: () => import('../components/User/Register'),
     seo: {
       title: 'Register | VTAnalytics',
-      description: 'Implementing Auth with ReactPWA is simple. Check out this fake auth example for more details',
+      description: 'Register but currently not supported',
       image: LoginImage,
     },
   },

@@ -2,9 +2,6 @@
 # Otwint Dashboard
 Progressive Web Application
 
-TODO:
-vrati onaj symbol u vega spec baca warning i usporava
-
 ### Quick Start
 Install the dependencies:
 ```bash
@@ -35,4 +32,4 @@ Template project
 *[https://github.com/Atyantik/react-pwa](https://github.com/Atyantik/react-pwa)*
 
 #### License
-This project is licensed under the MIT license, Copyright (c) 2018 [Atyantik Technologies Private Limited](https://www.atyantik.com/). For more information see [LICENSE.md](https://github.com/atyantik/react-pwa/blob/master/LICENSE.md).
+This project is licensed under the MIT license, Copyright (c) 2018 [Nedja995](https://github.com/Nedja995/)
