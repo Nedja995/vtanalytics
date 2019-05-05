@@ -2,11 +2,11 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 export default {
-  type: "DatetimeChart",
-  isVegaLite: true,
-  filterName: "daterange",
-  ignoreFilters: true,
-  queryBody: {
+  "type": "DatetimeChart",
+  "isVegaLite": true,
+  "filterName": "daterange",
+  "ignoreFilters": true,
+  "queryBody": {
     "aggs": {
       "tweets": {
         "date_histogram": {
@@ -18,7 +18,12 @@ export default {
       }
     }
   },
-  filterQuery: {
+  "responseDataPath": "aggregations.tweets.buckets",
+  "filterValuesPath": [
+    "range.date.gte",
+    "range.date.lt"
+  ],
+  "filterQuery": {
     "range": {
       "date": {
         "gte": "fromvalue",
@@ -35,11 +40,7 @@ export default {
     clone.range.date.lt = to;
     return clone;
   },
-  getData: (response) => {
-    const { buckets } = response.aggregations.tweets;
-    return { data: buckets };
-  },
-  spec: {
+  "spec": {
     "$schema": "https://vega.github.io/schema/vega-lite/v3.json",
     "width": 500,
     "height": 300,

@@ -2,9 +2,9 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const PieChartMedias = {
-  type: "PieChartMedias",
-  filterName: "media",
-  queryBody: {
+  "type": "PieChartMedias",
+  "filterName": "media",
+  "queryBody": {
     "aggs": {
       "medias": {
         "terms": {
@@ -22,7 +22,8 @@ const PieChartMedias = {
       }
     }
   },
-  filterQuery: {
+  "responseDataPath": "aggregations.medias.buckets",
+  "filterQuery": {
     "script": {
       "script": {
         "source": "boolean compare(Supplier s, def v) {return s.get() == v;}compare(() -> { def st = doc['tweet.raw'].value;\ndef ret = '';\n\nint start = st.indexOf('http');\nif(start > -1) {\nret = st.substring(start);\n}\nelse {\nstart = st.indexOf('www');\nif(start > -1) {ret = st.substring(start);}\nelse {start = st.indexOf('://');if(start > -1) {ret = st.substring(start);}}\n}\n\nint end = ret.indexOf(' ');\nif(end > -1){ret = ret.substring(0, end - 2);}\n\ndef dStart = ret.indexOf('://');\nif(dStart > -1){ret = ret.substring(dStart + 3);}\n\ndStart = ret.indexOf('www.');\nif(dStart > -1){ret = ret.substring(dStart + 4);}\n\n\ndef dEnd = ret.indexOf('/');\nif(dEnd > -1){ret = ret.substring(0, dEnd);}\n\nreturn ret; }, params.value);",
@@ -38,11 +39,7 @@ const PieChartMedias = {
     clone.script.script.params.value = value;
     return clone;
   },
-  getData: (response) => {
-    const { buckets } = response.aggregations.medias;
-    return { data: buckets };
-  },
-  spec: {
+  "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 350,
     "height": 350,

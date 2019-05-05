@@ -2,10 +2,10 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const BarChartUsers = {
-  type: "BarChartUsers",
-  filterName: "username",
-  paddingHorizontal: 60,
-  queryBody: {
+  "type": "BarChartUsers",
+  "filterName": "username",
+  "paddingHorizontal": 60,
+  "queryBody": {
     "aggs": {
       "users": {
         "terms": {
@@ -15,7 +15,8 @@ const BarChartUsers = {
       }
     }
   },
-  filterQuery: {
+  "responseDataPath": "aggregations.users.buckets",
+  "filterQuery": {
     "match_phrase": {
       "username": {
         "query": 'value'
@@ -27,11 +28,7 @@ const BarChartUsers = {
     clone.match_phrase.username.query = value;
     return clone;
   },
-  getData: (response) => {
-    const { buckets } = response.aggregations.users;
-    return { data: buckets };
-  },
-  spec: {
+  "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 400,
     "height": 400,

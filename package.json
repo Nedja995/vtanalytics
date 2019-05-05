@@ -27,6 +27,7 @@
     "eslint-import-resolver-webpack": "^0.11.0",
     "firebase": "^5.9.1",
     "fork-ts-checker-webpack-plugin": "^1.0.1",
+    "loadash": "^1.0.0",
     "prop-types": "^15.7.2",
     "react": "^16.8.5",
     "react-css-grid": "^2.0.0-0",

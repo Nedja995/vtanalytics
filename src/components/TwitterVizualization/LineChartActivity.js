@@ -2,8 +2,8 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const LineChartActivity = {
-  type: "LineChartActivity",
-  queryBody: {
+  "type": "LineChartActivity",
+  "queryBody": {
     "aggs": {
       "tweets": {
         "date_histogram": {
@@ -22,11 +22,8 @@ const LineChartActivity = {
       }
     }
   },
-  getData: (response) => {
-    const { buckets } = response.aggregations.tweets;
-    return { data: buckets };
-  },
-  spec: {
+  "responseDataPath": "aggregations.tweets.buckets",
+  "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 500,
     "height": 300,

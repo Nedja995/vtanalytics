@@ -5,7 +5,6 @@
 import React from 'react';
 import { Graph } from 'react-d3-graph';
 import GuestLayout from './guest-layout';
-import BarChart from './viz/BarChart';
 
 // graph payload (with minimalist structure)
 const data = {

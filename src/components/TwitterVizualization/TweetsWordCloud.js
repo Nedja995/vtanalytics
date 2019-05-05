@@ -2,10 +2,10 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 export default {
-  type: "Tweets WordCloud",
-  field: "hashtags",
-  filterName: "word",
-  queryBody: {
+  "type": "Tweets WordCloud",
+  "field": "hashtags",
+  "filterName": "word",
+  "queryBody": {
     "aggs": {
       "words": {
         "terms": {
@@ -18,7 +18,8 @@ export default {
       }
     }
   },
-  filterQuery: {
+  "responseDataPath": "aggregations.words.buckets",
+  "filterQuery": {
     "match_phrase": {
       "tweet": {
         "query": "value"
@@ -30,11 +31,7 @@ export default {
     clone.match_phrase.tweet.query = value;
     return clone;
   },
-  getData: (response) => {
-    const { buckets } = response.aggregations.words;
-    return { data: buckets };
-  },
-  spec: {
+  "spec": {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 600,
     "height": 400,

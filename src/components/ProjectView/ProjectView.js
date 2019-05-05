@@ -8,7 +8,7 @@ import ResponsiveReactGridLayout, { localLayouts, saveToLS, defaultLayouts }
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
 import { getSpec } from '../TwitterVizualization';
-import styles from './styles.css';
+// import styles from './styles.css';
 import Vizualization from '../Visualization';
 
 class ProjectView extends React.Component {

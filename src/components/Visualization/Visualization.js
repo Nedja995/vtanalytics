@@ -18,6 +18,7 @@ const tooltipOptions = {
 
 const isNullOrEmpty = str => str === undefined || str.length === 0;
 
+
 class Visualization extends Component {
     // Set default props
     static defaultProps = {
@@ -54,7 +55,6 @@ class Visualization extends Component {
       } = this.state;
       const {
         elasticsearch,
-        filters,
         visSpec,
       } = this.props;
       if (data.length !== nextState.data.length
@@ -112,7 +112,7 @@ class Visualization extends Component {
         filtered = getFiltersQuery(filtered, filters);
       }
       const resp = await elasticsearch.search(filtered);
-      const { data } = visSpec.getData(resp);
+      const data = _.get(resp, visSpec.responseDataPath, []);
       return data;
     }
 
@@ -212,9 +212,8 @@ Visualization.propTypes = {
   visSpec: PropTypes.shape({
     isVegaLite: PropTypes.bool,
     filterName: PropTypes.string,
-    field: PropTypes.string,
     queryBody: PropTypes.object.isRequired,
-    getData: PropTypes.func.isRequired,
+    responseDataPath: PropTypes.string.isRequired,
     spec: PropTypes.object.isRequired,
   }).isRequired,
   // eslint-disable-next-line react/forbid-prop-types
