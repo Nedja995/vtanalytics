@@ -3,16 +3,13 @@ import PropTypes from 'prop-types';
 import { Client } from 'elasticsearch';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
-import VizPlaceholder from '../VizPlaceholder';
-// import BarChart from '../viz/BarChart';
-
-import ResponsiveReactGridLayout, { localLayouts, saveToLS, defaultLayouts } from './layout-utils';
+import ResponsiveReactGridLayout, { localLayouts, saveToLS, defaultLayouts }
+  from './layout-utils';
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
-import { createChart } from './create-charts';
-import { TwitterVizualization } from '../TwitterVizualization';
-// import { create } from './default-layout';
+import { getSpec } from '../TwitterVizualization';
 import styles from './styles.css';
+import Vizualization from '../Visualization';
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -23,18 +20,14 @@ class ProjectView extends React.Component {
     super(props);
     const { item } = props.location.state;
     let { layouts } = item;
-    // if (!layouts) {
-    //   // eslint-disable-next-line prefer-destructuring
-    //   layouts = props.layouts;
-    // }
     if (layouts === undefined || layouts.length) {
       console.log('use local layout');
       layouts = localLayouts(item.uuid);
       // item.layouts = layouts;
     }
     // item.layouts = layouts;
-    console.log('item');
-    console.log(item);
+    // console.log('item');
+    // console.log(item);
     this.state = {
       layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
       client: undefined,
@@ -64,16 +57,7 @@ class ProjectView extends React.Component {
 
   onLayoutChange = (layout, layouts) => {
     console.log('layout change');
-    // console.log(layout);
-    // console.log(JSON.stringify(layouts));
-    // if (layouts.length > 0) {
-    // const { item } = this.state;
-
-    // console.log(layouts);
-    // saveToLS('layouts', layouts);
-    // item.layouts = layouts;
     this.setState({ layouts });
-    // }
   }
 
   async getDocsCount() {
@@ -87,6 +71,7 @@ class ProjectView extends React.Component {
 
   addFilter = ({ name, value }) => {
     let { filters } = this.state;
+    filters = filters.slice();
     // console.log(`add filter ${name}`);
     if (name === 'daterange') {
       // console.log(`from: ${value[0]} - ${value[1]}`);
@@ -114,6 +99,7 @@ class ProjectView extends React.Component {
 
   removeFilter = ({ name, value }) => {
     let { filters } = this.state;
+    filters = filters.slice();
     // console.log(`remove filter ${name}`);
     filters = filters.filter(el => el.name !== name || el.value !== value);
     // dirty
@@ -154,7 +140,7 @@ class ProjectView extends React.Component {
   onLayoutSaveToLocal = () => {
     console.log('Save local');
     const { layouts, item } = this.state;
-    console.log(layouts);
+    // console.log(layouts);
     saveToLS(item.uuid, 'layouts', layouts);
   }
 
@@ -191,13 +177,11 @@ class ProjectView extends React.Component {
       id: '2',
       type: 'LineChartActivity',
     }, {
-      field: 'hashtags',
       id: '3',
-      type: 'WordCloud',
+      type: 'Hashtags WordCloud',
     }, {
-      field: 'tweet',
       id: '4',
-      type: 'WordCloud',
+      type: 'Tweets WordCloud',
     }, {
       id: '5',
       type: 'PieChartMedias',
@@ -221,6 +205,9 @@ class ProjectView extends React.Component {
       index,
       visualizations,
     } = item;
+    // console.log(filters);
+    // console.log(layouts);
+    // console.log(visualizations);
     return (
       <GuestLayout>
         <section className="m-t-lg">
@@ -251,20 +238,28 @@ class ProjectView extends React.Component {
               rowHeight={80}
               layouts={layouts}
             >
-              {visualizations.map(viz => (
-                <div
-                  // className={`${styles.max}`}
-                  key={viz.id.toString()}
-                >
-                  {TwitterVizualization(
-                    client,
-                    index,
-                    viz.type,
-                    {},
-                    filters,
-                  )}
-                </div>
-              ))}
+              {visualizations.map((viz) => {
+                // console.log('ds');
+                const spec = getSpec(viz.type);
+                if (spec !== undefined) {
+                  return (
+                    <div
+                    // className={`${styles.max}`}
+                      key={viz.id.toString()}
+                    >
+                      <Vizualization
+                        title={spec.type || 'title'}
+                        visSpec={spec}
+                        elasticsearch={client}
+                        index={index}
+                        filters={filters}
+                        addFilter={this.addFilter}
+                      />
+                    </div>
+                  );
+                }
+                return <div />;
+              })}
             </ResponsiveReactGridLayout>
             )
             }

@@ -1,8 +1,11 @@
 /* eslint-disable comma-dangle */
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
-const DatetimeChart = {
+export default {
+  type: "DatetimeChart",
   isVegaLite: true,
+  filterName: "daterange",
+  ignoreFilters: true,
   queryBody: {
     "aggs": {
       "tweets": {
@@ -15,22 +18,46 @@ const DatetimeChart = {
       }
     }
   },
+  filterQuery: {
+    "range": {
+      "date": {
+        "gte": "fromvalue",
+        "lt": "tovalue",
+        "format": 'epoch_millis'
+      }
+    }
+  },
+  makeFilterQuery: (query, value) => {
+    const clone = Object.assign({}, query);
+    const from = value[0];
+    const to = value[1];
+    clone.range.date.gte = from;
+    clone.range.date.lt = to;
+    return clone;
+  },
   getData: (response) => {
-    console.log(`getData: ${response}`);
     const { buckets } = response.aggregations.tweets;
     return { data: buckets };
   },
   spec: {
     "$schema": "https://vega.github.io/schema/vega-lite/v3.json",
+    "width": 500,
+    "height": 300,
     "autosize": {
       "type": "fit",
       "contains": "padding"
     },
     "padding": 20,
-    "width": 200,
-    "height": 100,
+    "data": {
+      "name": "table",
+      "values": [
+        { "key_as_string": "2019-01-01", "doc_count": 123 },
+        { "key_as_string": "2019-01-02", "doc_count": 50 },
+        { "key_as_string": "2019-01-03", "doc_count": 89 }
+      ]
+    },
     "mark": "area",
-    "selection": { "brush": { "type": "interval", "encodings": ["x"] } },
+    "selection": { "click": { "type": "interval", "encodings": ["x"] } },
     "encoding": {
       "x": { "field": "key_as_string", "type": "temporal", "timeUnit": "yearmonthdate" },
       "y": {
@@ -41,4 +68,3 @@ const DatetimeChart = {
     }
   }
 };
-export default DatetimeChart;

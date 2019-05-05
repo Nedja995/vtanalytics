@@ -29,7 +29,7 @@ export default class StartProject extends React.Component {
     const since = loginData.get('since');
     const until = loginData.get('until');
     const esindex = `tweets_${name}`;
-    console.log(query);
+    // console.log(query);
     await startScrapping(name, query, since, until, process.env.ELASTICSEARCH_URL, esindex);
   }
 

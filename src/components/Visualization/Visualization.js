@@ -1,34 +1,37 @@
-/* eslint-disable react/prefer-stateless-function */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+
 import ReactResizeDetector from 'react-resize-detector';
+
 import Vega from 'react-vega';
 import VegaLite from 'react-vega-lite';
 import { Handler } from 'vega-tooltip';
+
+import _ from 'lodash';
+
 import styles from './styles.css';
+import getFiltersQuery from './filters';
 
 const tooltipOptions = {
   theme: 'custom',
 };
 
+const isNullOrEmpty = str => str === undefined || str.length === 0;
+
 class Visualization extends Component {
     // Set default props
     static defaultProps = {
-      isVegaLite: false,
       width: 600,
       height: 600,
-      // filters: { bool: { must: [] } },
       filters: [],
-      paddingVertical: 0,
-      paddingHorizontal: 60,
       // eslint-disable-next-line no-unused-vars
-      onFilter: (...args) => {},
+      addFilter: ({ name, value }) => {},
+      paddingVertical: 0,
+      paddingHorizontal: 5,
     }
 
     constructor(props) {
       super(props);
-      // console.log('constr');
-      // console.log(props.elasticsearch);
       this.state = {
         width: props.width,
         height: props.height,
@@ -37,17 +40,49 @@ class Visualization extends Component {
     }
 
     componentDidMount() {
-      const {
-        filters,
-        elasticsearch,
-        index,
-      } = this.props;
       // console.log('mounted');
-      this.fetchDataEs(elasticsearch, index).then((res) => {
-        // console.log(`loaded data${res}`);
+      this.fetchDataEs().then((res) => {
         this.setState({ data: res });
       });
     }
+
+    shouldComponentUpdate(nextProps, nextState) {
+      const {
+        data,
+        width,
+        height,
+      } = this.state;
+      const {
+        elasticsearch,
+        filters,
+        visSpec,
+      } = this.props;
+      if (data.length !== nextState.data.length
+        || elasticsearch !== nextProps.elasticsearch
+        || width !== nextState.width
+        || height !== nextState.height
+        || !visSpec.ignoreFilters) {
+        // || filterDaterange !== nextProps.filterDaterange) {
+        return true;
+      }
+      return false;
+    }
+
+    componentDidUpdate(prevProps) {
+      const {
+        elasticsearch,
+        filters,
+      } = this.props;
+      if (elasticsearch !== prevProps.elasticsearch
+       || !_.isEqual(filters, prevProps.filters)
+      ) {
+        this.fetchDataEs().then((res) => {
+          // console.log(`loaded data${res}`);
+          this.setState({ data: res });
+        });
+      }
+    }
+
 
     onResize = (width, height) => {
       this.setState({
@@ -60,30 +95,67 @@ class Visualization extends Component {
       const {
         elasticsearch,
         index,
+        filters,
       } = this.props;
+      // console.log('fetch data');
       let { visSpec } = this.props;
+      const queryBody = Object.assign({}, visSpec.queryBody);
       if (visSpec.prepaireBody) {
         visSpec = visSpec.prepaireBody(visSpec);
-        // console.log(visSpec);
       }
       const query = {
         index,
-        body: visSpec.queryBody,
+        body: queryBody,
       };
-      const resp = await elasticsearch.search(query);
+      let filtered = query;
+      if (!visSpec.ignoreFilters) {
+        filtered = getFiltersQuery(filtered, filters);
+      }
+      const resp = await elasticsearch.search(filtered);
       const { data } = visSpec.getData(resp);
-      // console.log(data);
       return data;
     }
 
+    onSignalClick = (...args) => {
+      const { visSpec } = this.props;
+      if (!isNullOrEmpty(visSpec.filterName)) {
+        if ('key' in args[1]) {
+          // HANDLE USUAL CLICK EVENTS
+          const { addFilter } = this.props;
+          addFilter({ name: visSpec.filterName, value: args[1].key });
+        } else if ('yearmonthdate_key_as_string' in args[1]) {
+          // HANDLE DATETIME RANGE EVENT
+          const from = args[1].yearmonthdate_key_as_string[0];
+          const to = args[1].yearmonthdate_key_as_string[1];
+          this.from = from;
+          this.to = to;
+        } else {
+          this.from = undefined;
+          this.to = undefined;
+        }
+      }
+    };
+
+    // Used for DatetimeChart
+    onMouseUp = () => {
+      const {
+        visSpec,
+        addFilter,
+      } = this.props;
+      if (visSpec.type !== 'DatetimeChart') {
+        return;
+      }
+      const { from } = this;
+      const { to } = this;
+      addFilter({ name: visSpec.filterName, value: [from, to] });
+    }
 
     render() {
       const {
-        // eslint-disable-next-line react/prop-types
         visSpec,
         title,
-        onFilter,
-        isVegaLite,
+      } = this.props;
+      let {
         paddingVertical,
         paddingHorizontal,
       } = this.props;
@@ -92,23 +164,31 @@ class Visualization extends Component {
         height,
         data,
       } = this.state;
-      // console.log(data);
+
+      const isVegaLite = visSpec.isVegaLite || false;
+      // Add high level spec props
+      if (visSpec.paddingHorizontal) {
+        paddingHorizontal += visSpec.paddingHorizontal;
+      }
+      if (visSpec.paddingVertical) {
+        paddingVertical += visSpec.paddingVertical;
+      }
+
       return (
+        // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <div
-          // {...this.props}
           className={`${styles.root}`}
+          onMouseUp={this.onMouseUp}
         >
-          {/* <div
-            className={`${styles.max}`}
-          > */}
           <div className={`${styles.title}`}>{title}</div>
           {isVegaLite
             ? (
               <VegaLite
                 spec={visSpec.spec}
-                width={width}
-                height={height}
+                width={width - paddingVertical}
+                height={height - paddingHorizontal}
                 data={{ values: data }}
+                onSignalClick={this.onSignalClick}
               />
             )
             : (
@@ -116,38 +196,35 @@ class Visualization extends Component {
                 spec={visSpec.spec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
-                tooltip={new Handler(tooltipOptions).call}
                 data={{ table: data }}
+                tooltip={new Handler(tooltipOptions).call}
+                onSignalClick={this.onSignalClick}
               />
             )
           }
           <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
-          {/* </div> */}
         </div>
       );
     }
 }
 Visualization.propTypes = {
   title: PropTypes.string.isRequired,
-  // eslint-disable-next-line react/forbid-prop-types
-  // spec: PropTypes.object.isRequired,
   visSpec: PropTypes.shape({
     isVegaLite: PropTypes.bool,
+    filterName: PropTypes.string,
+    field: PropTypes.string,
     queryBody: PropTypes.object.isRequired,
     getData: PropTypes.func.isRequired,
     spec: PropTypes.object.isRequired,
   }).isRequired,
-  // eslint-disable-next-line react/require-default-props
-  fetchData: PropTypes.func,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object.isRequired,
   index: PropTypes.string.isRequired,
   filters: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string.isRequried,
-    value: PropTypes.any.isRequired,
+    name: PropTypes.string,
+    value: PropTypes.any,
   })),
-  isVegaLite: PropTypes.bool,
-  onFilter: PropTypes.func,
+  addFilter: PropTypes.func,
   width: PropTypes.number,
   height: PropTypes.number,
   paddingVertical: PropTypes.number,

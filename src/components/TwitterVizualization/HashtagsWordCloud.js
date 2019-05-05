@@ -1,13 +1,15 @@
 /* eslint-disable comma-dangle */
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
-const WordCloud = {
-  field: "tweet",
+export default {
+  type: "Hashtags WordCloud",
+  field: "hashtags",
+  filterName: "word",
   queryBody: {
     "aggs": {
       "words": {
         "terms": {
-          "field": "tweet",
+          "field": "hashtags",
           "size": 30,
           "order": {
             "_count": 'desc'
@@ -16,14 +18,18 @@ const WordCloud = {
       }
     }
   },
-  prepaireBody: (self) => {
-    const clone = self;
-    clone.queryBody.aggs.words.terms.field = self.field;
+  filterQuery: {
+    "match_phrase": {
+      "hashtags": {
+        "query": "value"
+      }
+    }
+  },
+  makeFilterQuery: (query, value) => {
+    const clone = query;
+    clone.match_phrase.hashtags.query = value;
     return clone;
   },
-  // let queryBody = this.queryBody;
-  // queryBody.aggs.words.terms.field = field;
-  // return queryBody;
   getData: (response) => {
     const { buckets } = response.aggregations.words;
     return { data: buckets };
@@ -97,4 +103,3 @@ const WordCloud = {
     ]
   }
 };
-export default WordCloud;

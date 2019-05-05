@@ -2,6 +2,9 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const BarChartUsers = {
+  type: "BarChartUsers",
+  filterName: "username",
+  paddingHorizontal: 60,
   queryBody: {
     "aggs": {
       "users": {
@@ -11,6 +14,18 @@ const BarChartUsers = {
         }
       }
     }
+  },
+  filterQuery: {
+    "match_phrase": {
+      "username": {
+        "query": 'value'
+      }
+    }
+  },
+  makeFilterQuery: (query, value) => {
+    const clone = Object.assign({}, query);
+    clone.match_phrase.username.query = value;
+    return clone;
   },
   getData: (response) => {
     const { buckets } = response.aggregations.users;

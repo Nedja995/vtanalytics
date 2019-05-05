@@ -1,23 +1,21 @@
 export default function create(item) {
   item.visualizations = [{
-    id: '1',
+    id: '0',
     type: 'DatetimeChart',
   }, {
-    id: '2',
+    id: '1',
     type: 'BarChartUsers',
   }, {
-    id: '3',
+    id: '2',
     type: 'LineChartActivity',
   }, {
-    field: 'hashtags',
+    id: '3',
+    type: 'Hashtags WordCloud',
+  }, {
     id: '4',
-    type: 'WordCloud',
+    type: 'Tweets WordCloud',
   }, {
-    field: 'tweet',
     id: '5',
-    type: 'WordCloud',
-  }, {
-    id: '6',
     type: 'PieChartMedias',
   }];
   item.layouts = {

@@ -2,6 +2,7 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const LineChartActivity = {
+  type: "LineChartActivity",
   queryBody: {
     "aggs": {
       "tweets": {
