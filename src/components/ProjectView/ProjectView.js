@@ -239,7 +239,6 @@ class ProjectView extends React.Component {
               layouts={layouts}
             >
               {visualizations.map((viz) => {
-                // console.log('ds');
                 const spec = getSpec(viz.type);
                 if (spec !== undefined) {
                   return (

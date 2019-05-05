@@ -5,7 +5,7 @@ export default {
   "type": "Tweets WordCloud",
   "field": "hashtags",
   "filterName": "word",
-  "queryBody": {
+  "esQueryBody": {
     "aggs": {
       "words": {
         "terms": {
@@ -22,15 +22,15 @@ export default {
   "filterValuesPath": [
     "match_phrase.tweet.query"
   ],
-  "filterQuery": {
+  "esFilterQuery": {
     "match_phrase": {
       "tweet": {
         "query": "value"
       }
     }
   },
-  "spec": {
-    "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "vegaSpec": {
+    "schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 600,
     "height": 400,
     "autosize": { "type": "fit", "contains": "padding", "resize": true },

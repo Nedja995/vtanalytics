@@ -5,7 +5,7 @@ const BarChartUsers = {
   "type": "BarChartUsers",
   "filterName": "username",
   "paddingHorizontal": 60,
-  "queryBody": {
+  "esQueryBody": {
     "aggs": {
       "users": {
         "terms": {
@@ -19,15 +19,15 @@ const BarChartUsers = {
   "filterValuesPath": [
     "match_phrase.username.query"
   ],
-  "filterQuery": {
+  "esFilterQuery": {
     "match_phrase": {
       "username": {
         "query": 'value'
       }
     }
   },
-  "spec": {
-    "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "vegaSpec": {
+    "schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 400,
     "height": 400,
     "padding": {
@@ -134,4 +134,4 @@ const BarChartUsers = {
   }
 };
 export default BarChartUsers;
-// export default { spec, queryBody };
+// export default { spec, esQueryBody };

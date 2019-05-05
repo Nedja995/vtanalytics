@@ -15,10 +15,10 @@ const checkQuery = (query) => {
   return query;
 };
 
-const addFilter = (query, filterQuery) => {
+const addFilter = (query, esFilterQuery) => {
   // eslint-disable-next-line no-param-reassign
   query = checkQuery(query);
-  query.body.query.bool.must.push(filterQuery);
+  query.body.query.bool.must.push(esFilterQuery);
 };
 
 export default function getFiltersQuery(query, filters = []) {
@@ -27,8 +27,8 @@ export default function getFiltersQuery(query, filters = []) {
     const filter = filters[j];
     // Find spec with this filter
     const spec = specs.find(i => i.filterName === filter.name);
-    if (spec.filterQuery && spec.filterValuesPath) {
-      const filterQ = Object.assign({}, spec.filterQuery);
+    if (spec.esFilterQuery && spec.filterValuesPath) {
+      const filterQ = Object.assign({}, spec.esFilterQuery);
       if (Array.isArray(filter.value)) {
         for (let x = 0; x < filter.value.length; x++) {
           _.set(filterQ, spec.filterValuesPath[x], filter.value[x]);
@@ -39,7 +39,7 @@ export default function getFiltersQuery(query, filters = []) {
       addFilter(retQuery, filterQ);
     } else {
       // No filter query defined
-      console.log(`No filterQuery in spec ${spec.name}`);
+      console.log(`No esFilterQuery in spec ${spec.name}`);
     }
   }
   return retQuery;

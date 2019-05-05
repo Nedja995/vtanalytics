@@ -3,7 +3,7 @@
 /* eslint-disable quote-props */
 const LineChartActivity = {
   "type": "LineChartActivity",
-  "queryBody": {
+  "esQueryBody": {
     "aggs": {
       "tweets": {
         "date_histogram": {
@@ -23,8 +23,8 @@ const LineChartActivity = {
     }
   },
   "responseDataPath": "aggregations.tweets.buckets",
-  "spec": {
-    "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "vegaSpec": {
+    "schema": "https://vega.github.io/schema/vega/v5.json",
     "width": 500,
     "height": 300,
     "padding": {

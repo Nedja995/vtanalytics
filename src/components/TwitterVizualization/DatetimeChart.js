@@ -6,7 +6,7 @@ export default {
   "isVegaLite": true,
   "filterName": "daterange",
   "ignoreFilters": true,
-  "queryBody": {
+  "esQueryBody": {
     "aggs": {
       "tweets": {
         "date_histogram": {
@@ -23,7 +23,7 @@ export default {
     "range.date.gte",
     "range.date.lt"
   ],
-  "filterQuery": {
+  "esFilterQuery": {
     "range": {
       "date": {
         "gte": "fromvalue",
@@ -32,8 +32,8 @@ export default {
       }
     }
   },
-  "spec": {
-    "$schema": "https://vega.github.io/schema/vega-lite/v3.json",
+  "vegaSpec": {
+    "schema": "https://vega.github.io/schema/vega-lite/v3.json",
     "width": 500,
     "height": 300,
     "autosize": {

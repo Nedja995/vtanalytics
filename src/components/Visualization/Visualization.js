@@ -99,13 +99,13 @@ class Visualization extends Component {
       } = this.props;
       // console.log('fetch data');
       let { visSpec } = this.props;
-      const queryBody = Object.assign({}, visSpec.queryBody);
+      const esQueryBody = Object.assign({}, visSpec.esQueryBody);
       if (visSpec.prepaireBody) {
         visSpec = visSpec.prepaireBody(visSpec);
       }
       const query = {
         index,
-        body: queryBody,
+        body: esQueryBody,
       };
       let filtered = query;
       if (!visSpec.ignoreFilters) {
@@ -184,7 +184,7 @@ class Visualization extends Component {
           {isVegaLite
             ? (
               <VegaLite
-                spec={visSpec.spec}
+                spec={visSpec.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
                 data={{ values: data }}
@@ -193,7 +193,7 @@ class Visualization extends Component {
             )
             : (
               <Vega
-                spec={visSpec.spec}
+                spec={visSpec.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
                 data={{ table: data }}
@@ -212,9 +212,10 @@ Visualization.propTypes = {
   visSpec: PropTypes.shape({
     isVegaLite: PropTypes.bool,
     filterName: PropTypes.string,
-    queryBody: PropTypes.object.isRequired,
+    esQueryBody: PropTypes.object.isRequired,
+    esFilterQuery: PropTypes.object,
     responseDataPath: PropTypes.string.isRequired,
-    spec: PropTypes.object.isRequired,
+    vegaSpec: PropTypes.object.isRequired,
   }).isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object.isRequired,
