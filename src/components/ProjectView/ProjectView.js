@@ -29,11 +29,12 @@ class ProjectView extends React.Component {
       layouts = localLayouts(project.uuid);
       // project.layouts = layouts;
     }
-    project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
+    // project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
     // console.log('project');
     // console.log(project);
     this.state = {
-      // layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
+      // Store active layouts in state instead project object to prevent double rendered
+      layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
       client: undefined,
       filters: [],
       project,
@@ -61,9 +62,9 @@ class ProjectView extends React.Component {
 
   onLayoutChange = (layout, layouts) => {
     console.log('layout change');
-    const { project } = this.state;
-    project.layouts = layouts;
-    this.setState({ project });
+    // const { project } = this.state;
+    // project.layouts = layouts;
+    this.setState({ layouts });
   }
 
   async getDocsCount() {
@@ -124,9 +125,9 @@ class ProjectView extends React.Component {
   onLayoutSaveToServer = () => {
     const {
       project,
-      // layouts,
+      layouts,
     } = this.state;
-    // project.layouts = layouts;
+    project.layouts = layouts;
     const { firebase } = this.props;
     const { projectsRef } = firebase;
     const data = JSON.parse(JSON.stringify(project));
@@ -145,16 +146,16 @@ class ProjectView extends React.Component {
 
   onLayoutSaveToLocal = () => {
     console.log('Save local');
-    const { project } = this.state;
+    const { layouts, project } = this.state;
     // console.log(layouts);
-    saveToLS(project.uuid, 'layouts', project.layouts);
+    saveToLS(project.uuid, 'layouts', layouts);
   }
 
   onLoadLocal = () => {
     console.log('Load local');
     const { project } = this.state;
-    project.layouts = localLayouts(project.uuid);
-    this.setState({ project });
+    const layouts = localLayouts(project.uuid);
+    this.setState({ layouts });
   }
 
   onLoadServer = () => {
@@ -164,8 +165,8 @@ class ProjectView extends React.Component {
     firebase.db.ref(`Projects/${project.uuid}/layouts`)
       .once('value', (snap) => {
         const layouts = snap.val();
-        project.layouts = layouts;
-        this.setState({ project });
+        // project.layouts = layouts;
+        this.setState({ layouts });
       });
   }
 
@@ -236,8 +237,8 @@ class ProjectView extends React.Component {
       id: '5',
       type: 'PieChartMedias',
     }];
-    project.layouts = defaultLayouts;
-    this.setState({ project });
+    // project.layouts = defaultLayouts;
+    this.setState({ layouts: defaultLayouts });
   }
 
   render() {
@@ -246,15 +247,16 @@ class ProjectView extends React.Component {
       filters,
       project,
       isActiveAddVisual,
+      layouts,
     } = this.state;
     const {
       name,
       index,
       visualizations,
-      layouts,
+      // layouts,
     } = project;
     // console.log(filters);
-    // console.log(layouts);
+    console.log(layouts);
     // console.log(visualizations);
     return (
       <GuestLayout>
@@ -289,7 +291,7 @@ class ProjectView extends React.Component {
               cols={{
                 lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
               }}
-              rowHeight={200}
+              rowHeight={80}
               layouts={layouts}
             >
               {visualizations.map((viz) => {
