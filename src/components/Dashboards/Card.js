@@ -31,7 +31,7 @@ const Card = (props) => {
           <Link to={{
             pathname: '/project',
             state: {
-              item,
+              project: item,
             },
           }}
           >

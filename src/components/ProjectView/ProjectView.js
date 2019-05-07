@@ -3,7 +3,9 @@ import PropTypes from 'prop-types';
 import { Client } from 'elasticsearch';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
-import ResponsiveReactGridLayout, { localLayouts, saveToLS, defaultLayouts }
+import
+ResponsiveReactGridLayout,
+{ localLayouts, saveToLS, defaultLayouts }
   from './layout-utils';
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
@@ -20,21 +22,21 @@ class ProjectView extends React.Component {
 
   constructor(props) {
     super(props);
-    const { item } = props.location.state;
-    let { layouts } = item;
+    const { project } = props.location.state;
+    let { layouts } = project;
     if (layouts === undefined || layouts.length) {
       console.log('use local layout');
-      layouts = localLayouts(item.uuid);
-      // item.layouts = layouts;
+      layouts = localLayouts(project.uuid);
+      // project.layouts = layouts;
     }
-    // item.layouts = layouts;
-    // console.log('item');
-    // console.log(item);
+    project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
+    // console.log('project');
+    // console.log(project);
     this.state = {
-      layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
+      // layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
       client: undefined,
       filters: [],
-      item,
+      project,
     };
     // console.log(this.props);
   }
@@ -59,7 +61,9 @@ class ProjectView extends React.Component {
 
   onLayoutChange = (layout, layouts) => {
     console.log('layout change');
-    this.setState({ layouts });
+    const { project } = this.state;
+    project.layouts = layouts;
+    this.setState({ project });
   }
 
   async getDocsCount() {
@@ -119,14 +123,14 @@ class ProjectView extends React.Component {
 
   onLayoutSaveToServer = () => {
     const {
-      item,
-      layouts,
+      project,
+      // layouts,
     } = this.state;
-    item.layouts = layouts;
+    // project.layouts = layouts;
     const { firebase } = this.props;
     const { projectsRef } = firebase;
-    const data = JSON.parse(JSON.stringify(item));
-    projectsRef.child(item.uuid).set({
+    const data = JSON.parse(JSON.stringify(project));
+    projectsRef.child(project.uuid).set({
       ...data,
     }, (error) => {
       if (error) {
@@ -141,26 +145,27 @@ class ProjectView extends React.Component {
 
   onLayoutSaveToLocal = () => {
     console.log('Save local');
-    const { layouts, item } = this.state;
+    const { project } = this.state;
     // console.log(layouts);
-    saveToLS(item.uuid, 'layouts', layouts);
+    saveToLS(project.uuid, 'layouts', project.layouts);
   }
 
   onLoadLocal = () => {
     console.log('Load local');
-    const { item } = this.state;
-    // item.layouts = localLayouts;
-    this.setState({ layouts: localLayouts(item.uuid) });
+    const { project } = this.state;
+    project.layouts = localLayouts(project.uuid);
+    this.setState({ project });
   }
 
   onLoadServer = () => {
     console.log('Load server');
     const { firebase } = this.props;
-    const { item } = this.state;
-    firebase.db.ref(`Projects/${item.uuid}/layouts`)
+    const { project } = this.state;
+    firebase.db.ref(`Projects/${project.uuid}/layouts`)
       .once('value', (snap) => {
         const layouts = snap.val();
-        this.setState({ layouts });
+        project.layouts = layouts;
+        this.setState({ project });
       });
   }
 
@@ -174,13 +179,13 @@ class ProjectView extends React.Component {
 
   onAddVisualization = (vis) => {
     console.log(`add this ${vis.type}`);
-    const { item } = this.state;
-    if (!item.visualizations) {
-      item.visualizations = [];
+    const { project } = this.state;
+    if (!project.visualizations) {
+      project.visualizations = [];
     }
-    const id = item.visualizations.length;
-    if (!item.layouts) {
-      item.layouts = {
+    const id = project.visualizations.length;
+    if (!project.layouts) {
+      project.layouts = {
         lg: [{
           i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
         }],
@@ -199,20 +204,20 @@ class ProjectView extends React.Component {
       };
     }
 
-    item.visualizations.push({
+    project.visualizations.push({
       id,
       type: vis.type,
     });
 
-    this.setState({ item, layouts: item.layouts });
+    this.setState({ project });
   }
 
   onLoadDefault = () => {
     console.log('load default');
     const {
-      item,
+      project,
     } = this.state;
-    item.visualizations = [{
+    project.visualizations = [{
       id: '0',
       type: 'DatetimeChart',
     }, {
@@ -231,28 +236,25 @@ class ProjectView extends React.Component {
       id: '5',
       type: 'PieChartMedias',
     }];
-    item.layouts = defaultLayouts;
-    this.setState({
-      item,
-      layouts: defaultLayouts,
-    });
+    project.layouts = defaultLayouts;
+    this.setState({ project });
   }
 
   render() {
     const {
       client,
       filters,
-      layouts,
-      item,
+      project,
       isActiveAddVisual,
     } = this.state;
     const {
       name,
       index,
       visualizations,
-    } = item;
+      layouts,
+    } = project;
     // console.log(filters);
-    console.log(layouts);
+    // console.log(layouts);
     // console.log(visualizations);
     return (
       <GuestLayout>
