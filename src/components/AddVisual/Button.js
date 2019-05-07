@@ -12,6 +12,7 @@ const Button = (props) => {
   return (
     <button
       type="button"
+      className="navbar-item has-margin-5"
       {...props}
     >
       {vis.type}

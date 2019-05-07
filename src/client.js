@@ -1,5 +1,6 @@
 // Bulma CSS for light weight CSS. One can any css framework
 import 'bulma/css/bulma.min.css';
+import 'bulma-helpers/css/bulma-helpers.min.css';
 import './resources/css/util.scss';
 import './resources/css/global.css';
 import '../node_modules/react-grid-layout/css/styles.css';

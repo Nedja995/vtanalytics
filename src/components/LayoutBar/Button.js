@@ -14,6 +14,7 @@ const Button = (props) => {
     <div className={`${styles.button}`}>
       <button
         type="button"
+        className="navbar-item"
         onClick={() => onPress()}
       >
         {label}

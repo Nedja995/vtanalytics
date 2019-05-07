@@ -33,10 +33,9 @@ class AddVisual extends Component {
         />
         <div className="modal-content">
 
-          <div className="list is-hoverable">
+          <div className="list">
             {vis.map((item, i) => (
               <Button
-                className="list-item"
                 key={i.toString()}
                 vis={item}
                 onClick={() => onAdd(item)}

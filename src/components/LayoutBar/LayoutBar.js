@@ -61,6 +61,12 @@ class LayoutBar extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
+              {(onOpenAddVisual !== undefined) ? (
+                <Button
+                  label="Add new chart"
+                  onPress={onOpenAddVisual}
+                />
+              ) : undefined }
               <Button
                 label="Save to server"
                 onPress={onSaveToServer}
@@ -89,12 +95,7 @@ class LayoutBar extends PureComponent {
                   onPress={onSaveToLocal}
                 />
               ) : undefined }
-              {(onOpenAddVisual !== undefined) ? (
-                <Button
-                  label="Add new chart"
-                  onPress={onOpenAddVisual}
-                />
-              ) : undefined }
+
             </div>
           </div>
         </nav>
