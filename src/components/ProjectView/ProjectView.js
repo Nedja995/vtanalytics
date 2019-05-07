@@ -256,7 +256,7 @@ class ProjectView extends React.Component {
       // layouts,
     } = project;
     // console.log(filters);
-    console.log(layouts);
+    // console.log(layouts);
     // console.log(visualizations);
     return (
       <GuestLayout>

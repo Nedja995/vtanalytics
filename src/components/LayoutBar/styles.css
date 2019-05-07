@@ -1,6 +1,6 @@
 .row {
-    display:flex;
-    flex-direction:row;
+    /* display:flex;
+    flex-direction:row; */
     background-color: rgb(214, 166, 144);
 }
 .button {
