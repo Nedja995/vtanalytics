@@ -9,6 +9,7 @@ const LayoutBar = ({
   onSaveToLocal,
   onLoadLocal,
   onLoadServer,
+  onOpenAddVisual,
 }) => (
   <div
     className={`${styles.row}`}
@@ -42,6 +43,14 @@ const LayoutBar = ({
         onPress={onSaveToLocal}
       />
     ) : undefined }
+    {(onOpenAddVisual !== undefined) ? (
+      <Button
+        label="Add new chart"
+        onPress={onOpenAddVisual}
+      />
+    ) : undefined }
+
+
   </div>
 );
 LayoutBar.defaultProps = {
@@ -50,6 +59,7 @@ LayoutBar.defaultProps = {
   onLoadDefault: undefined,
   onLoadLocal: undefined,
   onLoadServer: undefined,
+  onOpenAddVisual: undefined,
 };
 LayoutBar.propTypes = {
   onSaveToServer: PropTypes.func,
@@ -57,5 +67,6 @@ LayoutBar.propTypes = {
   onLoadDefault: PropTypes.func,
   onLoadServer: PropTypes.func,
   onLoadLocal: PropTypes.func,
+  onOpenAddVisual: PropTypes.func,
 };
 export default LayoutBar;

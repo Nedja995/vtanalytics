@@ -38,6 +38,7 @@ class Visualization extends Component {
         height: props.height,
         data: [],
       };
+      console.log(`new vis ${props.width}`);
     }
 
     componentDidMount() {

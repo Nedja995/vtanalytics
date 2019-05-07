@@ -10,6 +10,8 @@ import LayoutBar from '../LayoutBar';
 import { getSpec } from '../TwitterVizualization';
 // import styles from './styles.css';
 import Vizualization from '../Visualization';
+import AddVisual from '../AddVisual';
+
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -162,6 +164,49 @@ class ProjectView extends React.Component {
       });
   }
 
+  onOpenAddVisual = () => {
+    this.setState({ isActiveAddVisual: true });
+  }
+
+  onCloseAddVisual = () => {
+    this.setState({ isActiveAddVisual: false });
+  }
+
+  onAddVisualization = (vis) => {
+    console.log(`add this ${vis.type}`);
+    const { item } = this.state;
+    if (!item.visualizations) {
+      item.visualizations = [];
+    }
+    const id = item.visualizations.length;
+    if (!item.layouts) {
+      item.layouts = {
+        lg: [{
+          i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+        }],
+        // md: [{
+        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+        // }],
+        // sm: [{
+        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+        // }],
+        // xs: [{
+        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+        // }],
+        // xxs: [{
+        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+        // }],
+      };
+    }
+
+    item.visualizations.push({
+      id,
+      type: vis.type,
+    });
+
+    this.setState({ item, layouts: item.layouts });
+  }
+
   onLoadDefault = () => {
     console.log('load default');
     const {
@@ -199,6 +244,7 @@ class ProjectView extends React.Component {
       filters,
       layouts,
       item,
+      isActiveAddVisual,
     } = this.state;
     const {
       name,
@@ -206,10 +252,15 @@ class ProjectView extends React.Component {
       visualizations,
     } = item;
     // console.log(filters);
-    // console.log(layouts);
+    console.log(layouts);
     // console.log(visualizations);
     return (
       <GuestLayout>
+        <AddVisual
+          isActive={isActiveAddVisual}
+          onClose={this.onCloseAddVisual}
+          onAdd={this.onAddVisualization}
+        />
         <section className="m-t-lg">
           <h4 className="title is-4">
             Project:
@@ -223,6 +274,7 @@ class ProjectView extends React.Component {
             onLoadServer={this.onLoadServer}
             onSaveToLocal={this.onLayoutSaveToLocal}
             onLoadLocal={this.onLoadLocal}
+            onOpenAddVisual={this.onOpenAddVisual}
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
@@ -235,7 +287,7 @@ class ProjectView extends React.Component {
               cols={{
                 lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
               }}
-              rowHeight={80}
+              rowHeight={200}
               layouts={layouts}
             >
               {visualizations.map((viz) => {
