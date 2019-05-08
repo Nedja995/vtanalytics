@@ -2,7 +2,10 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const LineChartActivity = {
+  "name": "Activity Line Chart",
   "type": "LineChartActivity",
+  "description": "Show active profiles and tweets counts by date",
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/linechart.png?alt=media&token=d90739bf-b47a-4f74-982f-5c6c87f3f2f9",
   "esQueryBody": {
     "aggs": {
       "tweets": {

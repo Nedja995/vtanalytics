@@ -14,6 +14,7 @@ const Card = (props) => {
   const {
     item,
     // onRemoveFunc,
+    ...other
   } = props;
   const {
     name,
@@ -25,7 +26,7 @@ const Card = (props) => {
     max_date,
   } = item;
   return (
-    <div className="card" {...props} style={{ backgroundColor: getColor(progress) }}>
+    <div className="card" {...other} style={{ backgroundColor: getColor(progress) }}>
       <header className="card-header">
         <p className="card-header-title">
           <Link to={{

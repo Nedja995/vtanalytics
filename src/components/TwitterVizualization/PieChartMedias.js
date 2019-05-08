@@ -2,7 +2,10 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const PieChartMedias = {
+  "name": "Most shared Medias",
   "type": "PieChartMedias",
+  "description": "Represents most shared medias url",
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/pie.png?alt=media&token=de5652cf-52cb-476d-916c-bf0e4e8c5b84",
   "filterName": "media",
   "esQueryBody": {
     "aggs": {

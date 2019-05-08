@@ -2,6 +2,9 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 export default {
+  "name": "Wordcloud of common Words",
+  "description": "Represents 30 most frequent words in the tweets.",
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/wordcloud.png?alt=media&token=37c431a2-4771-45b6-86ff-199b8797f4f4",
   "type": "Tweets WordCloud",
   "field": "hashtags",
   "filterName": "word",

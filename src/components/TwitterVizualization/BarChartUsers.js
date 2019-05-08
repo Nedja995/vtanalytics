@@ -2,9 +2,16 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 const BarChartUsers = {
+  "name": "Most Involved Profiles",
+  "description": "Show most active profiles by tweets count",
   "type": "BarChartUsers",
   "filterName": "username",
   "paddingHorizontal": 60,
+  "responseDataPath": "aggregations.users.buckets",
+  "filterValuesPath": [
+    "match_phrase.username.query"
+  ],
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
   "esQueryBody": {
     "aggs": {
       "users": {
@@ -15,10 +22,6 @@ const BarChartUsers = {
       }
     }
   },
-  "responseDataPath": "aggregations.users.buckets",
-  "filterValuesPath": [
-    "match_phrase.username.query"
-  ],
   "esFilterQuery": {
     "match_phrase": {
       "username": {

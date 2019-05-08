@@ -2,10 +2,14 @@
 /* eslint-disable quotes */
 /* eslint-disable quote-props */
 export default {
+  "name": "Filter for date",
+  "description": "Use this chart for filtering date. It will not respond to filters. Should be static item in layout to prevend drop&drag.",
   "type": "DatetimeChart",
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/datefilter.png?alt=media&token=45851d45-ed95-4f44-ba8d-4402877b4545",
   "isVegaLite": true,
   "filterName": "daterange",
   "ignoreFilters": true,
+  "responseDataPath": "aggregations.tweets.buckets",
   "esQueryBody": {
     "aggs": {
       "tweets": {
@@ -18,7 +22,6 @@ export default {
       }
     }
   },
-  "responseDataPath": "aggregations.tweets.buckets",
   "filterValuesPath": [
     "range.date.gte",
     "range.date.lt"
