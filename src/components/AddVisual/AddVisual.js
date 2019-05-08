@@ -60,10 +60,10 @@ AddVisual.defaultProps = {
   isActive: false,
   // eslint-disable-next-line no-shadow
   onAdd: (vis) => { console.log(`add visual ${vis.type}`); },
+  onClose: () => {},
 };
 AddVisual.propTypes = {
   isActive: PropTypes.bool,
-  // eslint-disable-next-line react/require-default-props
   onClose: PropTypes.func,
   onAdd: PropTypes.func,
 };

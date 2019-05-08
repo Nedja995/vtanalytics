@@ -9,6 +9,7 @@ import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 // import BarChart from '../viz/BarChart';
 import Card from './Card';
+import StartProject from '../StartProject';
 
 class Dashboards extends React.Component {
   constructor(props) {
@@ -16,6 +17,7 @@ class Dashboards extends React.Component {
     this.state = {
       client: undefined,
       projects: [],
+      isActiveStartProjectModal: false,
     };
   }
 
@@ -70,6 +72,8 @@ class Dashboards extends React.Component {
         max_date: { max: { field: 'date', format: 'yyyy-MM-dd' } },
       },
     };
+    // console.log('es');
+    // console.log(client);
     const resp = await client.search({
       index,
       body: query,
@@ -101,6 +105,14 @@ class Dashboards extends React.Component {
     console.log(project);
   }
 
+  onOpenStartProjectModal = () => {
+    this.setState({ isActiveStartProjectModal: true });
+  }
+
+  onCloseStartProjectModal = () => {
+    this.setState({ isActiveStartProjectModal: false });
+  }
+
   async updateDocsCount() {
     console.log('update now');
     const { projects } = this.state;
@@ -125,20 +137,32 @@ class Dashboards extends React.Component {
   render() {
     const {
       projects,
+      isActiveStartProjectModal,
     } = this.state;
     return (
       <GuestLayout>
+        <StartProject
+          isActive={isActiveStartProjectModal}
+          onClose={this.onCloseStartProjectModal}
+        />
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
-            <h4 className="title is-4">
-          Dashboards
-              <Link to={{
-                pathname: '/startProject',
-              }}
-              >
-                Add new project
-              </Link>
-            </h4>
+            <div className="columns">
+              <h4 className="title is-4 column has-text-centered has-max-width-150">
+          Projects
+              </h4>
+
+              {/* <button
+                className="button column has-max-width-150 has-text-centered"
+                type="button"
+                onClick={this.onOpenStartProjectModal}
+              > */}
+              <a className="button is-primary" onClick={this.onOpenStartProjectModal}>Start new Project</a>
+
+              {/* </button> */}
+
+
+            </div>
             <Grid
               width={320}
               gap={24}

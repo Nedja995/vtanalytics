@@ -38,6 +38,7 @@ class ProjectView extends React.Component {
       client: undefined,
       filters: [],
       project,
+      isActiveAddVisual: false,
     };
     // console.log(this.props);
   }
