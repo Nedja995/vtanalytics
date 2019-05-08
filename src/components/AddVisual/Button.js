@@ -3,36 +3,26 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { visualizationType } from '../Visualization';
-import styles from './styles.css';
+// import styles from './styles.css';
 
 
 const Button = (props) => {
   const { vis, onClick, ...other } = props;
   return (
-    // <div
-    //   className="card"
-    //   {...props}
-    //   role="button"
-    //   onClick={onClick}
-    //   tabIndex={0}
-    //   onKeyUp={() => {}}
-    // ></div>
     <div className="card" {...other}>
       <div className="card-content">
-        <div className="media">
-          {(vis.thumbnail !== undefined)
-            ? (
-              <div className="media-left">
-                <figure className="image is-48x48">
-                  <img src={vis.thumbnail} alt="Thumbnail" />
-                </figure>
-              </div>
-            )
-            : undefined}
-          <div className="media-content">
-            <p className="title is-4">{vis.name || vis.type}</p>
-          </div>
-        </div>
+        {(vis.thumbnail !== undefined)
+          ? (
+            <div className="media is-pulled-right">
+              <figure className="image is-128x128">
+                <img src={vis.thumbnail} alt="Thumbnail" />
+              </figure>
+            </div>
+          )
+          : undefined}
+
+        <p className="title is-4">{vis.name || vis.type}</p>
+
         {(vis.description) ? (
           <div className="content">
             {vis.description}

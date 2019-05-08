@@ -4,6 +4,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import Button from './Button';
+import MakeVizButton from './MakeVizButton';
 import { getSpecs } from '../TwitterVizualization';
 
 const vis = getSpecs();
@@ -34,6 +35,7 @@ class AddVisual extends Component {
         <div className="modal-content">
 
           <div className="list">
+            <MakeVizButton onClick={() => {}} />
             {vis.map((item, i) => (
               <Button
                 key={i.toString()}

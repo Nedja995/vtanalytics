@@ -1,0 +1,39 @@
+/* eslint-disable jsx-a11y/img-redundant-alt */
+
+import React from 'react';
+import PropTypes from 'prop-types';
+
+const MakeVizButton = (props) => {
+  const { onClick, ...other } = props;
+  return (
+    <div className="card" {...other}>
+      <div className="card-content">
+
+        <div className="media is-pulled-right">
+          <figure className="image is-128x128">
+            <img src="https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/code.png?alt=media&token=8f88644f-3b23-44c7-aafe-6a181fabaee8" alt="Thumbnail" />
+          </figure>
+        </div>
+        <p className="title is-4">Make new Vizualization</p>
+        <div className="content">
+             Make new vizualization defined in json high-level specification
+             which includes Vega spec and ElasticSearch queries.
+        </div>
+        <button
+          type="button"
+          className="navbar-item"
+          onClick={() => onClick()}
+        >
+              Add
+        </button>
+      </div>
+    </div>
+  );
+};
+MakeVizButton.defaultProps = {
+};
+MakeVizButton.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types
+  onClick: PropTypes.func.isRequired,
+};
+export default MakeVizButton;
