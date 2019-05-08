@@ -31,7 +31,7 @@ const Button = (props) => {
 
         <button
           type="button"
-          className="navbar-item"
+          className="navbar-item button is-primary"
           onClick={() => onClick()}
         >
               Add

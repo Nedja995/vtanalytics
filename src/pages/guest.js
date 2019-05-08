@@ -39,4 +39,13 @@ export default [
       description: 'Make new project and start scrapping',
     },
   },
+  {
+    path: '/editorVisual',
+    exact: true,
+    component: () => import('../components/EditorVisual'),
+    seo: {
+      title: 'Edit Visualization | VTAnalytics',
+      description: 'Edit or make new visualization',
+    },
+  },
 ];

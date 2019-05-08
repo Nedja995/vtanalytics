@@ -72,10 +72,14 @@ class Visualization extends Component {
       const {
         elasticsearch,
         filters,
+        visSpec,
       } = this.props;
+
       if (elasticsearch !== prevProps.elasticsearch
        || !_.isEqual(filters, prevProps.filters)
+       || !_.isEqual(visSpec, prevProps.visSpec)
       ) {
+        console.log('update');
         this.fetchDataEs().then((res) => {
           // console.log(`loaded data${res}`);
           this.setState({ data: res });
@@ -194,8 +198,10 @@ class Visualization extends Component {
             : (
               <Vega
                 spec={visSpec.vegaSpec}
-                width={width - paddingVertical}
-                height={height - paddingHorizontal}
+                // width={width - paddingVertical}
+                // height={height - paddingHorizontal}
+                width={width}
+                height={height}
                 data={{ table: data }}
                 tooltip={new Handler(tooltipOptions).call}
                 onSignalClick={this.onSignalClick}

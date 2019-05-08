@@ -152,14 +152,20 @@ class Dashboards extends React.Component {
           Projects
               </h4>
 
-              {/* <button
-                className="button column has-max-width-150 has-text-centered"
+              <button
+                className="button column has-max-width-150 has-text-centered is-primary"
                 type="button"
                 onClick={this.onOpenStartProjectModal}
+              >
+                {/* <a
+                className="button is-primary"
+                onClick={this.onOpenStartProjectModal}
+                onKeyDown={() => {}}
               > */}
-              <a className="button is-primary" onClick={this.onOpenStartProjectModal}>Start new Project</a>
+                Start new Project
+                {/* </a> */}
 
-              {/* </button> */}
+              </button>
 
 
             </div>

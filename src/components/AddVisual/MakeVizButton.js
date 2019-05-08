@@ -2,6 +2,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
 const MakeVizButton = (props) => {
   const { onClick, ...other } = props;
@@ -19,13 +20,10 @@ const MakeVizButton = (props) => {
              Make new vizualization defined in json high-level specification
              which includes Vega spec and ElasticSearch queries.
         </div>
-        <button
-          type="button"
-          className="navbar-item"
-          onClick={() => onClick()}
-        >
-              Add
-        </button>
+        <Link className="button is-primary" to={{ pathname: '/editorVisual' }}>
+        Make new visualization
+        </Link>
+
       </div>
     </div>
   );
