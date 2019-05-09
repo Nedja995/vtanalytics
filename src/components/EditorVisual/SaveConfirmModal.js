@@ -16,7 +16,12 @@ class SaveConfirmModal extends React.Component {
     if (e && e.preventDefault) e.preventDefault();
     const data = new FormData(e.target);
     // eslint-disable-next-line no-unused-vars
-    const name = data.get('name');
+    // const name = data.get('name');
+    const category = data.get('category');
+    const { onConfirm } = this.props;
+    if (onConfirm) {
+      onConfirm({ category });
+    }
   }
 
   render() {
@@ -44,7 +49,7 @@ class SaveConfirmModal extends React.Component {
               <div className="box">
                 <h1 className="title">Save new visualization</h1>
                 <form onSubmit={e => this.handleSubmit(e)}>
-                  <div className="field">
+                  {/* <div className="field">
                     <label className="label" htmlFor="name">
                     Name
                       <div className="control">
@@ -58,7 +63,7 @@ class SaveConfirmModal extends React.Component {
                         />
                       </div>
                     </label>
-                  </div>
+                  </div> */}
                   <div className="field">
                     <label className="label" htmlFor="category">
                     Category
@@ -104,9 +109,12 @@ class SaveConfirmModal extends React.Component {
 SaveConfirmModal.defaultProps = {
   isActive: false,
   onClose: () => {},
+  // eslint-disable-next-line no-unused-vars
+  onConfirm: ({ category }) => {},
 };
 SaveConfirmModal.propTypes = {
   isActive: PropTypes.bool,
   onClose: PropTypes.func,
+  onConfirm: PropTypes.func,
 };
 export default SaveConfirmModal;

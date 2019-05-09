@@ -1,7 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import JSONEditor from 'jsoneditor';
+import uuidv4 from 'uuid/v4';
 import { withElasticSearch } from '../ElasticSearch';
+import { withFirebase } from '../Firebase';
 
 import GuestLayout from '../guest-layout';
 import 'jsoneditor/dist/jsoneditor.css';
@@ -67,6 +69,27 @@ class EditorVisual extends Component {
     this.setState({ isActiveSaveModal: false });
   }
 
+  onConfirmSave = ({ category }) => {
+    const { firebase } = this.props;
+    let { json } = this.state;
+    let jsonText = JSON.stringify(json);
+    jsonText = jsonText.replace('$schema', 'schema');
+    json = JSON.parse(jsonText);
+    const uuid = uuidv4();
+    firebase.db.ref(`Visualizations/${category}/${uuid}`).set({
+      ...json,
+    }, (error) => {
+      if (error) {
+        // The write failed...
+        console.warn('failed SAVE NEW VISUALIZATION');
+      } else {
+        // Data saved successfully!
+        console.log('success SAVE NEW VISUALIZATION');
+        this.onCloseSaveModal();
+      }
+    });
+  }
+
   render() {
     const {
       json,
@@ -80,6 +103,7 @@ class EditorVisual extends Component {
         <SaveConfirmDialog
           isActive={isActiveSaveModal}
           onClose={this.onCloseSaveModal}
+          onConfirm={this.onConfirmSave}
         />
         <EditorBar
           onSave={this.onOpenSaveModal}
@@ -108,6 +132,14 @@ class EditorVisual extends Component {
   }
 }
 EditorVisual.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  firebase: PropTypes.object.isRequired,
 };
-export default withElasticSearch(EditorVisual);
+export default
+withFirebase(
+  withElasticSearch(
+    EditorVisual,
+  ),
+);
