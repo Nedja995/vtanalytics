@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Client } from 'elasticsearch';
+// import { Client } from 'elasticsearch';
+import { withElasticSearch } from '../ElasticSearch';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 import
@@ -44,19 +45,16 @@ class ProjectView extends React.Component {
   }
 
   componentDidMount() {
+    const { elasticsearch } = this.props;
     // ELASTICSEARCH
-    const client = new Client({
-      host: 'localhost:9200',
-      log: 'info',
-    });
-    client.ping({
+    elasticsearch.client.ping({
       requestTimeout: 30000,
     }, (error) => {
       if (error) {
         console.error(error);
       } else {
         // console.log('Connected to Elasticsearch');
-        this.setState({ client });
+        this.setState({ client: elasticsearch.client });
       }
     });
   }
@@ -330,5 +328,12 @@ ProjectView.propTypes = {
   location: PropTypes.object,
   // eslint-disable-next-line react/forbid-prop-types
   firebase: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  elasticsearch: PropTypes.object.isRequired,
 };
-export default withFirebase(ProjectView);
+export default
+withElasticSearch(
+  withFirebase(
+    ProjectView,
+  ),
+);

@@ -4,7 +4,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
 import { Link } from 'react-router-dom';
-import { Client } from 'elasticsearch';
+// import { Client } from 'elasticsearch';
+import { withElasticSearch } from '../../ElasticSearch';
 // import { withFirebase } from '../../Firebase';
 import GuestLayout from '../../guest-layout';
 
@@ -26,8 +27,8 @@ class ProjectCard extends React.Component {
   }
 
   async getDocsCount(esindex) {
-    const { client } = this.state;
-    const { count } = await client.count({
+    const { elasticsearch } = this.props;
+    const { count } = await elasticsearch.client.count({
       index: esindex,
       log: 'trace',
     });
@@ -102,6 +103,6 @@ class ProjectCard extends React.Component {
 }
 ProjectCard.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
+  elasticsearch: PropTypes.object.isRequired,
 };
-export default ProjectCard;
+export default withElasticSearch(ProjectCard);

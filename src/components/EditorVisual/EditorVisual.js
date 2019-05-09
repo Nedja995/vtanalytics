@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
-import { Client } from 'elasticsearch';
-
+import PropTypes from 'prop-types';
 import JSONEditor from 'jsoneditor';
+import { withElasticSearch } from '../ElasticSearch';
+
 import GuestLayout from '../guest-layout';
 import 'jsoneditor/dist/jsoneditor.css';
 import Visualization from '../Visualization';
@@ -23,18 +24,15 @@ class EditorVisual extends Component {
 
   componentDidMount() {
     // Connect to es
-    const client = new Client({
-      host: 'localhost:9200',
-      log: 'info',
-    });
-    client.ping({
+    const { elasticsearch } = this.props;
+    elasticsearch.client.ping({
       requestTimeout: 30000,
     }, (error) => {
       if (error) {
         console.error(error);
       } else {
         // console.log('Connected to Elasticsearch');
-        this.setState({ elasticsearch: client });
+        this.setState({ elasticsearch: elasticsearch.client });
       }
     });
     const { json } = this.state;
@@ -109,5 +107,7 @@ class EditorVisual extends Component {
     );
   }
 }
-
-export default EditorVisual;
+EditorVisual.propTypes = {
+  elasticsearch: PropTypes.object.isRequired,
+};
+export default withElasticSearch(EditorVisual);

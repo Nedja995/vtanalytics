@@ -3,8 +3,7 @@ import React from 'react';
 // import { Client } from 'elasticsearch';
 import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
-import { Link } from 'react-router-dom';
-import { Client } from 'elasticsearch';
+import { withElasticSearch } from '../ElasticSearch';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 // import BarChart from '../viz/BarChart';
@@ -22,22 +21,18 @@ class Dashboards extends React.Component {
   }
 
   componentDidMount() {
-    const { firebase } = this.props;
+    const { firebase, elasticsearch } = this.props;
     const { projectsRef } = firebase;
     projectsRef.on('value', this.onDataChange);
-    // Connect to es
-    const client = new Client({
-      host: 'localhost:9200',
-      log: 'info',
-    });
-    client.ping({
+    // Ping es
+    elasticsearch.client.ping({
       requestTimeout: 30000,
     }, (error) => {
       if (error) {
         console.error(error);
       } else {
         // console.log('Connected to Elasticsearch');
-        this.setState({ client });
+        this.setState({ client: elasticsearch.client });
       }
     });
   }
@@ -191,5 +186,12 @@ class Dashboards extends React.Component {
 Dashboards.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
   firebase: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  elasticsearch: PropTypes.object.isRequired,
 };
-export default withFirebase(Dashboards);
+export default
+withElasticSearch(
+  withFirebase(
+    Dashboards,
+  ),
+);
