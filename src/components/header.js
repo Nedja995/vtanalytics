@@ -58,6 +58,9 @@ export default class Header extends PureComponent {
               <Link className="navbar-item" to="/login" onClick={() => this.closeMenuBar()}>
                 Login
               </Link>
+              <Link className="navbar-item" to="/counter" onClick={() => this.closeMenuBar()}>
+                Counter
+              </Link>
             </div>
           </div>
         </nav>

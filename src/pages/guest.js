@@ -40,6 +40,15 @@ export default [
     },
   },
   {
+    path: '/counter',
+    exact: true,
+    component: () => import('../components/Counter'),
+    seo: {
+      title: 'Counter | VTAnalytics',
+      description: 'test redux',
+    },
+  },
+  {
     path: '/editorVisual',
     exact: true,
     component: () => import('../components/EditorVisual'),

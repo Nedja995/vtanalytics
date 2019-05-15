@@ -50,6 +50,9 @@
   },
   "snyk": false,
   "devDependencies": {
+    "@pawjs/redux": "^2.2.0",
+    "react-redux": "^7.0.3",
+    "redux": "^4.0.1",
     "webpack-bundle-analyzer": "^3.1.0"
   }
 }
