@@ -1,6 +1,9 @@
+/* eslint-disable react/destructuring-assignment */
 import React from 'react';
 import PropTypes from 'prop-types';
 // import { Client } from 'elasticsearch';
+import _ from 'lodash';
+// import odiff from 'odiff';
 import { withElasticSearch } from '../ElasticSearch';
 import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
@@ -10,11 +13,11 @@ ResponsiveReactGridLayout,
   from './layout-utils';
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
-import { getSpec } from '../TwitterVizualization';
+// import { getSpec } from '../TwitterVizualization';
 // import styles from './styles.css';
 import Vizualization from '../Visualization';
 import AddVisual from '../AddVisual';
-
+import { dictToArray } from '../../libs/database';
 
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -31,8 +34,6 @@ class ProjectView extends React.Component {
       // project.layouts = layouts;
     }
     // project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
-    // console.log('project');
-    // console.log(project);
     this.state = {
       // Store active layouts in state instead project object to prevent double rendered
       layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
@@ -40,9 +41,11 @@ class ProjectView extends React.Component {
       filters: [],
       project,
       isActiveAddVisual: false,
+      charts: [],
     };
     // console.log(this.props);
   }
+
 
   componentDidMount() {
     const { elasticsearch } = this.props;
@@ -57,22 +60,16 @@ class ProjectView extends React.Component {
         this.setState({ client: elasticsearch.client });
       }
     });
+    this.downloadCharts();
   }
+
+  getSpec = type => this.state.charts.find(i => i.type === type);
 
   onLayoutChange = (layout, layouts) => {
     console.log('layout change');
     // const { project } = this.state;
     // project.layouts = layouts;
     this.setState({ layouts });
-  }
-
-  async getDocsCount() {
-    const { client } = this.state;
-    const { count } = await client.count({
-      index: 'tweets_1od5',
-      log: 'trace',
-    });
-    console.log(`ES Response count: ${count}`);
   }
 
   addFilter = ({ name, value }) => {
@@ -127,6 +124,9 @@ class ProjectView extends React.Component {
       layouts,
     } = this.state;
     project.layouts = layouts;
+    project.visualizations = project.visualizations.map(i =>
+    // delete i.spec;
+      i);
     const { firebase } = this.props;
     const { projectsRef } = firebase;
     const data = JSON.parse(JSON.stringify(project));
@@ -160,12 +160,13 @@ class ProjectView extends React.Component {
   onLoadServer = () => {
     console.log('Load server');
     const { firebase } = this.props;
+    const { projectsRef } = firebase;
     const { project } = this.state;
-    firebase.db.ref(`Projects/${project.uuid}/layouts`)
+    projectsRef.child(project.uuid).child('layouts')
       .once('value', (snap) => {
         const layouts = snap.val();
         // project.layouts = layouts;
-        this.setState({ layouts });
+        this.setState({ layouts }, this.downloadCharts);
       });
   }
 
@@ -178,38 +179,72 @@ class ProjectView extends React.Component {
   }
 
   onAddVisualization = (vis) => {
-    console.log(`add this ${vis.type}`);
+    console.log(`add this ${vis.type} id: ${vis.uuid}`);
     const { project } = this.state;
-    if (!project.visualizations) {
-      project.visualizations = [];
-    }
-    const id = project.visualizations.length;
-    if (!project.layouts) {
-      project.layouts = {
-        lg: [{
+    const { firebase } = this.props;
+    const { charts } = firebase;
+    charts.child(vis.uuid).once('value', (snap) => {
+      console.log('resp');
+      const val = snap.val();
+      // console.log(val);
+      // TODO: first check response
+      const spec = val;// prepaireResponseVis(val);
+      // console.log(val);
+      if (!project.visualizations) {
+        project.visualizations = [];
+      }
+      const id = project.visualizations.length;
+      if (!project.layouts) {
+        project.layouts = {
+          lg: [{
+            i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
+          }],
+        };
+      } else {
+        project.layouts.lg.push({
           i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-        }],
-        // md: [{
-        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-        // }],
-        // sm: [{
-        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-        // }],
-        // xs: [{
-        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-        // }],
-        // xxs: [{
-        //   i: id, x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-        // }],
-      };
-    }
+        });
+      }
 
-    project.visualizations.push({
-      id,
-      type: vis.type,
+      project.visualizations.push({
+        id,
+        type: vis.type,
+        spec,
+      });
+      // console.log(project.visualizations);
+      this.setState({ project });
     });
+    // GET SPEC
+  }
 
-    this.setState({ project });
+  downloadCharts = () => {
+    console.log('download charts');
+    const { project } = this.state;
+    const { firebase } = this.props;
+    const { charts } = firebase;
+
+    charts.once('value', (snap) => {
+      const val = snap.val();
+      // TODO: first check response
+      const results = dictToArray(val);
+      if (!project.visualizations) {
+        project.visualizations = [];
+      }
+
+      project.visualizations = project.visualizations.map((vis) => {
+        if (!vis.spec) {
+          const spec = results.find(i => i.type === vis.type);
+          const objClone = { ...vis };
+
+          // objClone.spec = spec;
+          return vis;
+        }
+        return vis;
+      });
+
+      // console.log(project.visualizations);
+      this.setState({ project, charts: results });
+    });
   }
 
   onLoadDefault = () => {
@@ -247,6 +282,7 @@ class ProjectView extends React.Component {
       project,
       isActiveAddVisual,
       layouts,
+      charts,
     } = this.state;
     const {
       name,
@@ -254,9 +290,6 @@ class ProjectView extends React.Component {
       visualizations,
       // layouts,
     } = project;
-    // console.log(filters);
-    // console.log(layouts);
-    // console.log(visualizations);
     return (
       <GuestLayout>
         <AddVisual
@@ -281,7 +314,8 @@ class ProjectView extends React.Component {
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
-            {(client && visualizations)
+            {(client && visualizations && charts
+            && visualizations.find(i => i.spec !== undefined))
             && (
             <ResponsiveReactGridLayout
               className="layout"
@@ -294,11 +328,14 @@ class ProjectView extends React.Component {
               layouts={layouts}
             >
               {visualizations.map((viz) => {
-                const spec = getSpec(viz.type);
+                const spec1 = charts.find(i => i.type === viz.type);
+                // let spec = getSpec(viz.type);
+                // spec = JSON.parse(JSON.stringify(spec1));
+                // console.log(odiff(spec, spec1));
+                const spec = spec1;
                 if (spec !== undefined) {
                   return (
                     <div
-                    // className={`${styles.max}`}
                       key={viz.id.toString()}
                     >
                       <Vizualization
@@ -324,8 +361,9 @@ class ProjectView extends React.Component {
   }
 }
 ProjectView.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types
-  location: PropTypes.object,
+  location: PropTypes.shape({
+    state: PropTypes.object.isRequired,
+  }),
   // eslint-disable-next-line react/forbid-prop-types
   firebase: PropTypes.object.isRequired,
   // eslint-disable-next-line react/forbid-prop-types

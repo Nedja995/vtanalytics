@@ -11,7 +11,7 @@ const TemplateVisualization = {
   "filterValuesPath": [
     "match_phrase.username.query"
   ],
-  "thumbnail": "",
+  "thumbnail": "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
   "esQueryBody": {
     "aggs": {
       "users": {
@@ -47,7 +47,7 @@ const TemplateVisualization = {
       },
       {
         "name": "tooltip",
-        "value": {},
+        "value": { "empty": "empty" },
         "on": [
           { "events": "rect:mouseover", "update": "datum" },
           { "events": "rect:mouseout", "update": "{}" }

@@ -21,6 +21,7 @@ class Firebase {
     this.db = app.database();
     this.auth = app.auth();
     this.projectsRef = this.db.ref('Projects/');
+    this.charts = this.db.ref('Visualizations/Twitter/');
     /* Social Sign In Method Provider */
   }
 

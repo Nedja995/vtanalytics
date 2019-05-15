@@ -11,6 +11,7 @@ import _ from 'lodash';
 
 import styles from './styles.css';
 import getFiltersQuery from './filters';
+import { visualizationType } from './types';
 
 const tooltipOptions = {
   theme: 'custom',
@@ -41,7 +42,6 @@ class Visualization extends Component {
     }
 
     componentDidMount() {
-      // console.log('mounted');
       this.fetchDataEs().then((res) => {
         this.setState({ data: res });
       });
@@ -79,11 +79,7 @@ class Visualization extends Component {
        || !_.isEqual(filters, prevProps.filters)
        || !_.isEqual(visSpec, prevProps.visSpec)
       ) {
-        console.log('update');
-        this.fetchDataEs().then((res) => {
-          // console.log(`loaded data${res}`);
-          this.setState({ data: res });
-        });
+        this.fetchDataEs().then(res => this.setState({ data: res }));
       }
     }
 
@@ -101,7 +97,6 @@ class Visualization extends Component {
         index,
         filters,
       } = this.props;
-      // console.log('fetch data');
       let { visSpec } = this.props;
       const esQueryBody = Object.assign({}, visSpec.esQueryBody);
       if (visSpec.prepaireBody) {
@@ -140,7 +135,6 @@ class Visualization extends Component {
       }
     };
 
-    // Used for DatetimeChart
     onMouseUp = () => {
       const {
         visSpec,
@@ -185,7 +179,7 @@ class Visualization extends Component {
           onMouseUp={this.onMouseUp}
         >
           <div className={`${styles.title}`}>{title}</div>
-          {isVegaLite
+          {data && (isVegaLite
             ? (
               <VegaLite
                 spec={visSpec.vegaSpec}
@@ -198,15 +192,13 @@ class Visualization extends Component {
             : (
               <Vega
                 spec={visSpec.vegaSpec}
-                // width={width - paddingVertical}
-                // height={height - paddingHorizontal}
-                width={width}
-                height={height}
+                width={width - paddingVertical}
+                height={height - paddingHorizontal}
                 data={{ table: data }}
                 tooltip={new Handler(tooltipOptions).call}
                 onSignalClick={this.onSignalClick}
               />
-            )
+            ))
           }
           <ReactResizeDetector handleWidth handleHeight onResize={this.onResize} />
         </div>
@@ -215,14 +207,7 @@ class Visualization extends Component {
 }
 Visualization.propTypes = {
   title: PropTypes.string.isRequired,
-  visSpec: PropTypes.shape({
-    isVegaLite: PropTypes.bool,
-    filterName: PropTypes.string,
-    esQueryBody: PropTypes.object.isRequired,
-    esFilterQuery: PropTypes.object,
-    responseDataPath: PropTypes.string.isRequired,
-    vegaSpec: PropTypes.object.isRequired,
-  }).isRequired,
+  visSpec: visualizationType.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   elasticsearch: PropTypes.object.isRequired,
   index: PropTypes.string.isRequired,

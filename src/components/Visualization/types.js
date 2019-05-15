@@ -20,6 +20,8 @@ const visualizationType = PropTypes.shape({
   filterValuesPath: PropTypes.arrayOf(PropTypes.string),
   // Ignore filters
   ignoreFilters: PropTypes.bool,
+  // Meta props
+  uuid: PropTypes.string,
 });
 
 export { visualizationType };
