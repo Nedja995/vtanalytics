@@ -1,13 +1,15 @@
 /* eslint-disable import/prefer-default-export */
 import { createActionThunk } from 'redux-thunk-actions';
-import {
-  UPDATE_PROJECT,
-  INVALIDATE_PROJECTS,
-} from './reducer';
-
 
 import { fbFetchProjects } from '../../libs/firebase';
 import { esFetchProjectStats } from '../../libs/elasticsearch';
+
+export const openNewProjectModal = () => ({
+  type: 'OPEN_NEW_PROJECT_MODAL',
+});
+export const closeNewProjectModal = () => ({
+  type: 'CLOSE_NEW_PROJECT_MODAL',
+});
 
 export const updateProject = project => ({
   type: 'UPDATE_PROJECT',

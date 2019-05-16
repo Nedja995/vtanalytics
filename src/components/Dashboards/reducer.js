@@ -5,6 +5,7 @@ const initialState = {
   projects: [],
   isFetching: false,
   didInvalidate: false,
+  newProjectModal: false,
 };
 
 export const dashboards = (state = initialState, action) => {
@@ -30,6 +31,14 @@ export const dashboards = (state = initialState, action) => {
     case 'FETCH_PROJECTS_STATS_SUCCEEDED':
       return _.assignIn({}, state, {
         projects: _.unionWith(state.projects, action.payload, _.isEqual),
+      });
+    case 'OPEN_NEW_PROJECT_MODAL':
+      return _.assignIn({}, state, {
+        newProjectModal: true,
+      });
+    case 'CLOSE_NEW_PROJECT_MODAL':
+      return _.assignIn({}, state, {
+        newProjectModal: false,
       });
     default:
       return state;

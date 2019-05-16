@@ -3,12 +3,27 @@
 
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+
+import { connect } from 'react-redux';
 import Button from './Button';
-import MakeVizButton from './MakeVizButton';
-import { withFirebase } from '../Firebase';
+// import MakeVizButton from './MakeVizButton';
+// import { withFirebase } from '../Firebase';
 import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
 
+export default @connect(state => ({
+  isActive: _.get(state.addvisual, 'addChartModal', false),
+}))
 class AddVisual extends Component {
+  static defaultProps = {
+    dispatch: () => {},
+    isActive: false,
+  };
+
+  static propTypes = {
+    dispatch: PropTypes.func,
+    isActive: PropTypes.bool,
+  };
+
   constructor(props) {
     super(props);
     this.state = {
@@ -18,32 +33,40 @@ class AddVisual extends Component {
   }
 
   componentDidMount() {
-    const { firebase } = this.props;
-    const { db } = firebase;
-    db.ref('Visualizations/Twitter').on('value', this.onServerData);
+    // const { firebase } = this.props;
+    // const { db } = firebase;
+    // db.ref('Visualizations/Twitter').on('value', this.onServerData);
   }
 
   componentWillUnmount() {
-    const { firebase } = this.props;
-    const { db } = firebase;
-    db.ref('Visualizations/Twitter').off('value', this.onServerData);
+    // const { firebase } = this.props;
+    // const { db } = firebase;
+    // db.ref('Visualizations/Twitter').off('value', this.onServerData);
   }
 
-  onServerData = (snapshot) => {
-    const visualizationsDict = snapshot.val();
-    // console.log('onServerData');
-    // console.log(visualizationsDict);
-    const visualizations = dictToArray(visualizationsDict);
+  // onServerData = (snapshot) => {
+  //   const visualizationsDict = snapshot.val();
+  //   // console.log('onServerData');
+  //   // console.log(visualizationsDict);
+  //   const visualizations = dictToArray(visualizationsDict);
 
-    // visualizations.forEach((element) => { element.key = element.name; });
-    this.setState({ visualizations });
+  //   // visualizations.forEach((element) => { element.key = element.name; });
+  //   this.setState({ visualizations });
+  // }
+  onClose = () => {
+    const { dispatch } = this.props;
+    dispatch({ type: 'CLOSE_ADD_CHART_MODAL' });
+  }
+
+  onOpen = () => {
+    const { dispatch } = this.props;
+    dispatch({ type: 'OPEN_ADD_CHART_MODAL' });
   }
 
   render() {
     const {
       isActive,
-      onClose,
-      onAdd,
+      dispatch,
     } = this.props;
     const {
       visualizations,
@@ -55,18 +78,18 @@ class AddVisual extends Component {
           className="modal-background"
           role="button"
           tabIndex="0"
-          onClick={onClose}
+          onClick={() => this.onClose()}
           onKeyUp={() => {}}
         />
         <div className="modal-content">
 
           <div className="list">
-            <MakeVizButton onClick={() => {}} />
+            {/* <MakeVizButton onClick={() => {}} /> */}
             {visualizations && visualizations.map((item, i) => (
               <Button
                 key={i.toString()}
                 vis={item}
-                onClick={() => onAdd(item)}
+                onClick={() => this.onOpen()}
               />
             ))}
           </div>
@@ -76,23 +99,9 @@ class AddVisual extends Component {
           type="button"
           className="modal-close is-large"
           aria-label="close"
-          onClick={onClose}
+          onClick={() => this.onClose()}
         />
       </div>
     );
   }
 }
-AddVisual.defaultProps = {
-  isActive: false,
-  // eslint-disable-next-line no-shadow
-  onAdd: (vis) => { console.log(`add visual ${vis.type}`); },
-  onClose: () => {},
-};
-AddVisual.propTypes = {
-  isActive: PropTypes.bool,
-  onClose: PropTypes.func,
-  onAdd: PropTypes.func,
-  // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
-};
-export default withFirebase(AddVisual);

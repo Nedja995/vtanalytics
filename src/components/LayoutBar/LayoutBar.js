@@ -1,11 +1,20 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import styles from './styles.css';
 import Button from './Button';
 // import { Link } from 'react-router-dom';
 
-
+export default @connect()
 class LayoutBar extends PureComponent {
+  static propTypes = {
+    dispatch: PropTypes.func,
+  };
+
+  static defaultProps = {
+    dispatch: () => {},
+  }
+
   constructor(props) {
     super(props);
     this.state = {
@@ -36,6 +45,7 @@ class LayoutBar extends PureComponent {
       onLoadLocal,
       onLoadServer,
       onOpenAddVisual,
+      dispatch,
     } = this.props;
     return (
       <div>
@@ -61,12 +71,10 @@ class LayoutBar extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-              {(onOpenAddVisual !== undefined) ? (
-                <Button
-                  label="Add new chart"
-                  onPress={onOpenAddVisual}
-                />
-              ) : undefined }
+              <Button
+                label="Add new chart"
+                onPress={() => dispatch({ type: 'OPEN_ADD_CHART_MODAL' })}
+              />
               <Button
                 label="Save to server"
                 onPress={onSaveToServer}
@@ -104,20 +112,20 @@ class LayoutBar extends PureComponent {
   }
 }
 
-LayoutBar.defaultProps = {
-  onSaveToServer: () => {},
-  onSaveToLocal: undefined,
-  onLoadDefault: undefined,
-  onLoadLocal: undefined,
-  onLoadServer: undefined,
-  onOpenAddVisual: undefined,
-};
-LayoutBar.propTypes = {
-  onSaveToServer: PropTypes.func,
-  onSaveToLocal: PropTypes.func,
-  onLoadDefault: PropTypes.func,
-  onLoadServer: PropTypes.func,
-  onLoadLocal: PropTypes.func,
-  onOpenAddVisual: PropTypes.func,
-};
-export default LayoutBar;
+// LayoutBar.defaultProps = {
+//   onSaveToServer: () => {},
+//   onSaveToLocal: undefined,
+//   onLoadDefault: undefined,
+//   onLoadLocal: undefined,
+//   onLoadServer: undefined,
+//   // onOpenAddVisual: undefined,
+// };
+// LayoutBar.propTypes = {
+//   onSaveToServer: PropTypes.func,
+//   onSaveToLocal: PropTypes.func,
+//   onLoadDefault: PropTypes.func,
+//   onLoadServer: PropTypes.func,
+//   onLoadLocal: PropTypes.func,
+//   // onOpenAddVisual: PropTypes.func,
+// };
+// export default LayoutBar;

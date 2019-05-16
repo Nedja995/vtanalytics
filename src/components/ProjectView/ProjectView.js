@@ -4,8 +4,9 @@ import PropTypes from 'prop-types';
 // import { Client } from 'elasticsearch';
 import _ from 'lodash';
 // import odiff from 'odiff';
-import { withElasticSearch } from '../ElasticSearch';
-import { withFirebase } from '../Firebase';
+import { connect } from 'react-redux';
+// import { withElasticSearch } from '../ElasticSearch';
+// import { withFirebase } from '../Firebase';
 import GuestLayout from '../guest-layout';
 import
 ResponsiveReactGridLayout,
@@ -17,16 +18,30 @@ import LayoutBar from '../LayoutBar';
 // import styles from './styles.css';
 import Vizualization from '../Visualization';
 import AddVisual from '../AddVisual';
-import { dictToArray } from '../../libs/database';
+import { dictToArray } from '../../libs/utils';
+import { openProject } from './actions';
 
+export default @connect()
 class ProjectView extends React.Component {
   static defaultProps = {
+    // newProjectModal: false,
+    dispatch: () => {},
     location: { state: undefined },
+  };
+
+  static propTypes = {
+    dispatch: PropTypes.func,
+    // newProjectModal: PropTypes.bool,
+    location: PropTypes.shape({
+      state: PropTypes.object.isRequired,
+    }),
   };
 
   constructor(props) {
     super(props);
     const { project } = props.location.state;
+    const { dispatch } = props;
+    dispatch(openProject(project));
     let { layouts } = project;
     if (layouts === undefined || layouts.length) {
       console.log('use local layout');
@@ -40,7 +55,7 @@ class ProjectView extends React.Component {
       client: undefined,
       filters: [],
       project,
-      isActiveAddVisual: false,
+      // isActiveAddVisual: false,
       charts: [],
     };
     // console.log(this.props);
@@ -48,19 +63,19 @@ class ProjectView extends React.Component {
 
 
   componentDidMount() {
-    const { elasticsearch } = this.props;
-    // ELASTICSEARCH
-    elasticsearch.client.ping({
-      requestTimeout: 30000,
-    }, (error) => {
-      if (error) {
-        console.error(error);
-      } else {
-        // console.log('Connected to Elasticsearch');
-        this.setState({ client: elasticsearch.client });
-      }
-    });
-    this.downloadCharts();
+    // const { elasticsearch } = this.props;
+    // // ELASTICSEARCH
+    // elasticsearch.client.ping({
+    //   requestTimeout: 30000,
+    // }, (error) => {
+    //   if (error) {
+    //     console.error(error);
+    //   } else {
+    //     // console.log('Connected to Elasticsearch');
+    //     this.setState({ client: elasticsearch.client });
+    //   }
+    // });
+    // this.downloadCharts();
   }
 
   getSpec = type => this.state.charts.find(i => i.type === type);
@@ -127,20 +142,20 @@ class ProjectView extends React.Component {
     project.visualizations = project.visualizations.map(i =>
     // delete i.spec;
       i);
-    const { firebase } = this.props;
-    const { projectsRef } = firebase;
-    const data = JSON.parse(JSON.stringify(project));
-    projectsRef.child(project.uuid).set({
-      ...data,
-    }, (error) => {
-      if (error) {
-        // The write failed...
-        console.warn('failed');
-      } else {
-        // Data saved successfully!
-        console.log('success SAVE DATA');
-      }
-    });
+    // const { firebase } = this.props;
+    // const { projectsRef } = firebase;
+    // const data = JSON.parse(JSON.stringify(project));
+    // projectsRef.child(project.uuid).set({
+    //   ...data,
+    // }, (error) => {
+    //   if (error) {
+    //     // The write failed...
+    //     console.warn('failed');
+    //   } else {
+    //     // Data saved successfully!
+    //     console.log('success SAVE DATA');
+    //   }
+    // });
   }
 
   onLayoutSaveToLocal = () => {
@@ -159,24 +174,26 @@ class ProjectView extends React.Component {
 
   onLoadServer = () => {
     console.log('Load server');
-    const { firebase } = this.props;
-    const { projectsRef } = firebase;
-    const { project } = this.state;
-    projectsRef.child(project.uuid).child('layouts')
-      .once('value', (snap) => {
-        const layouts = snap.val();
-        // project.layouts = layouts;
-        this.setState({ layouts }, this.downloadCharts);
-      });
+    // const { firebase } = this.props;
+    // const { projectsRef } = firebase;
+    // const { project } = this.state;
+    // projectsRef.child(project.uuid).child('layouts')
+    //   .once('value', (snap) => {
+    //     const layouts = snap.val();
+    //     // project.layouts = layouts;
+    //     this.setState({ layouts }, this.downloadCharts);
+    //   });
   }
 
-  onOpenAddVisual = () => {
-    this.setState({ isActiveAddVisual: true });
-  }
+  // onOpenAddVisual = () => {
+  //   const { dispatch } = this.props;
+  //   dispatch(openAddChartModal());
+  // }
 
-  onCloseAddVisual = () => {
-    this.setState({ isActiveAddVisual: false });
-  }
+  // onCloseAddVisual = () => {
+  //   const { dispatch } = this.props;
+  //   dispatch(closeAddChartModal());
+  // }
 
   onAddVisualization = (vis) => {
     console.log(`add this ${vis.type} id: ${vis.uuid}`);
@@ -217,35 +234,35 @@ class ProjectView extends React.Component {
     // GET SPEC
   }
 
-  downloadCharts = () => {
-    console.log('download charts');
-    const { project } = this.state;
-    const { firebase } = this.props;
-    const { charts } = firebase;
+  // downloadCharts = () => {
+  //   console.log('download charts');
+  //   const { project } = this.state;
+  //   const { firebase } = this.props;
+  //   const { charts } = firebase;
 
-    charts.once('value', (snap) => {
-      const val = snap.val();
-      // TODO: first check response
-      const results = dictToArray(val);
-      if (!project.visualizations) {
-        project.visualizations = [];
-      }
+  //   charts.once('value', (snap) => {
+  //     const val = snap.val();
+  //     // TODO: first check response
+  //     const results = dictToArray(val);
+  //     if (!project.visualizations) {
+  //       project.visualizations = [];
+  //     }
 
-      project.visualizations = project.visualizations.map((vis) => {
-        if (!vis.spec) {
-          const spec = results.find(i => i.type === vis.type);
-          const objClone = { ...vis };
+  //     project.visualizations = project.visualizations.map((vis) => {
+  //       if (!vis.spec) {
+  //         const spec = results.find(i => i.type === vis.type);
+  //         const objClone = { ...vis };
 
-          // objClone.spec = spec;
-          return vis;
-        }
-        return vis;
-      });
+  //         // objClone.spec = spec;
+  //         return vis;
+  //       }
+  //       return vis;
+  //     });
 
-      // console.log(project.visualizations);
-      this.setState({ project, charts: results });
-    });
-  }
+  //     // console.log(project.visualizations);
+  //     this.setState({ project, charts: results });
+  //   });
+  // }
 
   onLoadDefault = () => {
     console.log('load default');
@@ -280,7 +297,6 @@ class ProjectView extends React.Component {
       client,
       filters,
       project,
-      isActiveAddVisual,
       layouts,
       charts,
     } = this.state;
@@ -292,11 +308,7 @@ class ProjectView extends React.Component {
     } = project;
     return (
       <GuestLayout>
-        <AddVisual
-          isActive={isActiveAddVisual}
-          onClose={this.onCloseAddVisual}
-          onAdd={this.onAddVisualization}
-        />
+        <AddVisual />
         <section className="m-t-lg">
           <h4 className="title is-4">
             Project:
@@ -310,7 +322,7 @@ class ProjectView extends React.Component {
             onLoadServer={this.onLoadServer}
             onSaveToLocal={this.onLayoutSaveToLocal}
             onLoadLocal={this.onLoadLocal}
-            onOpenAddVisual={this.onOpenAddVisual}
+            // onOpenAddVisual={this.onOpenAddVisual}
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
@@ -360,18 +372,18 @@ class ProjectView extends React.Component {
     );
   }
 }
-ProjectView.propTypes = {
-  location: PropTypes.shape({
-    state: PropTypes.object.isRequired,
-  }),
-  // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
-  // eslint-disable-next-line react/forbid-prop-types
-  elasticsearch: PropTypes.object.isRequired,
-};
-export default
-withElasticSearch(
-  withFirebase(
-    ProjectView,
-  ),
-);
+// ProjectView.propTypes = {
+//   location: PropTypes.shape({
+//     state: PropTypes.object.isRequired,
+//   }),
+//   // eslint-disable-next-line react/forbid-prop-types
+//   // firebase: PropTypes.object.isRequired,
+//   // eslint-disable-next-line react/forbid-prop-types
+//   // elasticsearch: PropTypes.object.isRequired,
+// };
+// export default
+// // withElasticSearch(
+// //   withFirebase(
+//     ProjectView,
+//   // ),
+// );

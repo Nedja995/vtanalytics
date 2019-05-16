@@ -2,6 +2,7 @@
 import app from 'firebase/app';
 import 'firebase/database';
 import 'firebase/auth';
+import { dictToArray } from './utils';
 
 const config = {
   apiKey: process.env.FIREBASE_API_KEY,
@@ -14,12 +15,19 @@ const config = {
 
 app.initializeApp(config);
 const databaseRef = app.database().ref();
-export const projectsRef = databaseRef.child('Projects');
+const projectsRef = databaseRef.child('Projects');
+const chartsRef = databaseRef.child('Visualizations/Twitter');
 
 export const fbFetchProjects = async () => {
   const resp = await projectsRef.once('value');
   const val = resp.val();
-  const keys = Object.keys(val);
-  const projects = keys.map(v => Object.assign({}, val[v], { key: v }));
+  const projects = dictToArray(val);
   return projects;
+};
+
+export const fbFetchCharts = async () => {
+  const resp = await chartsRef.once('value');
+  const val = resp.val();
+  const charts = dictToArray(val);
+  return charts;
 };
