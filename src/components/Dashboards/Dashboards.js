@@ -13,8 +13,9 @@ import GuestLayout from '../guest-layout';
 import Card from './Card';
 import StartProject from '../StartProject';
 
-import { downloadProjects, updateProject, fetchProjects } from './actions';
-import { getProjectStats } from '../../libs/elasticsearch';
+import {
+  updateProject, fetchProjects, fetchProjectsStats, invalidateProjects,
+} from './actions';
 // const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 
@@ -39,8 +40,9 @@ class Dashboards extends React.Component {
   }
 
   componentDidMount() {
-    const { dispatch, projects } = this.props;
-    dispatch(fetchProjects());
+    const { dispatch } = this.props;
+    // dispatch(fetchProjects())
+    //   .then(projs => dispatch(fetchProjectsStats(projs)));
   }
 
 
@@ -57,17 +59,12 @@ class Dashboards extends React.Component {
     this.setState({ isActiveStartProjectModal: false });
   }
 
-  downloadProjects(projects) {
+  onRefreshProjects = () => {
     const { dispatch } = this.props;
-    dispatch(downloadProjects(projects));
+    // dispatch(invalidateProjects());
+    dispatch(fetchProjects())
+      .then(projs => dispatch(fetchProjectsStats(projs)));
   }
-
-  // updateProject(project) {
-  //   const { dispatch } = this.props;
-  //   console.log('update project');
-  //   console.log(project);
-  //   dispatch(updateProject(project));
-  // }
 
   render() {
     const {
@@ -81,6 +78,9 @@ class Dashboards extends React.Component {
           isActive={isActiveStartProjectModal}
           onClose={this.onCloseStartProjectModal}
         />
+        <button type="button" className="button" onClick={() => this.onRefreshProjects()}>
+        Refresh
+        </button>
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
             <div className="columns">

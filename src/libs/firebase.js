@@ -15,3 +15,11 @@ const config = {
 app.initializeApp(config);
 const databaseRef = app.database().ref();
 export const projectsRef = databaseRef.child('Projects');
+
+export const fbFetchProjects = async () => {
+  const resp = await projectsRef.once('value');
+  const val = resp.val();
+  const keys = Object.keys(val);
+  const projects = keys.map(v => Object.assign({}, val[v], { key: v }));
+  return projects;
+};

@@ -1,6 +1,23 @@
 /* eslint-disable import/prefer-default-export */
 import esclient from './esclient';
 
+export const esFetchProjectStats = async (projects) => {
+  console.log('fetchProjectsStats');
+  console.log(projects);
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key in projects) {
+    if (key in projects) {
+      const esindex = projects[key].index;
+      const stats = await getProjectStats(esindex);
+      projects[key].doc_count = stats.docs;
+      projects[key].users = stats.users;
+      projects[key].min_date = stats.min_date;
+      projects[key].max_date = stats.max_date;
+    }
+  }
+  return projects;
+};
+
 export const getProjectStats = async (index) => {
   const query = {
     aggs: {
