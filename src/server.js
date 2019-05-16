@@ -1,7 +1,9 @@
 import React from 'react';
 import ReduxServer from '@pawjs/redux/server';
+import thunkMiddleware from 'redux-thunk';
 import ReactPWAIcon from './resources/img/react-pwa.png';
 import * as AppReducers from './reducers';
+import AppInitialState from './initialState';
 
 // Import reducers from a consolidated file
 // import AppReducers from "./app/reducers";
@@ -14,18 +16,12 @@ import * as AppReducers from './reducers';
 //   },
 // };
 
-const AppInitialState = {
-  counter: { count: 1 },
-};
-
 
 export default class Server {
   constructor({ addPlugin }) {
     const reduxServer = new ReduxServer({ addPlugin });
     reduxServer.setReducers(AppReducers);
-    // If you want to add some redux middleware
-    // reduxServer.addMiddleware(AnyMiddleware);
-
+    reduxServer.addMiddleware(thunkMiddleware);
     // If you want to add some redux enahncers
     // reduxServer.addEnhancer(SomeEnhancer);
     addPlugin(reduxServer);
