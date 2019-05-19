@@ -1,21 +1,34 @@
+/* eslint-disable no-undef */
+/* eslint-disable no-unused-vars */
 const AppInitialState = {
-  counter: { count: 1 },
   dashboards: {
-    isFetching: false,
-    didInvalidate: false,
+    showNewProjectModal: false,
   },
-  projects: {
+  data: {
     metas: [],
-    opened: [],
-    charts: [],
+    opened: [
+      {
+        uuid: 0,
+        meta: {}, // proj specification
+        data: [], // store current snap of data
+      },
+    ],
+    visualizationsSpecs: [],
     isFetching: false,
     didInvalidate: false,
   },
   projectview: {
     uuid: 0,
+    showAddVisualizationModal: false,
+    errorMessage: '',
+    visualizations: [
+      {
+        uuid: 0,
+        isLoading: false,
+        errorMessage: '',
+      },
+    ],
   },
-  addvisual: {
-    addChartModal: false,
-  },
+
 };
 export default AppInitialState;

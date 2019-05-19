@@ -2,7 +2,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import { visualizationType } from '../Visualization';
+import { visualizationType } from '../../Visualization';
 // import styles from './styles.css';
 
 
@@ -32,7 +32,7 @@ const Button = (props) => {
         <button
           type="button"
           className="navbar-item button is-primary"
-          onClick={() => onClick()}
+          onClick={() => onClick(vis)}
         >
               Add
         </button>

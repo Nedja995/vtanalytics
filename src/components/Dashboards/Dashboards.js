@@ -19,16 +19,13 @@ import {
 } from './actions';
 
 import {
-  updateProject,
   fetchProjects,
   fetchProjectsStats,
-  invalidateProjects,
-} from '../../actions/projects';
-
+} from '../../actions/data';
 // const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 export default @connect(state => ({
-  projects: _.get(state.projects, 'metas', []),
+  projects: _.get(state.data, 'metas', []),
   isActiveStartProjectModal: _.get(state.dashboards, 'newProjectModal', false),
 }))
 class Dashboards extends React.Component {
@@ -81,6 +78,7 @@ class Dashboards extends React.Component {
   fetchProjects = () => {
     const { dispatch } = this.props;
     dispatch(fetchProjects())
+      // .then(projs => dispatch({ type: FETCH_PROJECTS_STATS, projects: projs }));
       .then(projs => dispatch(fetchProjectsStats(projs)));
   }
 

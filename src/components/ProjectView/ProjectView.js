@@ -17,12 +17,11 @@ import LayoutBar from '../LayoutBar';
 import { getSpec } from '../TwitterVizualization';
 // import styles from './styles.css';
 import Vizualization from '../Visualization';
-import AddVisual from '../AddVisual';
-import { dictToArray } from '../../libs/utils';
-import { openProject } from '../../actions/projects';
+import AddVisualModal from './AddVisualModal';
+// import { dictToArray } from '../../libs/utils';
 
 export default @connect(state => ({
-  openedProject: state.projects.opened.find(i => i.uuid === state.projectview.uuid),
+  openedProject: state.data.opened.find(i => i.uuid === state.projectview.uuid),
 }))
 class ProjectView extends React.Component {
   static defaultProps = {
@@ -348,7 +347,7 @@ class ProjectView extends React.Component {
     } = project;
     return (
       <GuestLayout>
-        <AddVisual />
+        <AddVisualModal />
         <section className="m-t-lg">
           <h4 className="title is-4">
             Project:

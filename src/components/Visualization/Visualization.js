@@ -42,9 +42,9 @@ class Visualization extends Component {
     }
 
     componentDidMount() {
-      this.fetchDataEs().then((res) => {
-        this.setState({ data: res });
-      });
+      // this.fetchDataEs().then((res) => {
+      //   this.setState({ data: res });
+      // });
     }
 
     shouldComponentUpdate(nextProps, nextState) {
@@ -54,11 +54,11 @@ class Visualization extends Component {
         height,
       } = this.state;
       const {
-        elasticsearch,
+      //  elasticsearch,
         visSpec,
       } = this.props;
       if (data.length !== nextState.data.length
-        || elasticsearch !== nextProps.elasticsearch
+      //  || elasticsearch !== nextProps.elasticsearch
         || width !== nextState.width
         || height !== nextState.height
         || !visSpec.ignoreFilters) {
@@ -70,16 +70,16 @@ class Visualization extends Component {
 
     componentDidUpdate(prevProps) {
       const {
-        elasticsearch,
+        //   elasticsearch,
         filters,
         visSpec,
       } = this.props;
 
-      if (elasticsearch !== prevProps.elasticsearch
-       || !_.isEqual(filters, prevProps.filters)
+      if (// elasticsearch !== prevProps.elasticsearch
+        !_.isEqual(filters, prevProps.filters)
        || !_.isEqual(visSpec, prevProps.visSpec)
       ) {
-        this.fetchDataEs().then(res => this.setState({ data: res }));
+        // this.fetchDataEs().then(res => this.setState({ data: res }));
       }
     }
 
@@ -209,7 +209,7 @@ Visualization.propTypes = {
   title: PropTypes.string.isRequired,
   visSpec: visualizationType.isRequired,
   // eslint-disable-next-line react/forbid-prop-types
-  elasticsearch: PropTypes.object.isRequired,
+  // elasticsearch: PropTypes.object.isRequired,
   index: PropTypes.string.isRequired,
   filters: PropTypes.arrayOf(PropTypes.shape({
     name: PropTypes.string,

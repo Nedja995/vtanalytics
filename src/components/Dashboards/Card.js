@@ -4,7 +4,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import lerpColor from '../../libs/lerp-colors';
-import { openProject } from '../../actions/projects';
+import {
+  // OPEN_PROJECT,
+  SET_ACTIVE_PROJECT,
+} from '../../constants/action-types';
+import {
+  openProject,
+  fetchVisualizations,
+} from '../../actions/data';
+import {
+  setActiveProject,
+} from '../ProjectView/actions';
 
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
@@ -12,7 +22,8 @@ const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
 const gotoProject = (dispatch, history, item) => {
   dispatch(openProject(item.uuid))
-    .then(() => dispatch({ type: 'SET_ACTIVE_PROJECT', uuid: item.uuid }))
+    .then(() => dispatch(setActiveProject(item.uuid)))
+    .then(() => dispatch(fetchVisualizations()))
     .then(() => {
       console.log('push history');
       history.push({

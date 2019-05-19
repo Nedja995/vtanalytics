@@ -4,6 +4,9 @@ import { connect } from 'react-redux';
 import styles from './styles.css';
 import Button from './Button';
 // import { Link } from 'react-router-dom';
+import {
+  OPEN_ADD_VISUALIZATION_MODAL,
+} from '../../constants/action-types';
 
 export default @connect()
 class LayoutBar extends PureComponent {
@@ -73,7 +76,7 @@ class LayoutBar extends PureComponent {
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
               <Button
                 label="Add new chart"
-                onPress={() => dispatch({ type: 'OPEN_ADD_CHART_MODAL' })}
+                onPress={() => dispatch({ type: OPEN_ADD_VISUALIZATION_MODAL })}
               />
               <Button
                 label="Save to server"

@@ -5,30 +5,41 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 
 import { connect } from 'react-redux';
+import _ from 'lodash';
 import Button from './Button';
 // import MakeVizButton from './MakeVizButton';
 // import { withFirebase } from '../Firebase';
-import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
+// import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
+import {
+  OPEN_ADD_VISUALIZATION_MODAL,
+  CLOSE_ADD_VISUALIZATION_MODAL,
+  ADD_VISUALIZATION,
+} from '../../../constants/action-types';
 
 export default @connect(state => ({
-  isActive: _.get(state.addvisual, 'addChartModal', false),
+  isActive: _.get(state.projectview, 'showAddVisualizationModal', false),
+  visualizations: _.get(state.data, 'visualizations', []),
 }))
-class AddVisual extends Component {
+class AddVisualModal extends Component {
   static defaultProps = {
     dispatch: () => {},
     isActive: false,
+    visualizations: [],
   };
 
   static propTypes = {
     dispatch: PropTypes.func,
     isActive: PropTypes.bool,
+    // eslint-disable-next-line react/forbid-prop-types
+    visualizations: PropTypes.array,
   };
 
   constructor(props) {
     super(props);
+    console.log(props.visualizations);
     this.state = {
     //   isActive: false,
-      visualizations: [],
+      // visualizations: [],
     };
   }
 
@@ -55,23 +66,28 @@ class AddVisual extends Component {
   // }
   onClose = () => {
     const { dispatch } = this.props;
-    dispatch({ type: 'CLOSE_ADD_CHART_MODAL' });
+    dispatch({ type: CLOSE_ADD_VISUALIZATION_MODAL });
   }
 
   onOpen = () => {
     const { dispatch } = this.props;
-    dispatch({ type: 'OPEN_ADD_CHART_MODAL' });
+    dispatch({ type: OPEN_ADD_VISUALIZATION_MODAL });
+  }
+
+  onAddVisualization = (visualization) => {
+    const { dispatch } = this.props;
+    dispatch({ type: ADD_VISUALIZATION, visualization });
   }
 
   render() {
     const {
       isActive,
-      dispatch,
-    } = this.props;
-    const {
       visualizations,
-    } = this.state;
-    // console.log(visualizations);
+    } = this.props;
+    // const {
+    //   visualizations,
+    // } = this.state;
+    console.log(visualizations);
     return (
       <div className={isActive ? 'modal is-active' : 'modal'}>
         <div
@@ -85,11 +101,11 @@ class AddVisual extends Component {
 
           <div className="list">
             {/* <MakeVizButton onClick={() => {}} /> */}
-            {visualizations && visualizations.map((item, i) => (
+            {visualizations.map((item, i) => (
               <Button
                 key={i.toString()}
                 vis={item}
-                onClick={() => this.onOpen()}
+                onClick={vis => this.onAddVisualization(vis)}
               />
             ))}
           </div>

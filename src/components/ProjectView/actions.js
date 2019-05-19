@@ -1,35 +1,15 @@
 /* eslint-disable import/prefer-default-export */
-import { createActionThunk } from 'redux-thunk-actions';
-import { fbFetchCharts } from '../../libs/firebase';
+import {
+  SET_ACTIVE_PROJECT,
+  ADD_VISUALIZATION,
+} from '../../constants/action-types';
 
-// export const openProject = project => ({
-//   type: 'OPEN_PROJECT',
-//   project,
-// });
+export const setActiveProject = uuid => async dispatch => dispatch({
+  type: SET_ACTIVE_PROJECT,
+  uuid,
+});
 
-// export const setActiveProject = uuid => ({
-//   type: 'SET_ACTIVE_PROJECT',
-//   uuid,
-// });
-
-export const setActiveProject = uuid => async (dispatch) => {
-  dispatch({
-    type: 'SET_ACTIVE_PROJECT',
-    uuid,
-  });
-};
-
-// export const openAddChartModal = () => ({
-//   type: 'OPEN_ADD_CHART_MODAL',
-// });
-// export const closeAddChartModal = () => ({
-//   type: 'CLOSE_ADD_CHART_MODAL',
-// });
-
-// export const fetchProjectsStats = createActionThunk('FETCH_PROJECTS_STATS',
-//   projects => esFetchProjectStats(projects));
-
-export const fetchCharts = createActionThunk(
-  'FETCH_CHARTS',
-  () => fbFetchCharts(),
-);
+export const addVisualization = visualization => async dispatch => dispatch({
+  type: ADD_VISUALIZATION,
+  visualization,
+});
