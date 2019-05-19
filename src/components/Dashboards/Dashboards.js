@@ -10,17 +10,25 @@ import Card from './Card';
 import StartProject from '../StartProject';
 
 import {
+  // updateProject,
+  // fetchProjects,
+  // fetchProjectsStats,
+  // invalidateProjects,
+  openNewProjectModal,
+  closeNewProjectModal,
+} from './actions';
+
+import {
   updateProject,
   fetchProjects,
   fetchProjectsStats,
   invalidateProjects,
-  openNewProjectModal,
-  closeNewProjectModal,
-} from './actions';
+} from '../../actions/projects';
+
 // const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 export default @connect(state => ({
-  projects: _.get(state.dashboards, 'projects', []),
+  projects: _.get(state.projects, 'metas', []),
   isActiveStartProjectModal: _.get(state.dashboards, 'newProjectModal', false),
 }))
 class Dashboards extends React.Component {
@@ -77,7 +85,9 @@ class Dashboards extends React.Component {
   }
 
   render() {
-    const { projects, isActiveStartProjectModal } = this.props;
+    const {
+      projects, isActiveStartProjectModal, history, dispatch,
+    } = this.props;
     return (
       <GuestLayout>
         <StartProject
@@ -118,6 +128,8 @@ class Dashboards extends React.Component {
                   <Card
                     key={key}
                     item={value}
+                    history={history}
+                    dispatch={dispatch}
                     // onRemoveFunc={this.onRemoveProject}
                   />
                 ))}

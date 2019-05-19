@@ -4,15 +4,28 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import lerpColor from '../../libs/lerp-colors';
+import { openProject } from '../../actions/projects';
 
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
+const gotoProject = (dispatch, history, item) => {
+  dispatch(openProject(item.uuid))
+    .then(() => dispatch({ type: 'SET_ACTIVE_PROJECT', uuid: item.uuid }))
+    .then(() => {
+      console.log('push history');
+      history.push({
+        pathname: '/project',
+      });
+    });
+};
 
 const Card = (props) => {
   const {
     item,
+    history,
+    dispatch,
     // onRemoveFunc,
     ...other
   } = props;
@@ -29,15 +42,9 @@ const Card = (props) => {
     <div className="card" {...other} style={{ backgroundColor: getColor(progress) }}>
       <header className="card-header">
         <p className="card-header-title">
-          <Link to={{
-            pathname: '/project',
-            state: {
-              project: item,
-            },
-          }}
-          >
+          <button type="button" onClick={() => gotoProject(dispatch, history, item)}>
             {name}
-          </Link>
+          </button>
         </p>
         {isIncomplete(progress) ? `progress: ${progress}` : undefined}
         <button

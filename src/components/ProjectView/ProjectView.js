@@ -14,44 +14,59 @@ ResponsiveReactGridLayout,
   from './layout-utils';
 import FilterBar from '../FiltersBar';
 import LayoutBar from '../LayoutBar';
-// import { getSpec } from '../TwitterVizualization';
+import { getSpec } from '../TwitterVizualization';
 // import styles from './styles.css';
 import Vizualization from '../Visualization';
 import AddVisual from '../AddVisual';
 import { dictToArray } from '../../libs/utils';
-import { openProject } from './actions';
+import { openProject } from '../../actions/projects';
 
-export default @connect()
+export default @connect(state => ({
+  openedProject: state.projects.opened.find(i => i.uuid === state.projectview.uuid),
+}))
 class ProjectView extends React.Component {
   static defaultProps = {
     // newProjectModal: false,
     dispatch: () => {},
-    location: { state: undefined },
+    // location: {
+    //   state: {
+    //     project: undefined,
+    //     uuid: undefined,
+    //   },
+    // },
   };
 
   static propTypes = {
     dispatch: PropTypes.func,
+    // eslint-disable-next-line react/forbid-prop-types
+    openedProject: PropTypes.object.isRequired,
+    // eslint-disable-next-line react/forbid-prop-types
     // newProjectModal: PropTypes.bool,
-    location: PropTypes.shape({
-      state: PropTypes.object.isRequired,
-    }),
+    // location: PropTypes.shape({
+    //   state: PropTypes.object.isRequired,
+    // }),
   };
 
   constructor(props) {
     super(props);
-    const { project } = props.location.state;
-    const { dispatch } = props;
-    dispatch(openProject(project));
+    console.log(props);
+    // const { uuid } = props.location.state;
+    const { openedProject } = props;
+    const { uuid } = openedProject;
+    const project = openedProject.meta;
     let { layouts } = project;
+
     if (layouts === undefined || layouts.length) {
       console.log('use local layout');
-      layouts = localLayouts(project.uuid);
+      layouts = localLayouts(uuid);
       // project.layouts = layouts;
     }
-    // project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
+    project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
+    console.log('layouts');
+    console.log(project.layouts);
     this.state = {
       // Store active layouts in state instead project object to prevent double rendered
-      layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
+      layouts: project.layouts,
       client: undefined,
       filters: [],
       project,
@@ -63,6 +78,27 @@ class ProjectView extends React.Component {
 
 
   componentDidMount() {
+    const { dispatch } = this.props;
+    // dispatch({ type: 'OPEN_PROJECT', uuid: project.uuid })
+    // dispatch(openProject(uuid))
+    //   .then(() => dispatch({ type: 'SET_ACTIVE_PROJECT', uuid }));
+
+    // let { layouts } = project;
+    // if (layouts === undefined || layouts.length) {
+    //   console.log('use local layout');
+    //   layouts = localLayouts(uuid);
+    //   // project.layouts = layouts;
+    // }
+    // // project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
+    // this.state = {
+    //   // Store active layouts in state instead project object to prevent double rendered
+    //   layouts: JSON.parse(JSON.stringify(layouts || defaultLayouts)),
+    //   client: undefined,
+    //   filters: [],
+    //   project,
+    //   // isActiveAddVisual: false,
+    //   charts: [],
+    // };
     // const { elasticsearch } = this.props;
     // // ELASTICSEARCH
     // elasticsearch.client.ping({
@@ -300,6 +336,10 @@ class ProjectView extends React.Component {
       layouts,
       charts,
     } = this.state;
+    // if (project === undefined) {
+    //   return <div />;
+    // }
+
     const {
       name,
       index,
@@ -326,7 +366,7 @@ class ProjectView extends React.Component {
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
-            {(client && visualizations && charts
+            {(visualizations && charts
             && visualizations.find(i => i.spec !== undefined))
             && (
             <ResponsiveReactGridLayout
@@ -341,11 +381,13 @@ class ProjectView extends React.Component {
             >
               {visualizations.map((viz) => {
                 const spec1 = charts.find(i => i.type === viz.type);
-                // let spec = getSpec(viz.type);
+                const spec = getSpec(viz.type);
                 // spec = JSON.parse(JSON.stringify(spec1));
-                // console.log(odiff(spec, spec1));
-                const spec = spec1;
+                // console.log(odiff(spec, spec1))
+
+                // const spec = spec1;
                 if (spec !== undefined) {
+                  console.log(viz.id.toString());
                   return (
                     <div
                       key={viz.id.toString()}

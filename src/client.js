@@ -9,17 +9,7 @@ import '../node_modules/react-resizable/css/styles.css';
 import ReduxClient from '@pawjs/redux/client';
 import thunkMiddleware from 'redux-thunk';
 import * as AppReducers from './reducers';
-import AppInitialState from './initialState';
-// Import reducers from a consolidated file
-// import AppReducers from "./app/reducers";
-// ... other imports
 
-
-// const AppReducers = {
-//   counter(state = null) {
-//     return state;
-//   },
-// };
 export default class Client {
   advertiseTimeout = 0;
 
@@ -106,7 +96,7 @@ export default class Client {
       .hooks
       .reduxInitialState
       .tapPromise('ReduxInitialState', async ({ getInitialState, setInitialState }) => {
-        const initialState = Object.assign({}, getInitialState(), AppInitialState);
+        const initialState = Object.assign({}, getInitialState());
         // You can also wait for something async to happen
         // await fetch("/api/counter/details") and add it to the initial state if needed
         setInitialState(initialState);

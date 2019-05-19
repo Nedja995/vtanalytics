@@ -3,13 +3,16 @@ const AppInitialState = {
   dashboards: {
     isFetching: false,
     didInvalidate: false,
-    projects: [],
   },
-  projectview: {
-    project: [],
+  projects: {
+    metas: [],
+    opened: [],
     charts: [],
     isFetching: false,
     didInvalidate: false,
+  },
+  projectview: {
+    uuid: 0,
   },
   addvisual: {
     addChartModal: false,
