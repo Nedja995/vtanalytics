@@ -4,28 +4,22 @@ import PropTypes from 'prop-types';
 import Grid from 'react-css-grid';
 import _ from 'lodash';
 import { connect } from 'react-redux';
-import classNames from 'classnames';
 import GuestLayout from '../guest-layout';
 import Card from './Card';
 import StartProject from '../StartProject';
 
 import {
-  // updateProject,
-  // fetchProjects,
-  // fetchProjectsStats,
-  // invalidateProjects,
   openNewProjectModal,
   closeNewProjectModal,
-} from './actions';
+} from '../../actions/dashboards';
 
 import {
   fetchProjects,
   fetchProjectsStats,
-} from '../../actions/data';
-// const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+} from '../../actions/metaData';
 
 export default @connect(state => ({
-  projects: _.get(state.data, 'metas', []),
+  projects: _.get(state.metaData, 'projects', []),
   isActiveStartProjectModal: _.get(state.dashboards, 'newProjectModal', false),
 }))
 class Dashboards extends React.Component {
@@ -33,6 +27,7 @@ class Dashboards extends React.Component {
     dispatch: () => { },
     projects: [],
     isActiveStartProjectModal: false,
+    history: undefined,
   };
 
   static propTypes = {
@@ -40,13 +35,13 @@ class Dashboards extends React.Component {
     // eslint-disable-next-line react/forbid-prop-types
     projects: PropTypes.array,
     isActiveStartProjectModal: PropTypes.bool,
+    // eslint-disable-next-line react/forbid-prop-types
+    history: PropTypes.object,
   };
 
   constructor(props) {
     super(props);
     this.state = {
-      // projects: props.projects || [],
-
     };
   }
 
@@ -78,7 +73,6 @@ class Dashboards extends React.Component {
   fetchProjects = () => {
     const { dispatch } = this.props;
     dispatch(fetchProjects())
-      // .then(projs => dispatch({ type: FETCH_PROJECTS_STATS, projects: projs }));
       .then(projs => dispatch(fetchProjectsStats(projs)));
   }
 

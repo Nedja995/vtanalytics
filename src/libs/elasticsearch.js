@@ -1,4 +1,5 @@
 /* eslint-disable import/prefer-default-export */
+import _ from 'lodash';
 import esclient from './esclient';
 
 export const esFetchProjectStats = async (projects) => {
@@ -47,4 +48,18 @@ export const getProjectStats = async (index) => {
     min_date,
     max_date,
   };
+};
+
+export const esFetchVisualizationData = async (index, visSpec) => {
+  console.log('esFetchVisualizationData');
+  const esQueryBody = Object.assign({}, visSpec.esQueryBody);
+  const query = {
+    index,
+    body: esQueryBody,
+  };
+  const resp = await esclient.search(query);
+  console.log(resp);
+  const data = _.get(resp, visSpec.responseDataPath, []);
+  console.log(data);
+  return data;
 };

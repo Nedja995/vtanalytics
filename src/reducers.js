@@ -1,4 +1,4 @@
 
-export * from './components/Dashboards/reducer';
-export * from './components/ProjectView/reducer';
-export * from './reducers/data';
+export * from './reducers/dashboards';
+export * from './reducers/workspace';
+export * from './reducers/metaData';

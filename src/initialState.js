@@ -4,31 +4,29 @@ const AppInitialState = {
   dashboards: {
     showNewProjectModal: false,
   },
-  data: {
-    metas: [],
-    opened: [
-      {
-        uuid: 0,
-        meta: {}, // proj specification
-        data: [], // store current snap of data
-      },
-    ],
-    visualizationsSpecs: [],
+  metaData: {
+    projects: [],
+    visualizations: [],
     isFetching: false,
     didInvalidate: false,
   },
-  projectview: {
+  workspace: {
     uuid: 0,
     showAddVisualizationModal: false,
     errorMessage: '',
-    visualizations: [
-      {
-        uuid: 0,
-        isLoading: false,
-        errorMessage: '',
-      },
+    opened: [
+       uuid: 0,
+        meta: {}, // proj specification
+        visualizations: [
+          {
+            id: '',
+            specUUID: '',
+            isLoading: false,
+            errorMessage: '',
+            data: [],
+          },
+        ],
     ],
   },
-
 };
 export default AppInitialState;

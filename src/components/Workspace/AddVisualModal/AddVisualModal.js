@@ -10,15 +10,16 @@ import Button from './Button';
 // import MakeVizButton from './MakeVizButton';
 // import { withFirebase } from '../Firebase';
 // import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
+
 import {
-  OPEN_ADD_VISUALIZATION_MODAL,
-  CLOSE_ADD_VISUALIZATION_MODAL,
-  ADD_VISUALIZATION,
-} from '../../../constants/action-types';
+  addVisualization,
+  openAddVisualizationModal,
+  closeAddVisualizationModal,
+} from '../../../actions/workspace';
 
 export default @connect(state => ({
-  isActive: _.get(state.projectview, 'showAddVisualizationModal', false),
-  visualizations: _.get(state.data, 'visualizations', []),
+  isActive: _.get(state.workspace, 'showAddVisualizationModal', false),
+  visualizations: _.get(state.metaData, 'visualizations', []),
 }))
 class AddVisualModal extends Component {
   static defaultProps = {
@@ -66,17 +67,18 @@ class AddVisualModal extends Component {
   // }
   onClose = () => {
     const { dispatch } = this.props;
-    dispatch({ type: CLOSE_ADD_VISUALIZATION_MODAL });
+
+    dispatch(closeAddVisualizationModal());
   }
 
   onOpen = () => {
     const { dispatch } = this.props;
-    dispatch({ type: OPEN_ADD_VISUALIZATION_MODAL });
+    dispatch(openAddVisualizationModal());
   }
 
-  onAddVisualization = (visualization) => {
+  onAddVisualization = (uuid) => {
     const { dispatch } = this.props;
-    dispatch({ type: ADD_VISUALIZATION, visualization });
+    dispatch(addVisualization(uuid));
   }
 
   render() {
@@ -105,7 +107,7 @@ class AddVisualModal extends Component {
               <Button
                 key={i.toString()}
                 vis={item}
-                onClick={vis => this.onAddVisualization(vis)}
+                onClick={vis => this.onAddVisualization(vis.uuid)}
               />
             ))}
           </div>

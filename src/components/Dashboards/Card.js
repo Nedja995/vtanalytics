@@ -2,19 +2,15 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import lerpColor from '../../libs/lerp-colors';
+
 import {
-  // OPEN_PROJECT,
-  SET_ACTIVE_PROJECT,
-} from '../../constants/action-types';
+  fetchVisualizations,
+} from '../../actions/metaData';
 import {
   openProject,
-  fetchVisualizations,
-} from '../../actions/data';
-import {
   setActiveProject,
-} from '../ProjectView/actions';
+} from '../../actions/workspace';
 
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
@@ -86,6 +82,10 @@ Card.defaultProps = {
   // onRemoveFunc: (item) => {},
 };
 Card.propTypes = {
+  // eslint-disable-next-line react/forbid-prop-types
+  history: PropTypes.object.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  dispatch: PropTypes.func.isRequired,
   item: PropTypes.shape({
     name: PropTypes.string,
     description: PropTypes.string,

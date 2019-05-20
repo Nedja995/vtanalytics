@@ -3,7 +3,7 @@ import _ from 'lodash';
 import {
   OPEN_NEW_PROJECT_MODAL,
   CLOSE_NEW_PROJECT_MODAL,
-} from '../../constants/action-types';
+} from '../constants/action-types';
 
 const initialState = {
   showNewProjectModal: false,

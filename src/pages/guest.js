@@ -24,7 +24,7 @@ export default [
   {
     path: '/project',
     exact: true,
-    component: () => import('../components/ProjectView'),
+    component: () => import('../components/Workspace'),
     seo: {
       title: 'Project | VTAnalytics',
       description: '',

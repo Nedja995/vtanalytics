@@ -5,8 +5,8 @@ import styles from './styles.css';
 import Button from './Button';
 // import { Link } from 'react-router-dom';
 import {
-  OPEN_ADD_VISUALIZATION_MODAL,
-} from '../../constants/action-types';
+  openAddVisualizationModal,
+} from '../../../actions/workspace';
 
 export default @connect()
 class LayoutBar extends PureComponent {
@@ -42,12 +42,6 @@ class LayoutBar extends PureComponent {
   render() {
     const { open } = this.state;
     const {
-      onSaveToServer,
-      onLoadDefault,
-      onSaveToLocal,
-      onLoadLocal,
-      onLoadServer,
-      onOpenAddVisual,
       dispatch,
     } = this.props;
     return (
@@ -76,37 +70,8 @@ class LayoutBar extends PureComponent {
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
               <Button
                 label="Add new chart"
-                onPress={() => dispatch({ type: OPEN_ADD_VISUALIZATION_MODAL })}
+                onPress={() => dispatch(openAddVisualizationModal())}
               />
-              <Button
-                label="Save to server"
-                onPress={onSaveToServer}
-              />
-              {(onLoadDefault !== undefined) ? (
-                <Button
-                  label="Load default"
-                  onPress={onLoadDefault}
-                />
-              ) : undefined }
-              {(onLoadServer !== undefined) ? (
-                <Button
-                  label="Load server"
-                  onPress={onLoadServer}
-                />
-              ) : undefined }
-              {(onLoadLocal !== undefined) ? (
-                <Button
-                  label="Load local"
-                  onPress={onLoadLocal}
-                />
-              ) : undefined }
-              {(onSaveToLocal !== undefined) ? (
-                <Button
-                  label="Save to local"
-                  onPress={onSaveToLocal}
-                />
-              ) : undefined }
-
             </div>
           </div>
         </nav>
@@ -114,21 +79,3 @@ class LayoutBar extends PureComponent {
     );
   }
 }
-
-// LayoutBar.defaultProps = {
-//   onSaveToServer: () => {},
-//   onSaveToLocal: undefined,
-//   onLoadDefault: undefined,
-//   onLoadLocal: undefined,
-//   onLoadServer: undefined,
-//   // onOpenAddVisual: undefined,
-// };
-// LayoutBar.propTypes = {
-//   onSaveToServer: PropTypes.func,
-//   onSaveToLocal: PropTypes.func,
-//   onLoadDefault: PropTypes.func,
-//   onLoadServer: PropTypes.func,
-//   onLoadLocal: PropTypes.func,
-//   // onOpenAddVisual: PropTypes.func,
-// };
-// export default LayoutBar;
