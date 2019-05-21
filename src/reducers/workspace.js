@@ -72,7 +72,9 @@ const addOpenedProject = (state, action) => {
 
 
 const addVisualization = (state, action) => {
-  const openedProject = getOpenedProject(state, state.uuid);
+  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
+  const openedProject = state.opened[projectIndex];
+  console.log(openedProject);
   const uiVisualizations = openedProject.meta.visualizations || [];
   const id = uiVisualizations.length;
   openedProject.visualizations.push({
@@ -96,13 +98,15 @@ const addVisualization = (state, action) => {
     [{
       i: id.toString(), x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
     }]);
+  state.opened[projectIndex] = openedProject;
   return _.assignIn({}, state, {
-    opened: _.assignIn([], state.opened, [openedProject]),
+    opened: _.union([], state.opened),
   });
 };
 
 const invalidateVisualizationsData = (state) => {
-  const openedProject = getOpenedProject(state, state.uuid);
+  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
+  const openedProject = state.opened[projectIndex];
   const uiVisualizations = openedProject.visualizations || [];
   openedProject.visualizations = uiVisualizations.map((uiVis) => {
     const updatedVis = {
@@ -113,13 +117,15 @@ const invalidateVisualizationsData = (state) => {
     // openedProject.visualizations[foundIndex] = updatedVis;
     return updatedVis;
   });
+  state.opened[projectIndex] = openedProject;
   return _.assignIn({}, state, {
-    opened: _.assignIn([], state.opened, [openedProject]),
+    opened: _.union([], state.opened),
   });
 };
 
 const fetchVisualizationDataSucceeded = (state, action) => {
-  const openedProject = getOpenedProject(state, state.uuid);
+  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
+  const openedProject = state.opened[projectIndex];
   const {
     data,
     id,
@@ -135,16 +141,19 @@ const fetchVisualizationDataSucceeded = (state, action) => {
   };
   const foundIndex = openedProject.visualizations.findIndex(x => x.id === id);
   openedProject.visualizations[foundIndex] = updatedVis;
+  state.opened[projectIndex] = openedProject;
   return _.assignIn({}, state, {
-    opened: _.assignIn([], state.opened, [openedProject]),
+    opened: _.union([], state.opened),
   });
 };
 
 const changeLayouts = (state, action) => {
-  const openedProject = getOpenedProject(state, state.uuid);
+  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
+  const openedProject = state.opened[projectIndex];
   openedProject.meta.layouts = action.layouts;
+  state.opened[projectIndex] = openedProject;
   return _.assignIn({}, state, {
-    opened: _.assignIn([], state.opened, [openedProject]),
+    opened: _.union([], state.opened),
   });
 };
 

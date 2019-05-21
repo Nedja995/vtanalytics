@@ -25,10 +25,9 @@ const isNullOrEmpty = str => str === undefined || str.length === 0;
 const mapStateToProps = (state, ownProps) => {
   // console.log(ownProps);
   const { id, visSpec } = ownProps;
-  const openedProject = state.workspace.opened
-    .find(i => i.uuid === state.workspace.uuid) || { visualizations: [] };
-  const visualization = openedProject.visualizations
-    .find(i => i.id === id);
+  const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid)
+                        || { visualizations: [] };
+  const visualization = openedProject.visualizations.find(i => i.id === id);
   const { invalidateData } = visualization;
   return ({
     id,
