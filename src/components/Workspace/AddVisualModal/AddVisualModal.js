@@ -37,7 +37,7 @@ class AddVisualModal extends Component {
 
   constructor(props) {
     super(props);
-    console.log(props);
+    // console.log(props);
     this.state = {
     //   isActive: false,
       // visualizations: [],

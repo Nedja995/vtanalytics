@@ -38,8 +38,7 @@ const initialState = {
 };
 
 const addOpenedProject = (state, action) => {
-  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
-  const openedProject = state.opened[projectIndex];
+  const openedProject = state.opened.find(i => i.uuid === action.uuid);
   if (openedProject === undefined) {
     // OPEN NEW PROJECT
     const { project } = action;
