@@ -5,6 +5,8 @@ import {
   FETCH_PROJECTS_SUCCEEDED,
   FETCH_PROJECTS_STATS_SUCCEEDED,
   FETCH_VISUALIZATIONS_SUCCEEDED,
+  SAVE_PROJECT_META_SUCCEEDED,
+  SAVE_VISUALIZATION_SUCCEEDED,
 } from '../constants/action-types';
 
 const initialState = {
@@ -14,6 +16,9 @@ const initialState = {
   didInvalidate: false,
 };
 
+const saveProjectMetaSucceeded = (state, newProject) => _.assignIn({}, state, {
+  projects: _.unionWith(state.projects, [newProject], (i, t) => i.uuid === t.uuid),
+});
 
 export const metaData = (state = initialState, action) => {
   switch (action.type) {
@@ -31,6 +36,10 @@ export const metaData = (state = initialState, action) => {
       return _.assignIn({}, state, {
         visualizations: _.unionWith(state.visualizations, action.payload, _.isEqual),
       });
+    case SAVE_PROJECT_META_SUCCEEDED:
+      return saveProjectMetaSucceeded(state, action.project);
+    case SAVE_VISUALIZATION_SUCCEEDED:
+      return state;
     default:
       return state;
   }

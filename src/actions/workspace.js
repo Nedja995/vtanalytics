@@ -9,7 +9,7 @@ import {
   CLOSE_ADD_VISUALIZATION_MODAL,
   CHANGE_LAYOUTS,
   FETCH_VISUALIZATION_DATA,
-  REFRESH_VISUALIZATIONS_DATA,
+  INVALIDATE_VISUALIZATIONS_DATA,
 } from '../constants/action-types';
 import {
   esFetchVisualizationData,
@@ -18,6 +18,7 @@ import {
 export const openProject = uuid => async (dispatch, getState) => {
   const { projects } = getState().metaData;
   const project = projects.find(i => i.uuid === uuid);
+  console.log(project);
   dispatch({
     type: OPEN_PROJECT,
     uuid,
@@ -25,17 +26,17 @@ export const openProject = uuid => async (dispatch, getState) => {
   });
 };
 
+export const setActiveProject = uuid => async dispatch => dispatch({
+  type: SET_ACTIVE_PROJECT,
+  uuid,
+});
+
 export const openAddVisualizationModal = () => ({
   type: OPEN_ADD_VISUALIZATION_MODAL,
 });
 
 export const closeAddVisualizationModal = () => ({
   type: CLOSE_ADD_VISUALIZATION_MODAL,
-});
-
-export const setActiveProject = uuid => async dispatch => dispatch({
-  type: SET_ACTIVE_PROJECT,
-  uuid,
 });
 
 export const addVisualizations = uuids => async dispatch => dispatch({
@@ -48,6 +49,9 @@ export const addVisualization = uuid => async dispatch => dispatch({
   uuid,
 });
 
+export const invalidateVisualizationsData = () => ({
+  type: INVALIDATE_VISUALIZATIONS_DATA,
+});
 
 // export const addVisualization = uuid => async (dispatch, getState) => {
 //   const { projects } = getState().metaData;

@@ -23,17 +23,19 @@ const tooltipOptions = {
 const isNullOrEmpty = str => str === undefined || str.length === 0;
 
 const mapStateToProps = (state, ownProps) => {
-  console.log(ownProps);
+  // console.log(ownProps);
   const { id, visSpec } = ownProps;
   const openedProject = state.workspace.opened
     .find(i => i.uuid === state.workspace.uuid) || { visualizations: [] };
   const visualization = openedProject.visualizations
     .find(i => i.id === id);
+  const { invalidateData } = visualization;
   return ({
     id,
     isLoading: false,
     data: (visualization && visualization.data) || [],
     visSpec,
+    invalidateData,
   });
 };
 export default @connect(mapStateToProps)
@@ -42,6 +44,7 @@ class Visualization extends Component {
     title: PropTypes.string.isRequired,
     isLoading: PropTypes.bool,
     id: PropTypes.number.isRequired,
+    invalidateData: PropTypes.bool,
     esindex: PropTypes.string.isRequired,
     // eslint-disable-next-line react/forbid-prop-types
     visSpec: PropTypes.object.isRequired,
@@ -64,6 +67,7 @@ class Visualization extends Component {
       width: 600,
       height: 600,
       dispatch: () => {},
+      invalidateData: true,
       // uuid: '',
       // filters: [],
       // eslint-disable-next-line no-unused-vars
@@ -90,7 +94,7 @@ class Visualization extends Component {
         esindex,
         visSpec,
       } = this.props;
-      dispatch(fetchVisualizationData(id, esindex, visSpec));
+      // dispatch(fetchVisualizationData(id, esindex, visSpec));
       // this.fetchDataEs().then((res) => {
       //   this.setState({ data: res });
       // });
@@ -117,20 +121,25 @@ class Visualization extends Component {
     //   return false;
     // }
 
-    // componentDidUpdate(prevProps) {
-    //   const {
-    //     //   elasticsearch,
-    //     filters,
-    //     visSpec,
-    //   } = this.props;
-
-    //   if (// elasticsearch !== prevProps.elasticsearch
-    //     !_.isEqual(filters, prevProps.filters)
-    //    || !_.isEqual(visSpec, prevProps.visSpec)
-    //   ) {
-    //     // this.fetchDataEs().then(res => this.setState({ data: res }));
-    //   }
-    // }
+    componentDidUpdate(prevProps) {
+      const {
+      //   visSpec,
+        invalidateData,
+        dispatch,
+        id,
+        esindex,
+        visSpec,
+      } = this.props;
+      if (invalidateData) {
+        dispatch(fetchVisualizationData(id, esindex, visSpec));
+      }
+      // if (// elasticsearch !== prevProps.elasticsearch
+      //   !_.isEqual(filters, prevProps.filters)
+      //  || !_.isEqual(visSpec, prevProps.visSpec)
+      // ) {
+      //   // this.fetchDataEs().then(res => this.setState({ data: res }));
+      // }
+    }
 
 
     onResize = (width, height) => {

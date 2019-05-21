@@ -6,7 +6,11 @@ import Button from './Button';
 // import { Link } from 'react-router-dom';
 import {
   openAddVisualizationModal,
+  invalidateVisualizationsData,
 } from '../../../actions/workspace';
+import {
+  saveOpenedProjectMeta,
+} from '../../../actions/metaData';
 
 export default @connect()
 class LayoutBar extends PureComponent {
@@ -71,6 +75,14 @@ class LayoutBar extends PureComponent {
               <Button
                 label="Add new chart"
                 onPress={() => dispatch(openAddVisualizationModal())}
+              />
+              <Button
+                label="Refresh data"
+                onPress={() => dispatch(invalidateVisualizationsData())}
+              />
+              <Button
+                label="Save project"
+                onPress={() => dispatch(saveOpenedProjectMeta())}
               />
             </div>
           </div>

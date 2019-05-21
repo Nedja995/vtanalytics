@@ -3,7 +3,7 @@ import _ from 'lodash';
 import esclient from './esclient';
 
 export const esFetchProjectStats = async (projects) => {
-  console.log('fetchProjectsStats');
+  // console.log('fetchProjectsStats');
   console.log(projects);
   // eslint-disable-next-line no-restricted-syntax
   for (const key in projects) {
@@ -51,15 +51,15 @@ export const getProjectStats = async (index) => {
 };
 
 export const esFetchVisualizationData = async (index, visSpec) => {
-  console.log('esFetchVisualizationData');
+  // console.log('esFetchVisualizationData');
   const esQueryBody = Object.assign({}, visSpec.esQueryBody);
   const query = {
     index,
     body: esQueryBody,
   };
   const resp = await esclient.search(query);
-  console.log(resp);
+  // console.log(resp);
   const data = _.get(resp, visSpec.responseDataPath, []);
-  console.log(data);
+  // console.log(data);
   return data;
 };

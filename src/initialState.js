@@ -15,7 +15,7 @@ const AppInitialState = {
     showAddVisualizationModal: false,
     errorMessage: '',
     opened: [
-       uuid: 0,
+        uuid: 0,
         meta: {}, // proj specification
         visualizations: [
           {
@@ -23,10 +23,17 @@ const AppInitialState = {
             specUUID: '',
             isLoading: false,
             errorMessage: '',
+            invalidateData: true,
             data: [],
           },
         ],
     ],
   },
+  edtiorVisual: {
+    uuid: '',
+    json: '',
+    data: [],
+    invalidateData: false,
+  }
 };
 export default AppInitialState;

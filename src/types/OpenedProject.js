@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 
 const OpenedProject = PropTypes.shape({
-  uuid: PropTypes.number.isRequired,
+  uuid: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   description: PropTypes.string,
   index: PropTypes.string.isRequired,
@@ -11,7 +11,7 @@ const OpenedProject = PropTypes.shape({
       specUUID: PropTypes.string.isRequired,
     }),
   ),
-  layouts: PropTypes.object,
+  layouts: PropTypes.object.isRequired,
 });
 
 // eslint-disable-next-line import/prefer-default-export

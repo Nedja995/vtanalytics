@@ -2,8 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import JSONEditor from 'jsoneditor';
 import uuidv4 from 'uuid/v4';
-import { withElasticSearch } from '../ElasticSearch';
-import { withFirebase } from '../Firebase';
+
+import { connect } from 'react-redux';
 
 import GuestLayout from '../guest-layout';
 import 'jsoneditor/dist/jsoneditor.css';
@@ -11,32 +11,23 @@ import Visualization from '../Visualization';
 import TemplateVisualization from './defaultSchema';
 import EditorBar from './EditorBar';
 import SaveConfirmDialog from './SaveConfirmModal';
+import {
+  saveVisualization,
+} from '../../actions/metaData';
 
 import './styles.css';
 
+export default @connect()
 class EditorVisual extends Component {
   constructor(props) {
     super(props);
     this.state = {
       json: TemplateVisualization,
-      elasticsearch: undefined,
       isActiveSaveModal: false,
     };
   }
 
   componentDidMount() {
-    // Connect to es
-    const { elasticsearch } = this.props;
-    elasticsearch.client.ping({
-      requestTimeout: 30000,
-    }, (error) => {
-      if (error) {
-        console.error(error);
-      } else {
-        // console.log('Connected to Elasticsearch');
-        this.setState({ elasticsearch: elasticsearch.client });
-      }
-    });
     const { json } = this.state;
     const options = {
       mode: 'code',
@@ -70,30 +61,31 @@ class EditorVisual extends Component {
   }
 
   onConfirmSave = ({ category }) => {
-    const { firebase } = this.props;
-    let { json } = this.state;
-    let jsonText = JSON.stringify(json);
-    jsonText = jsonText.replace('$schema', 'schema');
-    json = JSON.parse(jsonText);
-    const uuid = uuidv4();
-    firebase.db.ref(`Visualizations/${category}/${uuid}`).set({
-      ...json,
-    }, (error) => {
-      if (error) {
-        // The write failed...
-        console.warn('failed SAVE NEW VISUALIZATION');
-      } else {
-        // Data saved successfully!
-        console.log('success SAVE NEW VISUALIZATION');
-        this.onCloseSaveModal();
-      }
-    });
+    // const { firebase } = this.props;
+    const { json } = this.state;
+    const { dispatch } = this.props;
+    dispatch(saveVisualization(json));
+    // let jsonText = JSON.stringify(json);
+    // jsonText = jsonText.replace('$schema', 'schema');
+    // json = JSON.parse(jsonText);
+    // const uuid = uuidv4();
+    // firebase.db.ref(`Visualizations/${category}/${uuid}`).set({
+    //   ...json,
+    // }, (error) => {
+    //   if (error) {
+    //     // The write failed...
+    //     console.warn('failed SAVE NEW VISUALIZATION');
+    //   } else {
+    //     // Data saved successfully!
+    //     console.log('success SAVE NEW VISUALIZATION');
+    //     this.onCloseSaveModal();
+    //   }
+    // });
   }
 
   render() {
     const {
       json,
-      elasticsearch,
       isActiveSaveModal,
     } = this.state;
     // console.log(json);
@@ -117,29 +109,24 @@ class EditorVisual extends Component {
             ref={(elem) => { this.container = elem; }}
           />
           <div className="column" style={{ height: '100vh' }}>
-            {(elasticsearch && json) && (
+            {/* {(json) && (
+               <Vizualization
+               id={viz.id}
+               esindex={project.index}
+               title={spec.type || 'title'}
+               visSpec={spec}
+               filters={filters}
+               addFilter={this.addFilter}
+             />
               <Visualization
                 title={json.name || json.type || 'no name'}
                 visSpec={json}
-                elasticsearch={elasticsearch}
                 index="tweets_1od5"
               />
-            )}
+            )} */}
           </div>
         </div>
       </GuestLayout>
     );
   }
 }
-EditorVisual.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types
-  elasticsearch: PropTypes.object.isRequired,
-  // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
-};
-export default
-withFirebase(
-  withElasticSearch(
-    EditorVisual,
-  ),
-);

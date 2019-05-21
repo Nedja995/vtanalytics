@@ -2,6 +2,7 @@
 import app from 'firebase/app';
 import 'firebase/database';
 import 'firebase/auth';
+import uuidv4 from 'uuid/v4';
 import { dictToArray } from './utils';
 
 const config = {
@@ -27,7 +28,45 @@ export const fbFetchProjects = async () => {
 
 export const fbFetchCharts = async () => {
   const resp = await chartsRef.once('value');
-  const val = resp.val();
-  const charts = dictToArray(val);
+  let val = resp.val() || {};
+  let json = JSON.stringify(val);
+  json = json.replace('{"empty":"empty"}', '{}');
+  val = JSON.parse(json);
+  console.log(val);
+  const keys = Object.keys(val);
+  const charts = keys.map(v => Object.assign({}, val[v], { uuid: v }));
   return charts;
+};
+
+export const fbUpdateProject = async (project) => {
+  const {
+    uuid,
+    visualizations,
+    layouts,
+  } = project;
+  const newData = {
+    uuid,
+    visualizations,
+    layouts: JSON.parse(JSON.stringify(layouts)),
+  };
+
+  const data = JSON.parse(JSON.stringify(newData));
+
+  const res = await projectsRef.child(uuid).set({
+    ...newData,
+  });
+  console.log(res);
+
+
+  return res;
+};
+
+export const fbsaveVisualization = (visualizationSpec) => {
+  let jsonText = JSON.stringify(visualizationSpec);
+  jsonText = jsonText.replace('$schema', 'schema');
+  const json = JSON.parse(jsonText);
+  const uuid = uuidv4();
+  return chartsRef.child(uuid).set({
+    ...json,
+  });
 };

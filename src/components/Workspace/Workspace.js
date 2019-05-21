@@ -23,9 +23,13 @@ import { OpenedProject } from '../../types/OpenedProject';
 
 const mapStateToProps = (state) => {
   const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid);
+  console.log('WORKSPACE');
+  console.log(openedProject);
   const visualizationsSpecs = state.metaData.visualizations || [];
+  console.log(visualizationsSpecs);
   let visualizations = [];
   openedProject.meta.visualizations = openedProject.meta.visualizations || [];
+  openedProject.meta.layouts = openedProject.meta.layouts || {};
   visualizations = openedProject.meta.visualizations.map((vis) => {
     const spec = visualizationsSpecs.find(s => s.uuid === vis.specUUID);
     return Object.assign(
@@ -54,7 +58,7 @@ class Workspace extends React.Component {
     dispatch: PropTypes.func,
     // eslint-disable-next-line react/forbid-prop-types
     openedProject: PropTypes.shape({
-      uuid: PropTypes.number.isRequired,
+      uuid: PropTypes.string.isRequired,
       meta: OpenedProject.isRequired,
     }).isRequired,
     // eslint-disable-next-line react/forbid-prop-types
@@ -158,6 +162,7 @@ class Workspace extends React.Component {
       name,
       layouts,
     } = openedProject.meta;
+    console.log(openedProject.meta);
     return (
       <GuestLayout>
         <AddVisualModal />

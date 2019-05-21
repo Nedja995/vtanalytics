@@ -10,7 +10,7 @@ import {
   ADD_VISUALIZATION,
   CHANGE_LAYOUTS,
   FETCH_VISUALIZATION_DATA_SUCCEEDED,
-  REFRESH_VISUALIZATIONS_DATA_SUCCEEDED,
+  INVALIDATE_VISUALIZATIONS_DATA,
 } from '../constants/action-types';
 
 const initialState = {
@@ -29,6 +29,7 @@ const initialState = {
     //     //   specUUID: '',
     //     //   isLoading: false,
     //     //   errorMessage: '',
+    //     //   invalidateData: true,
     //     //   data: [],
     //     // },
     //   ],
@@ -36,11 +37,35 @@ const initialState = {
   ],
 };
 
-const getOpenedProject = state => state.opened
-  .find(i => i.meta.uuid === state.uuid);
+const getOpenedProject = (state, uuid) => state.opened
+  .find(i => i.uuid === uuid);
+
+const addOpenedProject = (state, action) => {
+  const openedProject = getOpenedProject(state, action.uuid);
+  if (openedProject === undefined) {
+    // OPEN NEW PROJECT
+    console.log('openNewProject reducer');
+    const { project } = action;
+    const { opened } = state;
+    opened.push({
+      meta: project,
+      uuid: project.uuid,
+      visualizations: [],
+    });
+    const newState = _.assignIn({}, state, {
+      opened,
+    });
+    console.log('newState');
+    console.log(newState);
+    return newState;
+  }
+  // DONT OPEN
+  return state;
+};
+
 
 const addVisualization = (state, action) => {
-  const openedProject = getOpenedProject(state);
+  const openedProject = getOpenedProject(state, state.uuid);
   const uiVisualizations = openedProject.meta.visualizations || [];
   const id = uiVisualizations.length;
   openedProject.visualizations.push({
@@ -69,8 +94,25 @@ const addVisualization = (state, action) => {
   });
 };
 
+const invalidateVisualizationsData = (state) => {
+  const openedProject = getOpenedProject(state, state.uuid);
+  const uiVisualizations = openedProject.visualizations || [];
+  openedProject.visualizations = uiVisualizations.map((uiVis) => {
+    const updatedVis = {
+      ...uiVis,
+      invalidateData: true,
+    };
+    // const foundIndex = openedProject.visualizations.findIndex(x => x.id === id);
+    // openedProject.visualizations[foundIndex] = updatedVis;
+    return updatedVis;
+  });
+  return _.assignIn({}, state, {
+    opened: _.assignIn([], state.opened, [openedProject]),
+  });
+};
+
 const fetchVisualizationDataSucceeded = (state, action) => {
-  const openedProject = getOpenedProject(state);
+  const openedProject = getOpenedProject(state, state.uuid);
   const {
     data,
     id,
@@ -80,6 +122,7 @@ const fetchVisualizationDataSucceeded = (state, action) => {
   const updatedVis = {
     ...visualization,
     isLoading: false,
+    invalidateData: false,
     errorMessage: '',
     data,
   };
@@ -90,27 +133,8 @@ const fetchVisualizationDataSucceeded = (state, action) => {
   });
 };
 
-const addOpenedProject = (state, action) => {
-  const openedProject = getOpenedProject(state);
-  if (openedProject === undefined) {
-    // OPEN NEW PROJECT
-    const { project } = action;
-    return _.assignIn({}, state, {
-      opened: _.union([], state.opened, [
-        {
-          meta: project,
-          uuid: action.uuid,
-          visualizations: [],
-        },
-      ]),
-    });
-  }
-  // DONT OPEN
-  return state;
-};
-
 const changeLayouts = (state, action) => {
-  const openedProject = getOpenedProject(state);
+  const openedProject = getOpenedProject(state, state.uuid);
   openedProject.meta.layouts = action.layouts;
   return _.assignIn({}, state, {
     opened: _.assignIn([], state.opened, [openedProject]),
@@ -144,8 +168,8 @@ export const workspace = (state = initialState, action) => {
     case FETCH_VISUALIZATION_DATA_SUCCEEDED: {
       return fetchVisualizationDataSucceeded(state, action);
     }
-    case REFRESH_VISUALIZATIONS_DATA_SUCCEEDED: {
-      return state;
+    case INVALIDATE_VISUALIZATIONS_DATA: {
+      return invalidateVisualizationsData(state, action);
     }
     default:
       return state;

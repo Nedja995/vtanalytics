@@ -7,7 +7,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import _ from 'lodash';
 import Button from './Button';
-// import MakeVizButton from './MakeVizButton';
+import MakeVizButton from './MakeVizButton';
 // import { withFirebase } from '../Firebase';
 // import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
 
@@ -37,7 +37,7 @@ class AddVisualModal extends Component {
 
   constructor(props) {
     super(props);
-    console.log(props.visualizations);
+    console.log(props);
     this.state = {
     //   isActive: false,
       // visualizations: [],
@@ -89,7 +89,7 @@ class AddVisualModal extends Component {
     // const {
     //   visualizations,
     // } = this.state;
-    console.log(visualizations);
+    // console.log(visualizations);
     return (
       <div className={isActive ? 'modal is-active' : 'modal'}>
         <div
@@ -102,7 +102,7 @@ class AddVisualModal extends Component {
         <div className="modal-content">
 
           <div className="list">
-            {/* <MakeVizButton onClick={() => {}} /> */}
+            <MakeVizButton onClick={() => {}} />
             {visualizations.map((item, i) => (
               <Button
                 key={i.toString()}
