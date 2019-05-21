@@ -14,29 +14,12 @@ import {
   fbFetchProjects,
   fbFetchCharts,
   fbUpdateProject,
-  fbsaveVisualization,
+  fbSaveVisualization,
 } from '../libs/firebase';
 import {
   esFetchProjectStats,
 } from '../libs/elasticsearch';
-
-const loadLocaVisualizations = async () => {
-  const BarChartUsers = await import('../components/TwitterVizualization/BarChartUsers');
-  const DatetimeChart = await import('../components/TwitterVizualization/DatetimeChart');
-  const LineChartActivity = await import('../components/TwitterVizualization/LineChartActivity');
-  const PieChartMedias = await import('../components/TwitterVizualization/PieChartMedias');
-  const HashtagsWordCloud = await import('../components/TwitterVizualization/HashtagsWordCloud');
-  const TweetsWordCloud = await import('../components/TwitterVizualization/TweetsWordCloud');
-  const specs = [
-    BarChartUsers.default,
-    DatetimeChart.default,
-    LineChartActivity.default,
-    PieChartMedias.default,
-    TweetsWordCloud.default,
-    HashtagsWordCloud.default,
-  ];
-  return specs;
-};
+// import { loadLocalVisualizationsSpec } from '../libs/loadLocalVisualizationsSpec';
 
 export const fetchProjects = createActionThunk(
   FETCH_PROJECTS,
@@ -50,15 +33,17 @@ export const fetchProjectsStats = createActionThunk(
 
 export const fetchVisualizations = createActionThunk(
   FETCH_VISUALIZATIONS,
-  // () => fbFetchCharts(),
-  () => loadLocaVisualizations(),
+  // Only from server
+  () => fbFetchCharts(),
+  // Only from local
+  // () => loadLocalVisualizationsSpec(),
+  // Mixed local and server
+  // async () => {
+  //   const fromServer = await fbFetchCharts();
+  //   const local = await loadLocalVisualizationsSpec();
+  //   return [...fromServer, ...local];
+  // },
 );
-
-// export const saveOpenedProjectMeta = createActionThunk(
-//   SAVE_PROJECT_META,
-//   project => fbUpdateProject(project),
-// );
-
 
 export const saveOpenedProjectMeta = () => async (dispatch, getState) => {
   dispatch({
@@ -78,7 +63,7 @@ export const saveVisualization = visualizationSpec => async (dispatch) => {
   dispatch({
     type: SAVE_VISUALIZATION_STARTED,
   });
-  const res = await fbsaveVisualization(visualizationSpec);
+  const res = await fbSaveVisualization(visualizationSpec);
   dispatch({
     type: SAVE_VISUALIZATION_SUCCEEDED,
     visualization: visualizationSpec,

@@ -1,10 +1,11 @@
 /* eslint-disable import/prefer-default-export */
 import uuidv4 from 'uuid/v4';
 
-const replaceAll = (str, search, replacement) => {
-  const target = str;
-  return target.replace(new RegExp(search, 'g'), replacement);
-};
+// const replaceAll = (str, search, replacement) => {
+//   const target = str;
+//   return target.replace(new RegExp(search, 'g'), replacement);
+// };
+
 
 export function replaceSchemaSymbol(jsonObject) {
   let json = JSON.stringify(jsonObject);

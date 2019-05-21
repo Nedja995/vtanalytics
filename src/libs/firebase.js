@@ -3,7 +3,7 @@ import app from 'firebase/app';
 import 'firebase/database';
 import 'firebase/auth';
 import uuidv4 from 'uuid/v4';
-import { dictToArray } from './utils';
+import { dictToArray, replaceAllSubstrings } from './utils';
 
 const config = {
   apiKey: process.env.FIREBASE_API_KEY,
@@ -28,11 +28,14 @@ export const fbFetchProjects = async () => {
 
 export const fbFetchCharts = async () => {
   const resp = await chartsRef.once('value');
-  let val = resp.val() || {};
+  const val = resp.val() || {};
+  // WORKAROUND FIREBASE EMPTY VALUES NOT SAVING
+  // on load from server
+  // :{"empty":"empty"} ---> :{}
+  // : "{}"  ----> : "{}"
   let json = JSON.stringify(val);
-  json = json.replace('{"empty":"empty"}', '{}');
-  val = JSON.parse(json);
-  console.log(val);
+  json = replaceAllSubstrings(json, '"schema"', '"$schema"');
+  json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
   const keys = Object.keys(val);
   const charts = keys.map(v => Object.assign({}, val[v], { uuid: v }));
   return charts;
@@ -49,21 +52,19 @@ export const fbUpdateProject = async (project) => {
     visualizations,
     layouts: JSON.parse(JSON.stringify(layouts)),
   };
-
-  const data = JSON.parse(JSON.stringify(newData));
-
-  const res = await projectsRef.child(uuid).set({
+  const res = await projectsRef.child(uuid).update({
     ...newData,
   });
-  console.log(res);
-
-
   return res;
 };
 
-export const fbsaveVisualization = (visualizationSpec) => {
+export const fbSaveVisualization = (visualizationSpec) => {
   let jsonText = JSON.stringify(visualizationSpec);
-  jsonText = jsonText.replace('$schema', 'schema');
+  // WORKAROUND FIREBASE EMPTY VALUES NOT SAVING
+  // before saving
+  // :{}  --->  :{"empty":"empty"}
+  jsonText = replaceAllSubstrings(jsonText, '"$schema"', '"schema"');
+  jsonText = replaceAllSubstrings(jsonText, ':{}', ':{"empty":"empty"}');
   const json = JSON.parse(jsonText);
   const uuid = uuidv4();
   return chartsRef.child(uuid).set({

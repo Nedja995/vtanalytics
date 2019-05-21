@@ -47,10 +47,17 @@ const addOpenedProject = (state, action) => {
     console.log('openNewProject reducer');
     const { project } = action;
     const { opened } = state;
+    const visualizationsRefs = project.visualizations || [];
     opened.push({
       meta: project,
       uuid: project.uuid,
-      visualizations: [],
+      visualizations: visualizationsRefs.map(vRef => ({
+        ...vRef,
+        isLoading: false,
+        errorMessage: '',
+        invalidateData: true,
+        data: [],
+      })),
     });
     const newState = _.assignIn({}, state, {
       opened,

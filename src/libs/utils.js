@@ -5,3 +5,8 @@ export const dictToArray = (dict) => {
   const arr = keys.map(v => Object.assign({}, dict[v], { key: v }));
   return arr;
 };
+
+export const replaceAllSubstrings = (str, search, replacement) => {
+  const target = str;
+  return target.split(search).join(replacement);
+};
