@@ -51,7 +51,6 @@ export const saveOpenedProjectMeta = () => async (dispatch, getState) => {
   });
   const { uuid, opened } = getState().workspace;
   const openedProject = opened.find(i => i.uuid === uuid);
-  console.log(openedProject);
   const res = await fbUpdateProject(openedProject.meta);
   dispatch({
     type: SAVE_PROJECT_META_SUCCEEDED,

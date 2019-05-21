@@ -21,7 +21,6 @@ const gotoProject = (dispatch, history, item) => {
     .then(() => dispatch(setActiveProject(item.uuid)))
     .then(() => dispatch(fetchVisualizations()))
     .then(() => {
-      console.log('push history');
       history.push({
         pathname: '/project',
       });

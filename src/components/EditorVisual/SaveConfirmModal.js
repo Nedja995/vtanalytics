@@ -12,7 +12,7 @@ class SaveConfirmModal extends React.Component {
 
   // eslint-disable-next-line class-methods-use-this
   async handleSubmit(e) {
-    console.log(e);
+    // console.log(e);
     if (e && e.preventDefault) e.preventDefault();
     const data = new FormData(e.target);
     // eslint-disable-next-line no-unused-vars

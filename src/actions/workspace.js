@@ -18,7 +18,6 @@ import {
 export const openProject = uuid => async (dispatch, getState) => {
   const { projects } = getState().metaData;
   const project = projects.find(i => i.uuid === uuid);
-  console.log(project);
   dispatch({
     type: OPEN_PROJECT,
     uuid,

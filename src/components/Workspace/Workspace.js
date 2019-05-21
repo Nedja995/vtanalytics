@@ -23,14 +23,10 @@ import { OpenedProject } from '../../types/OpenedProject';
 
 const mapStateToProps = (state) => {
   const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid);
-  console.log('WORKSPACE');
-  console.log(openedProject);
   const visualizationsSpecs = state.metaData.visualizations || [];
-  console.log(visualizationsSpecs);
-  let visualizations = [];
   openedProject.meta.visualizations = openedProject.meta.visualizations || [];
   openedProject.meta.layouts = openedProject.meta.layouts || {};
-  visualizations = openedProject.meta.visualizations.map((vis) => {
+  const visualizations = openedProject.meta.visualizations.map((vis) => {
     const spec = visualizationsSpecs.find(s => s.uuid === vis.specUUID);
     return Object.assign(
       {},
@@ -162,7 +158,6 @@ class Workspace extends React.Component {
       name,
       layouts,
     } = openedProject.meta;
-    console.log(openedProject.meta);
     return (
       <GuestLayout>
         <AddVisualModal />

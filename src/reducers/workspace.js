@@ -37,14 +37,11 @@ const initialState = {
   ],
 };
 
-const getOpenedProject = (state, uuid) => state.opened
-  .find(i => i.uuid === uuid);
-
 const addOpenedProject = (state, action) => {
-  const openedProject = getOpenedProject(state, action.uuid);
+  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
+  const openedProject = state.opened[projectIndex];
   if (openedProject === undefined) {
     // OPEN NEW PROJECT
-    console.log('openNewProject reducer');
     const { project } = action;
     const { opened } = state;
     const visualizationsRefs = project.visualizations || [];
@@ -62,8 +59,6 @@ const addOpenedProject = (state, action) => {
     const newState = _.assignIn({}, state, {
       opened,
     });
-    console.log('newState');
-    console.log(newState);
     return newState;
   }
   // DONT OPEN
@@ -74,7 +69,6 @@ const addOpenedProject = (state, action) => {
 const addVisualization = (state, action) => {
   const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
   const openedProject = state.opened[projectIndex];
-  console.log(openedProject);
   const uiVisualizations = openedProject.meta.visualizations || [];
   const id = uiVisualizations.length;
   openedProject.visualizations.push({
