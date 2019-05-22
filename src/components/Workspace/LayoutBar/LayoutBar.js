@@ -1,11 +1,27 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import styles from './styles.css';
 import Button from './Button';
 // import { Link } from 'react-router-dom';
+import {
+  openAddVisualizationModal,
+  invalidateVisualizationsData,
+} from '../../../actions/workspace';
+import {
+  saveOpenedProjectMeta,
+} from '../../../actions/metaData';
 
-
+export default @connect()
 class LayoutBar extends PureComponent {
+  static propTypes = {
+    dispatch: PropTypes.func,
+  };
+
+  static defaultProps = {
+    dispatch: () => {},
+  }
+
   constructor(props) {
     super(props);
     this.state = {
@@ -30,12 +46,7 @@ class LayoutBar extends PureComponent {
   render() {
     const { open } = this.state;
     const {
-      onSaveToServer,
-      onLoadDefault,
-      onSaveToLocal,
-      onLoadLocal,
-      onLoadServer,
-      onOpenAddVisual,
+      dispatch,
     } = this.props;
     return (
       <div>
@@ -61,41 +72,18 @@ class LayoutBar extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-              {(onOpenAddVisual !== undefined) ? (
-                <Button
-                  label="Add new chart"
-                  onPress={onOpenAddVisual}
-                />
-              ) : undefined }
               <Button
-                label="Save to server"
-                onPress={onSaveToServer}
+                label="Add new chart"
+                onPress={() => dispatch(openAddVisualizationModal())}
               />
-              {(onLoadDefault !== undefined) ? (
-                <Button
-                  label="Load default"
-                  onPress={onLoadDefault}
-                />
-              ) : undefined }
-              {(onLoadServer !== undefined) ? (
-                <Button
-                  label="Load server"
-                  onPress={onLoadServer}
-                />
-              ) : undefined }
-              {(onLoadLocal !== undefined) ? (
-                <Button
-                  label="Load local"
-                  onPress={onLoadLocal}
-                />
-              ) : undefined }
-              {(onSaveToLocal !== undefined) ? (
-                <Button
-                  label="Save to local"
-                  onPress={onSaveToLocal}
-                />
-              ) : undefined }
-
+              <Button
+                label="Refresh data"
+                onPress={() => dispatch(invalidateVisualizationsData())}
+              />
+              <Button
+                label="Save project"
+                onPress={() => dispatch(saveOpenedProjectMeta())}
+              />
             </div>
           </div>
         </nav>
@@ -103,21 +91,3 @@ class LayoutBar extends PureComponent {
     );
   }
 }
-
-LayoutBar.defaultProps = {
-  onSaveToServer: () => {},
-  onSaveToLocal: undefined,
-  onLoadDefault: undefined,
-  onLoadLocal: undefined,
-  onLoadServer: undefined,
-  onOpenAddVisual: undefined,
-};
-LayoutBar.propTypes = {
-  onSaveToServer: PropTypes.func,
-  onSaveToLocal: PropTypes.func,
-  onLoadDefault: PropTypes.func,
-  onLoadServer: PropTypes.func,
-  onLoadLocal: PropTypes.func,
-  onOpenAddVisual: PropTypes.func,
-};
-export default LayoutBar;

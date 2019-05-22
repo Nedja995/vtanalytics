@@ -2,50 +2,60 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import JSONEditor from 'jsoneditor';
 import uuidv4 from 'uuid/v4';
-import { withElasticSearch } from '../ElasticSearch';
-import { withFirebase } from '../Firebase';
 
+import { connect } from 'react-redux';
 import GuestLayout from '../guest-layout';
 import 'jsoneditor/dist/jsoneditor.css';
 import Visualization from '../Visualization';
 import TemplateVisualization from './defaultSchema';
 import EditorBar from './EditorBar';
 import SaveConfirmDialog from './SaveConfirmModal';
-
+import {
+  saveVisualization,
+} from '../../actions/metaData';
+import {
+  invalidateEditorVisualizationData,
+  openEditorSaveModal,
+  closeEditorSaveModal,
+} from '../../actions/editorVisual';
+import { visualizationType } from '../../types/VisualizationSpec';
 import './styles.css';
 
+
+export default @connect(state => ({
+  json: state.editorVisual.json,
+  isActiveSaveModal: state.editorVisual.isActiveSaveModal,
+}))
 class EditorVisual extends Component {
+  static propTypes = {
+    json: visualizationType,
+    isActiveSaveModal: PropTypes.bool,
+    dispatch: PropTypes.func,
+  };
+
+  static defaultProps = {
+    dispatch: () => {},
+    isActiveSaveModal: false,
+    json: TemplateVisualization,
+  }
+
+  // eslint-disable-next-line no-useless-constructor
   constructor(props) {
     super(props);
-    this.state = {
-      json: TemplateVisualization,
-      elasticsearch: undefined,
-      isActiveSaveModal: false,
-    };
   }
 
   componentDidMount() {
-    // Connect to es
-    const { elasticsearch } = this.props;
-    elasticsearch.client.ping({
-      requestTimeout: 30000,
-    }, (error) => {
-      if (error) {
-        console.error(error);
-      } else {
-        // console.log('Connected to Elasticsearch');
-        this.setState({ elasticsearch: elasticsearch.client });
-      }
-    });
-    const { json } = this.state;
+    const { json, dispatch } = this.props;
     const options = {
       mode: 'code',
       //   onChangeJSON: this.onChangeJSON,
       onChangeText: this.onChangeText,
     };
 
-    this.jsoneditor = new JSONEditor(this.container, options);
+    this.jsoneditor = new JSONEditor(this.editorContainer, options);
+
     this.jsoneditor.set(json);
+    dispatch(invalidateEditorVisualizationData(json));
   }
 
   componentWillUnmount() {
@@ -54,48 +64,40 @@ class EditorVisual extends Component {
     // }
   }
 
+  repairJSON = () => {
+    this.editorContainer.repair();
+    this.editorContainer.onChange();
+  };
+
   onChangeText = (text) => {
+    const { dispatch } = this.props;
     // console.log('change2');
     const json = JSON.parse(text);
     // console.log(json);
-    this.setState({ json });
+    dispatch(invalidateEditorVisualizationData(json));
   };
 
   onOpenSaveModal = () => {
-    this.setState({ isActiveSaveModal: true });
+    const { dispatch } = this.props;
+    dispatch(openEditorSaveModal());
   }
 
   onCloseSaveModal = () => {
-    this.setState({ isActiveSaveModal: false });
+    const { dispatch } = this.props;
+    dispatch(closeEditorSaveModal());
+    // this.setState({ isActiveSaveModal: false });
   }
 
   onConfirmSave = ({ category }) => {
-    const { firebase } = this.props;
-    let { json } = this.state;
-    let jsonText = JSON.stringify(json);
-    jsonText = jsonText.replace('$schema', 'schema');
-    json = JSON.parse(jsonText);
-    const uuid = uuidv4();
-    firebase.db.ref(`Visualizations/${category}/${uuid}`).set({
-      ...json,
-    }, (error) => {
-      if (error) {
-        // The write failed...
-        console.warn('failed SAVE NEW VISUALIZATION');
-      } else {
-        // Data saved successfully!
-        console.log('success SAVE NEW VISUALIZATION');
-        this.onCloseSaveModal();
-      }
-    });
+    const { dispatch, json } = this.props;
+    dispatch(saveVisualization(json));
   }
 
   render() {
     const {
       json,
-      elasticsearch,
       isActiveSaveModal,
-    } = this.state;
+    } = this.props;
     // console.log(json);
 
     return (
@@ -114,32 +116,28 @@ class EditorVisual extends Component {
           <div
             style={{ height: '100vh' }}
             className="column jsoneditor-react-container"
-            ref={(elem) => { this.container = elem; }}
+            ref={(elem) => { this.editorContainer = elem; }}
           />
           <div className="column" style={{ height: '100vh' }}>
-            {(elasticsearch && json) && (
+            {json && (
+            <Visualization
+              editorMode
+              id={1000}
+              esindex="tweets_1od5"
+              title={json.type || 'title'}
+              visSpec={json}
+            />
+            )}
+            {/*
               <Visualization
                 title={json.name || json.type || 'no name'}
                 visSpec={json}
-                elasticsearch={elasticsearch}
                 index="tweets_1od5"
               />
-            )}
+            )} */}
           </div>
         </div>
       </GuestLayout>
     );
   }
 }
-EditorVisual.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types
-  elasticsearch: PropTypes.object.isRequired,
-  // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
-};
-export default
-withFirebase(
-  withElasticSearch(
-    EditorVisual,
-  ),
-);

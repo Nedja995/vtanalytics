@@ -3,6 +3,7 @@
 /* eslint-disable quote-props */
 const BarChartUsers = {
   "name": "Most Involved Profiles",
+  "uuid": "0",
   "description": "Show most active profiles by tweets count",
   "type": "BarChartUsers",
   "filterName": "username",

@@ -3,6 +3,7 @@
 /* eslint-disable quote-props */
 const TemplateVisualization = {
   "name": "Most Involved Profiles",
+  "uuid": "0",
   "description": "Show most active profiles by tweets count",
   "type": "BarChartUsers",
   "filterName": "username",
@@ -47,7 +48,7 @@ const TemplateVisualization = {
       },
       {
         "name": "tooltip",
-        "value": { "empty": "empty" },
+        "value": {},
         "on": [
           { "events": "rect:mouseover", "update": "datum" },
           { "events": "rect:mouseout", "update": "{}" }

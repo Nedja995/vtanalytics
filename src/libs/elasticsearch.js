@@ -1,0 +1,65 @@
+/* eslint-disable import/prefer-default-export */
+import _ from 'lodash';
+import esclient from './esclient';
+
+export const esFetchProjectStats = async (projects) => {
+  // console.log('fetchProjectsStats');
+  // console.log(projects);
+  // eslint-disable-next-line no-restricted-syntax
+  for (const key in projects) {
+    if (key in projects) {
+      const esindex = projects[key].index;
+      const stats = await getProjectStats(esindex);
+      projects[key].doc_count = stats.docs;
+      projects[key].users = stats.users;
+      projects[key].min_date = stats.min_date;
+      projects[key].max_date = stats.max_date;
+    }
+  }
+  return projects;
+};
+
+export const getProjectStats = async (index) => {
+  const query = {
+    aggs: {
+      users: {
+        cardinality: {
+          field: 'user_id_str',
+        },
+      },
+      min_date: { min: { field: 'date', format: 'yyyy-MM-dd' } },
+      max_date: { max: { field: 'date', format: 'yyyy-MM-dd' } },
+    },
+  };
+  const resp = await esclient.search({
+    index,
+    body: query,
+  });
+  // console.log('resp');
+  // console.log(resp);
+  const { total } = resp.hits;
+  const { aggregations } = resp;
+  const { value } = aggregations.users;
+  const min_date = aggregations.min_date.value_as_string;
+  const max_date = aggregations.max_date.value_as_string;
+  return {
+    docs: total,
+    users: value,
+    min_date,
+    max_date,
+  };
+};
+
+export const esFetchVisualizationData = async (index, visSpec) => {
+  // console.log('esFetchVisualizationData');
+  const esQueryBody = Object.assign({}, visSpec.esQueryBody);
+  const query = {
+    index,
+    body: esQueryBody,
+  };
+  const resp = await esclient.search(query);
+  // console.log(resp);
+  const data = _.get(resp, visSpec.responseDataPath, []);
+  // console.log(data);
+  return data;
+};

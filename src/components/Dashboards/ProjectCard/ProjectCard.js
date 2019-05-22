@@ -38,7 +38,6 @@ class ProjectCard extends React.Component {
 
   onDataChange = (snapshot) => {
     const projects = snapshot.val();
-    console.log(projects);
     // eslint-disable-next-line no-param-reassign
     // projects.forEach((element) => { element.key = element.name; });
     // Object.keys(projects).forEach((key) => {

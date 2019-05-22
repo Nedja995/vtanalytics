@@ -4,7 +4,7 @@ import ElasticSearch from './ElasticSearch';
 
 const ElasticSearchContext = React.createContext(null);
 
-const instance = new ElasticSearch();
+const instance = undefined;// new ElasticSearch();
 
 export const withElasticSearch = Component => props => (
   <ElasticSearchContext.Consumer>

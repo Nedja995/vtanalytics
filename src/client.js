@@ -6,8 +6,24 @@ import './resources/css/global.css';
 import '../node_modules/react-grid-layout/css/styles.css';
 import '../node_modules/react-resizable/css/styles.css';
 
+import ReduxClient from '@pawjs/redux/client';
+import thunkMiddleware from 'redux-thunk';
+import * as AppReducers from './reducers';
+
 export default class Client {
   advertiseTimeout = 0;
+
+  constructor({ addPlugin }) {
+    const reduxClient = new ReduxClient({ addPlugin });
+    reduxClient.setReducers(AppReducers);
+    reduxClient.addMiddleware(thunkMiddleware);
+
+    // If you want to add some redux enahncers
+    // reduxClient.addEnhancer(SomeEnhancer);
+    addPlugin(reduxClient);
+
+    // ...
+  }
 
   clearAdvertiseTimeout() {
     if (this.advertiseTimeout) {
@@ -76,5 +92,14 @@ export default class Client {
     // clientHandler.hooks.locationChange.tapPromise('ReloadAds', async () => this.advertise());
     // clientHandler.hooks.locationChange.tapPromise('ReloadGoogleTrack', async () => Client.googleTrack());
     // clientHandler.hooks.renderComplete.tap('ReloadAds', async () => this.advertise());
+    clientHandler
+      .hooks
+      .reduxInitialState
+      .tapPromise('ReduxInitialState', async ({ getInitialState, setInitialState }) => {
+        const initialState = Object.assign({}, getInitialState());
+        // You can also wait for something async to happen
+        // await fetch("/api/counter/details") and add it to the initial state if needed
+        setInitialState(initialState);
+      });
   }
 }

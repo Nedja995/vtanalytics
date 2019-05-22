@@ -4,7 +4,7 @@ import Firebase from './firebase';
 
 const FirebaseContext = React.createContext(null);
 
-const instance = new Firebase();
+const instance = undefined;// new Firebase();
 
 export const withFirebase = Component => props => (
   <FirebaseContext.Consumer>
