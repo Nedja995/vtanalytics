@@ -11,6 +11,7 @@ import { Handler } from 'vega-tooltip';
 import _ from 'lodash';
 import styles from './styles.css';
 import getFiltersQuery from './filters';
+import LoadingSpinner from '../LoadingSpinner';
 
 import {
   fetchVisualizationData,
@@ -275,13 +276,8 @@ class Visualization extends Component {
           className={`${styles.root}`}
           onMouseUp={this.onMouseUp}
         >
-          {isLoading
-          && (
-          <div className={`${styles.loadingCenter}`}>
-            <div className={`${styles.button} ${styles.isLoading}`}>Loading</div>
-          </div>
-          )
-        }
+          {isLoading && (<LoadingSpinner />)}
+
           <div className={`${styles.title}`}>{title}</div>
           {data && (isVegaLite
             ? (

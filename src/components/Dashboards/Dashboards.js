@@ -7,6 +7,7 @@ import { connect } from 'react-redux';
 import GuestLayout from '../guest-layout';
 import Card from './Card';
 import StartProject from '../StartProject';
+import LoadingSpinner from '../LoadingSpinner';
 
 import {
   openNewProjectModal,
@@ -20,6 +21,7 @@ import {
 
 export default @connect(state => ({
   projects: _.get(state.metaData, 'projects', []),
+  isFetching: _.get(state.metaData, 'isFetching', false),
   isActiveStartProjectModal: _.get(state.dashboards, 'newProjectModal', false),
 }))
 class Dashboards extends React.Component {
@@ -28,6 +30,7 @@ class Dashboards extends React.Component {
     projects: [],
     isActiveStartProjectModal: false,
     history: undefined,
+    isFetching: false,
   };
 
   static propTypes = {
@@ -37,6 +40,7 @@ class Dashboards extends React.Component {
     isActiveStartProjectModal: PropTypes.bool,
     // eslint-disable-next-line react/forbid-prop-types
     history: PropTypes.object,
+    isFetching: PropTypes.bool,
   };
 
   constructor(props) {
@@ -78,7 +82,11 @@ class Dashboards extends React.Component {
 
   render() {
     const {
-      projects, isActiveStartProjectModal, history, dispatch,
+      projects,
+      isActiveStartProjectModal,
+      history,
+      dispatch,
+      isFetching,
     } = this.props;
     return (
       <GuestLayout>
@@ -90,6 +98,7 @@ class Dashboards extends React.Component {
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
             <div className="columns">
+              {isFetching && <LoadingSpinner />}
               <h4 className="title is-4 column has-text-centered has-max-width-150">
               Projects
               </h4>

@@ -2,6 +2,7 @@
 import _ from 'lodash';
 
 import {
+  FETCH_PROJECTS_STARTED,
   FETCH_PROJECTS_SUCCEEDED,
   FETCH_PROJECTS_STATS_SUCCEEDED,
   FETCH_VISUALIZATIONS_SUCCEEDED,
@@ -22,10 +23,14 @@ const saveProjectMetaSucceeded = (state, newProject) => _.assignIn({}, state, {
 
 export const metaData = (state = initialState, action) => {
   switch (action.type) {
+    case FETCH_PROJECTS_STARTED:
+      return _.assignIn({}, state, {
+        isFetching: true,
+        didInvalidate: false,
+      });
     case FETCH_PROJECTS_SUCCEEDED:
       return _.assignIn({}, state, {
         isFetching: false,
-        didInvalidate: false,
         projects: _.unionWith(state.projects, action.payload, _.isEqual),
       });
     case FETCH_PROJECTS_STATS_SUCCEEDED:
