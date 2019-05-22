@@ -27,26 +27,39 @@ const isNullOrEmpty = str => str === undefined || str.length === 0;
 
 const mapStateToProps = (state, ownProps) => {
   // console.log(ownProps);
-  const { id, visSpec, editorMode } = ownProps;
+  const {
+    id,
+    visSpec,
+    editorMode,
+  } = ownProps;
   if (editorMode) {
-    const { invalidateData, data } = state.editorVisual;
     // EDITOR MODE PROPS
+    const {
+      invalidateData,
+      data,
+      isLoading,
+    } = state.editorVisual;
     return ({
       id,
-      isLoading: false,
+      isLoading,
       data,
       visSpec,
       invalidateData,
     });
   }
 
-  const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid)
-                          || { visualizations: [] };
-  const visualization = openedProject.visualizations.find(i => i.id === id);
-  const { invalidateData } = visualization;
+  const openedProject = state.workspace.opened
+    .find(i => i.uuid === state.workspace.uuid)
+    || { visualizations: [] };
+  const visualization = openedProject.visualizations
+    .find(i => i.id === id);
+  const {
+    invalidateData,
+    isLoading,
+  } = visualization;
   return ({
     id,
-    isLoading: false,
+    isLoading,
     data: (visualization && visualization.data) || [],
     visSpec,
     invalidateData,
@@ -104,12 +117,12 @@ class Visualization extends Component {
     }
 
     componentDidMount() {
-      const {
-        dispatch,
-        id,
-        esindex,
-        visSpec,
-      } = this.props;
+      // const {
+      //   dispatch,
+      //   id,
+      //   esindex,
+      //   visSpec,
+      // } = this.props;
       // dispatch(fetchVisualizationData(id, esindex, visSpec));
       // this.fetchDataEs().then((res) => {
       //   this.setState({ data: res });
@@ -137,7 +150,7 @@ class Visualization extends Component {
     //   return false;
     // }
 
-    componentDidUpdate(prevProps) {
+    componentDidUpdate() {
       const {
       //   visSpec,
         invalidateData,
@@ -149,9 +162,13 @@ class Visualization extends Component {
       } = this.props;
       if (invalidateData) {
         if (editorMode) {
-          dispatch(fetchEditorVisualizationData(esindex, visSpec));
+          dispatch(
+            fetchEditorVisualizationData(esindex, visSpec),
+          );
         } else {
-          dispatch(fetchVisualizationData(id, esindex, visSpec));
+          dispatch(
+            fetchVisualizationData(id, esindex, visSpec),
+          );
         }
       }
       // if (// elasticsearch !== prevProps.elasticsearch
@@ -232,6 +249,7 @@ class Visualization extends Component {
         visSpec,
         title,
         data,
+        isLoading,
       } = this.props;
       let {
         paddingVertical,
@@ -257,6 +275,13 @@ class Visualization extends Component {
           className={`${styles.root}`}
           onMouseUp={this.onMouseUp}
         >
+          {isLoading
+          && (
+          <div className={`${styles.loadingCenter}`}>
+            <div className={`${styles.button} ${styles.isLoading}`}>Loading</div>
+          </div>
+          )
+        }
           <div className={`${styles.title}`}>{title}</div>
           {data && (isVegaLite
             ? (

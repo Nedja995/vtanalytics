@@ -9,6 +9,7 @@ import {
   ADD_VISUALIZATIONS,
   ADD_VISUALIZATION,
   CHANGE_LAYOUTS,
+  FETCH_VISUALIZATION_DATA_STARTED,
   FETCH_VISUALIZATION_DATA_SUCCEEDED,
   INVALIDATE_VISUALIZATIONS_DATA,
 } from '../constants/action-types';
@@ -116,6 +117,27 @@ const invalidateVisualizationsData = (state) => {
   });
 };
 
+
+const fetchVisualizationDataStarted = (state, action) => {
+  const id = action.payload[0];
+  const { uuid, opened } = state;
+  const projectIndex = opened.findIndex(i => i.uuid === uuid);
+  const openedProject = opened[projectIndex];
+  const uiVisualizations = openedProject.visualizations || [];
+  const visIndex = openedProject.visualizations.findIndex(x => x.id === id);
+  const visualization = uiVisualizations[visIndex];
+  const updatedVis = {
+    ...visualization,
+    isLoading: true,
+    invalidateData: false,
+  };
+  openedProject.visualizations[visIndex] = updatedVis;
+  state.opened[projectIndex] = openedProject;
+  return _.assignIn({}, state, {
+    opened: _.union([], state.opened),
+  });
+};
+
 const fetchVisualizationDataSucceeded = (state, action) => {
   const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
   const openedProject = state.opened[projectIndex];
@@ -128,7 +150,7 @@ const fetchVisualizationDataSucceeded = (state, action) => {
   const updatedVis = {
     ...visualization,
     isLoading: false,
-    invalidateData: false,
+    // invalidateData: false,
     errorMessage: '',
     data,
   };
@@ -174,6 +196,8 @@ export const workspace = (state = initialState, action) => {
       return addVisualization(state, action);
     case CHANGE_LAYOUTS:
       return changeLayouts(state, action);
+    case FETCH_VISUALIZATION_DATA_STARTED:
+      return fetchVisualizationDataStarted(state, action);
     case FETCH_VISUALIZATION_DATA_SUCCEEDED: {
       return fetchVisualizationDataSucceeded(state, action);
     }

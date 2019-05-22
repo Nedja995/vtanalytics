@@ -2,29 +2,31 @@
 /* eslint-disable no-unused-vars */
 const AppInitialState = {
   dashboards: {
-    showNewProjectModal: false,
+    showNewProjectModal: false,//ui
   },
   metaData: {
-    projects: [],
-    visualizations: [],
+    projects: [], // projects specifications - projects metas
+    visualizations: [], // visualization specification
     isFetching: false,
     didInvalidate: false,
   },
   workspace: {
-    uuid: 0,
+    uuid: 0, // current project specification unique id
     showAddVisualizationModal: false,
     errorMessage: '',
-    opened: [
-        uuid: 0,
+    opened: [ 
+    // Store loaded projects.
+    // For fast reopen, store unsaved changes on multiple p.
+        uuid: 0, // project specification unique id
         meta: {}, // proj specification
         visualizations: [
           {
-            id: '',
-            specUUID: '',
-            isLoading: false,
-            errorMessage: '',
-            invalidateData: true,
-            data: [],
+            id: '', // related to meta.visualizations
+            specUUID: '', // visualization specification uuid
+            isLoading: false, //ui
+            errorMessage: '', //ui
+            invalidateData: true, //logic
+            data: [], // current data
           },
         ],
     ],
