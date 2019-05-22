@@ -2,7 +2,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import { visualizationType } from '../../Visualization';
+import { visualizationType } from '../../../types/VisualizationSpec';
 // import styles from './styles.css';
 
 

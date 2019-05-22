@@ -30,10 +30,11 @@ const AppInitialState = {
     ],
   },
   edtiorVisual: {
-    uuid: '',
+    // uuid: '',
     json: '',
     data: [],
     invalidateData: false,
+    isActiveSaveModal: false,
   }
 };
 export default AppInitialState;

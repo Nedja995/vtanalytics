@@ -11,10 +11,13 @@ import { Handler } from 'vega-tooltip';
 import _ from 'lodash';
 import styles from './styles.css';
 import getFiltersQuery from './filters';
-import { visualizationType } from './types';
+
 import {
   fetchVisualizationData,
 } from '../../actions/workspace';
+import {
+  fetchEditorVisualizationData,
+} from '../../actions/editorVisual';
 
 const tooltipOptions = {
   theme: 'custom',
@@ -24,9 +27,21 @@ const isNullOrEmpty = str => str === undefined || str.length === 0;
 
 const mapStateToProps = (state, ownProps) => {
   // console.log(ownProps);
-  const { id, visSpec } = ownProps;
+  const { id, visSpec, editorMode } = ownProps;
+  if (editorMode) {
+    const { invalidateData, data } = state.editorVisual;
+    // EDITOR MODE PROPS
+    return ({
+      id,
+      isLoading: false,
+      data,
+      visSpec,
+      invalidateData,
+    });
+  }
+
   const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid)
-                        || { visualizations: [] };
+                          || { visualizations: [] };
   const visualization = openedProject.visualizations.find(i => i.id === id);
   const { invalidateData } = visualization;
   return ({
@@ -42,6 +57,7 @@ class Visualization extends Component {
   static propTypes = {
     title: PropTypes.string.isRequired,
     isLoading: PropTypes.bool,
+    editorMode: PropTypes.bool,
     id: PropTypes.number.isRequired,
     invalidateData: PropTypes.bool,
     esindex: PropTypes.string.isRequired,
@@ -67,6 +83,7 @@ class Visualization extends Component {
       height: 600,
       dispatch: () => {},
       invalidateData: true,
+      editorMode: false,
       // uuid: '',
       // filters: [],
       // eslint-disable-next-line no-unused-vars
@@ -128,9 +145,14 @@ class Visualization extends Component {
         id,
         esindex,
         visSpec,
+        editorMode,
       } = this.props;
       if (invalidateData) {
-        dispatch(fetchVisualizationData(id, esindex, visSpec));
+        if (editorMode) {
+          dispatch(fetchEditorVisualizationData(esindex, visSpec));
+        } else {
+          dispatch(fetchVisualizationData(id, esindex, visSpec));
+        }
       }
       // if (// elasticsearch !== prevProps.elasticsearch
       //   !_.isEqual(filters, prevProps.filters)

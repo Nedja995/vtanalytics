@@ -4,7 +4,7 @@ import esclient from './esclient';
 
 export const esFetchProjectStats = async (projects) => {
   // console.log('fetchProjectsStats');
-  console.log(projects);
+  // console.log(projects);
   // eslint-disable-next-line no-restricted-syntax
   for (const key in projects) {
     if (key in projects) {
