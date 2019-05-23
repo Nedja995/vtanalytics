@@ -12,30 +12,23 @@ import {
   FETCH_VISUALIZATION_DATA_STARTED,
   FETCH_VISUALIZATION_DATA_SUCCEEDED,
   INVALIDATE_VISUALIZATIONS_DATA,
+  //
+  ENABLE_WORKSPACE_EDIT_MODE,
+  DISABLE_WORKSPACE_EDIT_MODE,
+  ENABLE_WORKSPACE_EDIT_RESIZABLE,
+  DISABLE_WORKSPACE_EDIT_RESIZABLE,
+  ENABLE_WORKSPACE_EDIT_DRAGGABLE,
+  DISABLE_WORKSPACE_EDIT_DRAGGABLE,
 } from '../constants/action-types';
 
 const initialState = {
   uuid: 0,
   showAddVisualizationModal: false,
   errorMessage: '',
-  opened: [
-    // {
-    //   uuid: 0,
-    //   meta: {}, // proj specification
-    // },
-    // {
-    //   visualizations: [
-    //     // {
-    //     //   id: 0,
-    //     //   specUUID: '',
-    //     //   isLoading: false,
-    //     //   errorMessage: '',
-    //     //   invalidateData: true,
-    //     //   data: [],
-    //     // },
-    //   ],
-    // },
-  ],
+  editMode: false,
+  editIsDraggable: false,
+  editIsResizable: false,
+  opened: [],
 };
 
 const addOpenedProject = (state, action) => {
@@ -179,6 +172,9 @@ export const workspace = (state = initialState, action) => {
     case SET_ACTIVE_PROJECT:
       return _.assignIn({}, state, {
         uuid: action.uuid,
+        editMode: false,
+        editIsDraggable: false,
+        editIsResizable: false,
       });
     case OPEN_ADD_VISUALIZATION_MODAL:
       return _.assignIn({}, state, {
@@ -198,12 +194,38 @@ export const workspace = (state = initialState, action) => {
       return changeLayouts(state, action);
     case FETCH_VISUALIZATION_DATA_STARTED:
       return fetchVisualizationDataStarted(state, action);
-    case FETCH_VISUALIZATION_DATA_SUCCEEDED: {
+    case FETCH_VISUALIZATION_DATA_SUCCEEDED:
       return fetchVisualizationDataSucceeded(state, action);
-    }
-    case INVALIDATE_VISUALIZATIONS_DATA: {
+    case INVALIDATE_VISUALIZATIONS_DATA:
       return invalidateVisualizationsData(state, action);
-    }
+    case ENABLE_WORKSPACE_EDIT_MODE:
+      return _.assignIn({}, state, {
+        editMode: true,
+        editIsDraggable: true,
+        editIsResizable: true,
+      });
+    case DISABLE_WORKSPACE_EDIT_MODE:
+      return _.assignIn({}, state, {
+        editMode: false,
+        editIsDraggable: false,
+        editIsResizable: false,
+      });
+    case ENABLE_WORKSPACE_EDIT_DRAGGABLE:
+      return _.assignIn({}, state, {
+        editIsDraggable: true,
+      });
+    case DISABLE_WORKSPACE_EDIT_DRAGGABLE:
+      return _.assignIn({}, state, {
+        editIsDraggable: false,
+      });
+    case ENABLE_WORKSPACE_EDIT_RESIZABLE:
+      return _.assignIn({}, state, {
+        editIsResizable: true,
+      });
+    case DISABLE_WORKSPACE_EDIT_RESIZABLE:
+      return _.assignIn({}, state, {
+        editIsResizable: false,
+      });
     default:
       return state;
   }

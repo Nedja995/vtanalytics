@@ -1,4 +1,4 @@
-import React, { PureComponent } from 'react';
+import React, { Component, PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styles from './styles.css';
@@ -7,19 +7,35 @@ import Button from './Button';
 import {
   openAddVisualizationModal,
   invalidateVisualizationsData,
+  enableEditMode,
+  enableEditIsDraggable,
+  enableEditIsResizable,
+  disableEditMode,
+  disableEditIsDraggable,
+  disableEditIsResizable,
 } from '../../../actions/workspace';
 import {
   saveOpenedProjectMeta,
 } from '../../../actions/metaData';
 
-export default @connect()
+export default @connect(state => ({
+  editMode: state.workspace.editMode,
+  editIsDraggable: state.workspace.editIsDraggable,
+  editIsResizable: state.workspace.editIsResizable,
+}))
 class LayoutBar extends PureComponent {
   static propTypes = {
     dispatch: PropTypes.func,
+    editMode: PropTypes.bool,
+    editIsDraggable: PropTypes.bool,
+    editIsResizable: PropTypes.bool,
   };
 
   static defaultProps = {
     dispatch: () => {},
+    editMode: false,
+    editIsDraggable: false,
+    editIsResizable: false,
   }
 
   constructor(props) {
@@ -27,6 +43,49 @@ class LayoutBar extends PureComponent {
     this.state = {
       open: false,
     };
+  }
+
+  // shouldComponentUpdate(nextProps, nextState) {
+  //   const {
+  //     editMode,
+  //     editIsDraggable,
+  //     editIsResizable,
+  //   } = this.props;
+  //   if (
+  //     editMode !== nextProps.editMode
+  //     || editIsDraggable !== nextProps.editIsDraggable
+  //     || editIsResizable !== nextProps.editIsResizable
+  //   ) {
+  //     return true;
+  //   }
+  //   return false;
+  // }
+
+  onChangeEditMode = (e) => {
+    const { dispatch, editMode } = this.props;
+    if (editMode) {
+      dispatch(disableEditMode());
+    } else {
+      dispatch(enableEditMode());
+    }
+  }
+
+  onChangeEditIsDraggable = (e) => {
+    const { dispatch, editIsDraggable } = this.props;
+    if (editIsDraggable) {
+      dispatch(disableEditIsDraggable());
+    } else {
+      dispatch(enableEditIsDraggable());
+    }
+  }
+
+  onChangeEditIsResizable = (e) => {
+    const { dispatch, editIsResizable } = this.props;
+    if (editIsResizable) {
+      dispatch(disableEditIsResizable());
+    } else {
+      dispatch(enableEditIsResizable());
+    }
   }
 
   toggleMenuBar(e) {
@@ -43,11 +102,20 @@ class LayoutBar extends PureComponent {
     this.setState({ open: false });
   }
 
+
   render() {
-    const { open } = this.state;
+    const {
+      open,
+    } = this.state;
+    const {
+      editMode,
+      editIsDraggable,
+      editIsResizable,
+    } = this.props;
     const {
       dispatch,
     } = this.props;
+    // console.log('render');
     return (
       <div>
         <nav className="navbar" role="navigation" aria-label="main navigation">
@@ -84,6 +152,50 @@ class LayoutBar extends PureComponent {
                 label="Save project"
                 onPress={() => dispatch(saveOpenedProjectMeta())}
               />
+              <div className={`${styles.item}`}>
+                <div className="field">
+                  <input
+                    className="switch is-large"
+                    id="chk"
+                    type="checkbox"
+                    name="chk"
+                    checked={editMode}
+                    onChange={this.onChangeEditMode}
+                    // onClick={e => this.onChangeEditMode(e)}
+                  />
+                  <label htmlFor="chk">Edit Layout</label>
+                </div>
+              </div>
+              {editMode && (
+                <div className={`${styles.item}`}>
+                  <div className="field">
+                    <input
+                      className="switch is-large"
+                      id="chk2"
+                      type="checkbox"
+                      name="chk2"
+                      checked={editIsDraggable}
+                      onChange={this.onChangeEditIsDraggable}
+                    />
+                    <label htmlFor="chk2">Draggable</label>
+                  </div>
+                </div>
+              )}
+              {editMode && (
+                <div className={`${styles.item}`}>
+                  <div className="field">
+                    <input
+                      className="switch is-large"
+                      id="chk3"
+                      type="checkbox"
+                      name="chk3"
+                      checked={editIsResizable}
+                      onChange={this.onChangeEditIsResizable}
+                    />
+                    <label htmlFor="chk3">Resizable</label>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </nav>

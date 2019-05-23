@@ -14,6 +14,9 @@ const AppInitialState = {
     uuid: 0, // current project specification unique id
     showAddVisualizationModal: false,
     errorMessage: '',
+    editMode: false,
+    editIsDraggable: false,
+    editIsResizable: false,
     opened: [ 
     // Store loaded projects.
     // For fast reopen, store unsaved changes on multiple p.

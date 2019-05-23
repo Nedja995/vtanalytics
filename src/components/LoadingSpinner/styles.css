@@ -8,6 +8,7 @@
   left: calc(50% - (4em)); */
   /* right: 50%;
   bottom: 50%; */
+  z-index: 999;
 }
 
 

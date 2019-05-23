@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
@@ -130,37 +130,24 @@ class Visualization extends Component {
       // });
     }
 
-    // shouldComponentUpdate(nextProps, nextState) {
-    //   const {
-    //     data,
-    //     width,
-    //     height,
-    //   } = this.state;
-    //   const {
-    //   //  elasticsearch,
-    //     visSpec,
-    //   } = this.props;
-    //   if (data.length !== nextState.data.length
-    //   //  || elasticsearch !== nextProps.elasticsearch
-    //     || width !== nextState.width
-    //     || height !== nextState.height
-    //     || !visSpec.ignoreFilters) {
-    //     // || filterDaterange !== nextProps.filterDaterange) {
-    //     return true;
-    //   }
-    //   return false;
-    // }
-
-    componentDidUpdate() {
+    shouldComponentUpdate(nextProps, nextState) {
       const {
-      //   visSpec,
-        invalidateData,
-        dispatch,
-        id,
-        esindex,
-        visSpec,
+        width,
+        height,
+      } = this.state;
+      const {
+        data,
+        isLoading,
         editorMode,
       } = this.props;
+      const {
+        // For data fetching
+        esindex,
+        visSpec,
+        dispatch,
+        id,
+        invalidateData,
+      } = nextProps;
       if (invalidateData) {
         if (editorMode) {
           dispatch(
@@ -172,13 +159,46 @@ class Visualization extends Component {
           );
         }
       }
-      // if (// elasticsearch !== prevProps.elasticsearch
-      //   !_.isEqual(filters, prevProps.filters)
-      //  || !_.isEqual(visSpec, prevProps.visSpec)
-      // ) {
-      //   // this.fetchDataEs().then(res => this.setState({ data: res }));
-      // }
+      if (
+        width !== nextState.width
+        || height !== nextState.height
+        || !_.isEqual(data, nextProps.data)
+        || isLoading !== nextProps.isLoading
+        || editorMode !== nextProps.editorMode
+      ) {
+        return true;
+      }
+      return false;
     }
+
+    // componentDidUpdate() {
+    //   const {
+    //   //   visSpec,
+    //     invalidateData,
+    //     dispatch,
+    //     id,
+    //     esindex,
+    //     visSpec,
+    //     editorMode,
+    //   } = this.props;
+    //   // if (invalidateData) {
+    //   //   if (editorMode) {
+    //   //     dispatch(
+    //   //       fetchEditorVisualizationData(esindex, visSpec),
+    //   //     );
+    //   //   } else {
+    //   //     dispatch(
+    //   //       fetchVisualizationData(id, esindex, visSpec),
+    //   //     );
+    //   //   }
+    //   // }
+    //   // if (// elasticsearch !== prevProps.elasticsearch
+    //   //   !_.isEqual(filters, prevProps.filters)
+    //   //  || !_.isEqual(visSpec, prevProps.visSpec)
+    //   // ) {
+    //   //   // this.fetchDataEs().then(res => this.setState({ data: res }));
+    //   // }
+    // }
 
 
     onResize = (width, height) => {
@@ -269,7 +289,7 @@ class Visualization extends Component {
       if (visSpec.paddingVertical) {
         paddingVertical += visSpec.paddingVertical;
       }
-
+      // console.log('render');
       return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <div

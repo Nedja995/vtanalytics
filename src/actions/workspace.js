@@ -10,6 +10,13 @@ import {
   CHANGE_LAYOUTS,
   FETCH_VISUALIZATION_DATA,
   INVALIDATE_VISUALIZATIONS_DATA,
+  //
+  ENABLE_WORKSPACE_EDIT_MODE,
+  DISABLE_WORKSPACE_EDIT_MODE,
+  ENABLE_WORKSPACE_EDIT_RESIZABLE,
+  DISABLE_WORKSPACE_EDIT_RESIZABLE,
+  ENABLE_WORKSPACE_EDIT_DRAGGABLE,
+  DISABLE_WORKSPACE_EDIT_DRAGGABLE,
 } from '../constants/action-types';
 import {
   esFetchVisualizationData,
@@ -72,6 +79,27 @@ export const fetchVisualizationData = createActionThunk(
     id,
   }),
 );
+
+export const enableEditMode = () => ({
+  type: ENABLE_WORKSPACE_EDIT_MODE,
+});
+export const disableEditMode = () => ({
+  type: DISABLE_WORKSPACE_EDIT_MODE,
+});
+
+export const enableEditIsResizable = () => ({
+  type: ENABLE_WORKSPACE_EDIT_RESIZABLE,
+});
+export const disableEditIsResizable = () => ({
+  type: DISABLE_WORKSPACE_EDIT_RESIZABLE,
+});
+
+export const enableEditIsDraggable = () => ({
+  type: ENABLE_WORKSPACE_EDIT_DRAGGABLE,
+});
+export const disableEditIsDraggable = () => ({
+  type: DISABLE_WORKSPACE_EDIT_DRAGGABLE,
+});
 
 // export const refreshVisualizationsData = uuid => async (dispatch, getState) => {
 //   const { projects } = getState().metaData;

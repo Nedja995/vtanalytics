@@ -22,8 +22,18 @@ import {
 import { OpenedProject } from '../../types/OpenedProject';
 
 const mapStateToProps = (state) => {
-  const openedProject = state.workspace.opened.find(i => i.uuid === state.workspace.uuid);
-  const visualizationsSpecs = state.metaData.visualizations || [];
+  // console.log(state);
+  const {
+    workspace,
+    metaData,
+  } = state;
+  const {
+    editMode,
+    editIsDraggable,
+    editIsResizable,
+  } = workspace;
+  const openedProject = workspace.opened.find(i => i.uuid === workspace.uuid);
+  const visualizationsSpecs = metaData.visualizations || [];
   openedProject.meta.visualizations = openedProject.meta.visualizations || [];
   openedProject.meta.layouts = openedProject.meta.layouts || {};
   const visualizations = openedProject.meta.visualizations.map((vis) => {
@@ -39,6 +49,9 @@ const mapStateToProps = (state) => {
   return ({
     openedProject,
     visualizations,
+    editMode,
+    editIsDraggable,
+    editIsResizable,
   });
 };
 
@@ -47,6 +60,9 @@ class Workspace extends React.Component {
   static defaultProps = {
     dispatch: () => {},
     // layouts: {},
+    editMode: false,
+    editIsResizable: false,
+    editIsDraggable: false,
   };
 
   static propTypes = {
@@ -57,6 +73,9 @@ class Workspace extends React.Component {
       uuid: PropTypes.string.isRequired,
       meta: OpenedProject.isRequired,
     }).isRequired,
+    editMode: PropTypes.bool,
+    editIsResizable: PropTypes.bool,
+    editIsDraggable: PropTypes.bool,
     // eslint-disable-next-line react/forbid-prop-types
     visualizations: PropTypes.arrayOf(PropTypes.shape({
       id: PropTypes.number.isRequired,
@@ -88,6 +107,31 @@ class Workspace extends React.Component {
 
 
   componentDidMount() {
+  }
+
+  shouldComponentUpdate(nextProps, nextState) {
+    // console.log(nextProps);
+    // console.log(nextState);
+    const {
+      openedProject,
+      visualizations,
+      editMode,
+      editIsDraggable,
+      editIsResizable,
+    } = this.props;
+    const { project } = this.state;
+    if (
+      !_.isEqual(project, nextState.project)
+      // || !_.isEqual(openedProject, nextProps.openedProject)
+      || !_.isEqual(visualizations, nextProps.visualizations)
+      || editMode !== nextProps.editMode
+      || editIsDraggable !== nextProps.editIsDraggable
+      || editIsResizable !== nextProps.editIsResizable
+    ) {
+      // console.log(nextProps);
+      return true;
+    }
+    return false;
   }
 
   onLayoutChange = (layout, layouts) => {
@@ -153,11 +197,14 @@ class Workspace extends React.Component {
     const {
       visualizations,
       openedProject,
+      editIsDraggable,
+      editIsResizable,
     } = this.props;
     const {
       name,
       layouts,
     } = openedProject.meta;
+    // console.log('render');
     return (
       <GuestLayout>
         <AddVisualModal />
@@ -182,7 +229,8 @@ class Workspace extends React.Component {
               <ResponsiveReactGridLayout
                 className="layout"
                 onLayoutChange={this.onLayoutChange}
-                // isDraggable={false}
+                isDraggable={editIsDraggable}
+                isResizable={editIsResizable}
                 cols={{
                   lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
                 }}
