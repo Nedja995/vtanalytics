@@ -7,6 +7,21 @@ import _ from 'lodash';
  */
 export const selectWorkspace = state => state.workspace;
 
+export const selectWorkspaceIsEditMode = (state) => {
+  const workspace = selectWorkspace(state);
+  return workspace.editMode;
+};
+
+export const selectWorkspaceIsDraggable = (state) => {
+  const workspace = selectWorkspace(state);
+  return workspace.editIsDraggable;
+};
+
+export const selectWorkspaceIsResizable = (state) => {
+  const workspace = selectWorkspace(state);
+  return workspace.editIsResizable;
+};
+
 export const selectOpenedProject = (state, uuid) => {
   let openedProject;
   if (uuid) {
@@ -40,6 +55,11 @@ export const selectOpenedProjectVisualization = (state, id) => {
   return openedProject.visualizations.find(i => i.id === id);
 };
 
+export const selectIsActiveAddVisualizationModal = (state) => {
+  const isActiveAddVisualizationModal = _.get(state.workspace, 'showAddVisualizationModal', false);
+  return isActiveAddVisualizationModal;
+};
+
 /*
  * MEDA DATA STATE
  */
@@ -47,11 +67,20 @@ export const selectProjectsMeta = (state) => {
   const projects = _.get(state.metaData, 'projects', []);
   return projects;
 };
+
+export const selectVisualizationsMeta = (state) => {
+  const visualizations = _.get(state.metaData, 'visualizations', []);
+  return visualizations;
+};
+
 export const selectIsFetchingMeta = (state) => {
   const isFetching = _.get(state.metaData, 'isFetching', false);
   return isFetching;
 };
 
+/*
+ * DASHBOARDS
+ */
 export const selectIsActiveStartProjectModal = (state) => {
   const isActiveStartProjectModal = _.get(state.dashboards, 'isActiveNewProjectModal', false);
   return isActiveStartProjectModal;

@@ -1,4 +1,4 @@
-import React, { Component, PureComponent } from 'react';
+import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styles from './styles.css';
@@ -18,10 +18,16 @@ import {
   saveOpenedProjectMeta,
 } from '../../../actions/metaData';
 
+import {
+  selectWorkspaceIsEditMode,
+  selectWorkspaceIsDraggable,
+  selectWorkspaceIsResizable,
+} from '../../../selectors';
+
 export default @connect(state => ({
-  editMode: state.workspace.editMode,
-  editIsDraggable: state.workspace.editIsDraggable,
-  editIsResizable: state.workspace.editIsResizable,
+  editMode: selectWorkspaceIsEditMode(state),
+  editIsDraggable: selectWorkspaceIsDraggable(state),
+  editIsResizable: selectWorkspaceIsResizable(state),
 }))
 class LayoutBar extends PureComponent {
   static propTypes = {

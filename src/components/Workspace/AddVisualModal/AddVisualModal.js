@@ -17,9 +17,14 @@ import {
   closeAddVisualizationModal,
 } from '../../../actions/workspace';
 
+import {
+  selectIsActiveAddVisualizationModal,
+  selectVisualizationsMeta,
+} from '../../../selectors';
+
 export default @connect(state => ({
-  isActive: _.get(state.workspace, 'showAddVisualizationModal', false),
-  visualizations: _.get(state.metaData, 'visualizations', []),
+  isActive: selectIsActiveAddVisualizationModal(state),
+  visualizations: selectVisualizationsMeta(state),
 }))
 class AddVisualModal extends Component {
   static defaultProps = {
