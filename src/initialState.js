@@ -19,7 +19,7 @@ const AppInitialState = {
     editIsResizable: false,
     opened: [ 
     // Store loaded projects.
-    // For fast reopen, store unsaved changes on multiple p.
+    // For fast reopen, store unsaved changes on multiple projs.
         uuid: 0, // project specification unique id
         meta: {}, // proj specification
         visualizations: [

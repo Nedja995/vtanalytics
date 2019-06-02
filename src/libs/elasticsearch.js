@@ -27,6 +27,11 @@ export const getProjectStats = async (index) => {
           field: 'user_id_str',
         },
       },
+      tweets: {
+        cardinality: {
+          field: 'id',
+        },
+      },
       min_date: { min: { field: 'date', format: 'yyyy-MM-dd' } },
       max_date: { max: { field: 'date', format: 'yyyy-MM-dd' } },
     },
@@ -37,13 +42,14 @@ export const getProjectStats = async (index) => {
   });
   // console.log('resp');
   // console.log(resp);
-  const { total } = resp.hits;
+  // const { total } = resp.hits;
   const { aggregations } = resp;
   const { value } = aggregations.users;
+  const tweetsTotal = aggregations.tweets.value;
   const min_date = aggregations.min_date.value_as_string;
   const max_date = aggregations.max_date.value_as_string;
   return {
-    docs: total,
+    docs: tweetsTotal,
     users: value,
     min_date,
     max_date,
