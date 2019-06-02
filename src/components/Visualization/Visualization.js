@@ -19,6 +19,10 @@ import {
 import {
   fetchEditorVisualizationData,
 } from '../../actions/editorVisual';
+import {
+  selectVisualizationEditor,
+  selectOpenedProjectVisualization,
+} from '../../selectors';
 
 const tooltipOptions = {
   theme: 'custom',
@@ -35,11 +39,12 @@ const mapStateToProps = (state, ownProps) => {
   } = ownProps;
   if (editorMode) {
     // EDITOR MODE PROPS
+    const visualizationEditor = selectVisualizationEditor(state);
     const {
       invalidateData,
       data,
       isLoading,
-    } = state.editorVisual;
+    } = visualizationEditor;
     return ({
       id,
       isLoading,
@@ -48,12 +53,7 @@ const mapStateToProps = (state, ownProps) => {
       invalidateData,
     });
   }
-
-  const openedProject = state.workspace.opened
-    .find(i => i.uuid === state.workspace.uuid)
-    || { visualizations: [] };
-  const visualization = openedProject.visualizations
-    .find(i => i.id === id);
+  const visualization = selectOpenedProjectVisualization(state, id);
   const {
     invalidateData,
     isLoading,

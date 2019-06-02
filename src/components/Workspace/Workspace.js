@@ -20,32 +20,22 @@ import {
 } from '../../actions/workspace';
 // import styles from './styles.css';
 import { OpenedProject } from '../../types/OpenedProject';
+import {
+  selectOpenedProject,
+  selectWorkspace,
+  selectWorkspaceVisualizations,
+} from '../../selectors';
 
 const mapStateToProps = (state) => {
   // console.log(state);
-  const {
-    workspace,
-    metaData,
-  } = state;
+  const workspace = selectWorkspace(state);
+  const openedProject = selectOpenedProject(state);
+  const visualizations = selectWorkspaceVisualizations(state);
   const {
     editMode,
     editIsDraggable,
     editIsResizable,
   } = workspace;
-  const openedProject = workspace.opened.find(i => i.uuid === workspace.uuid);
-  const visualizationsSpecs = metaData.visualizations || [];
-  openedProject.meta.visualizations = openedProject.meta.visualizations || [];
-  openedProject.meta.layouts = openedProject.meta.layouts || {};
-  const visualizations = openedProject.meta.visualizations.map((vis) => {
-    const spec = visualizationsSpecs.find(s => s.uuid === vis.specUUID);
-    return Object.assign(
-      {},
-      vis,
-      {
-        spec,
-      },
-    );
-  });
   return ({
     openedProject,
     visualizations,

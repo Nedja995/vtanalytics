@@ -20,6 +20,7 @@ import {
   esFetchProjectStats,
 } from '../libs/elasticsearch';
 // import { loadLocalVisualizationsSpec } from '../libs/loadLocalVisualizationsSpec';
+import { selectOpenedProject } from '../selectors';
 
 export const fetchProjects = createActionThunk(
   FETCH_PROJECTS,
@@ -49,8 +50,8 @@ export const saveOpenedProjectMeta = () => async (dispatch, getState) => {
   dispatch({
     type: SAVE_PROJECT_META_STARTED,
   });
-  const { uuid, opened } = getState().workspace;
-  const openedProject = opened.find(i => i.uuid === uuid);
+  const state = getState();
+  const openedProject = selectOpenedProject(state);
   const res = await fbUpdateProject(openedProject.meta);
   dispatch({
     type: SAVE_PROJECT_META_SUCCEEDED,

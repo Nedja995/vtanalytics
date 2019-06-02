@@ -19,12 +19,17 @@ import {
   closeEditorSaveModal,
 } from '../../actions/editorVisual';
 import { visualizationType } from '../../types/VisualizationSpec';
+import {
+  selectEditorVisualJson,
+  selectEditorVisualIsActiveSaveModal,
+} from '../../selectors';
+
 import './styles.css';
 
 
 export default @connect(state => ({
-  json: state.editorVisual.json,
-  isActiveSaveModal: state.editorVisual.isActiveSaveModal,
+  json: selectEditorVisualJson(state),
+  isActiveSaveModal: selectEditorVisualIsActiveSaveModal(state),
 }))
 class EditorVisual extends Component {
   static propTypes = {

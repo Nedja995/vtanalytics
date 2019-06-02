@@ -17,30 +17,51 @@ const initialState = {
   didInvalidate: false,
 };
 
-const saveProjectMetaSucceeded = (state, newProject) => _.assignIn({}, state, {
-  projects: _.unionWith(state.projects, [newProject], (i, t) => i.uuid === t.uuid),
+const saveProjectMetaSucceeded = (state, newProject) => ({
+  ...state,
+  projects: _.unionWith(
+    state.projects,
+    [newProject],
+    (i, t) => i.uuid === t.uuid,
+  ),
 });
 
 export const metaData = (state = initialState, action) => {
   switch (action.type) {
     case FETCH_PROJECTS_STARTED:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         isFetching: true,
         didInvalidate: false,
-      });
+      };
     case FETCH_PROJECTS_SUCCEEDED:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         isFetching: false,
-        projects: _.unionWith(state.projects, action.payload, _.isEqual),
-      });
+        projects: _.unionWith(
+          state.projects,
+          action.payload,
+          _.isEqual,
+        ),
+      };
     case FETCH_PROJECTS_STATS_SUCCEEDED:
-      return _.assignIn({}, state, {
-        projects: _.unionWith(state.projects, action.payload, _.isEqual),
-      });
+      return {
+        ...state,
+        projects: _.unionWith(
+          state.projects,
+          action.payload,
+          _.isEqual,
+        ),
+      };
     case FETCH_VISUALIZATIONS_SUCCEEDED:
-      return _.assignIn({}, state, {
-        visualizations: _.unionWith(state.visualizations, action.payload, _.isEqual),
-      });
+      return {
+        ...state,
+        visualizations: _.unionWith(
+          state.visualizations,
+          action.payload,
+          _.isEqual,
+        ),
+      };
     case SAVE_PROJECT_META_SUCCEEDED:
       return saveProjectMetaSucceeded(state, action.project);
     case SAVE_VISUALIZATION_SUCCEEDED:

@@ -1,24 +1,25 @@
 /* eslint-disable import/prefer-default-export */
-import _ from 'lodash';
 import {
   OPEN_NEW_PROJECT_MODAL,
   CLOSE_NEW_PROJECT_MODAL,
 } from '../constants/action-types';
 
 const initialState = {
-  showNewProjectModal: false,
+  isActiveNewProjectModal: false,
 };
 
 export const dashboards = (state = initialState, action) => {
   switch (action.type) {
     case OPEN_NEW_PROJECT_MODAL:
-      return _.assignIn({}, state, {
-        newProjectModal: true,
-      });
+      return {
+        ...state,
+        isActiveNewProjectModal: true,
+      };
     case CLOSE_NEW_PROJECT_MODAL:
-      return _.assignIn({}, state, {
-        newProjectModal: false,
-      });
+      return {
+        ...state,
+        isActiveNewProjectModal: false,
+      };
     default:
       return state;
   }

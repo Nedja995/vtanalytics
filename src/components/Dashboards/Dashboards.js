@@ -18,11 +18,16 @@ import {
   fetchProjects,
   fetchProjectsStats,
 } from '../../actions/metaData';
+import {
+  selectProjectsMeta,
+  selectIsFetchingMeta,
+  selectIsActiveStartProjectModal,
+} from '../../selectors';
 
 export default @connect(state => ({
-  projects: _.get(state.metaData, 'projects', []),
-  isFetching: _.get(state.metaData, 'isFetching', false),
-  isActiveStartProjectModal: _.get(state.dashboards, 'newProjectModal', false),
+  projects: selectProjectsMeta(state),
+  isFetching: selectIsFetchingMeta(state),
+  isActiveStartProjectModal: selectIsActiveStartProjectModal(state),
 }))
 class Dashboards extends React.Component {
   static defaultProps = {

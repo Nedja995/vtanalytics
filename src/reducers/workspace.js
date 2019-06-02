@@ -1,5 +1,4 @@
 /* eslint-disable import/prefer-default-export */
-import _ from 'lodash';
 // import uuidv4 from 'uuid';
 import {
   OPEN_PROJECT,
@@ -31,8 +30,12 @@ const initialState = {
   opened: [],
 };
 
+// eslint-disable-next-line max-len
+const selectOpenedProject = (workspaceState, uuid) => (uuid ? workspaceState.opened.find(i => i.uuid === uuid)
+  : workspaceState.opened.find(i => i.uuid === workspaceState.uuid));
+
 const addOpenedProject = (state, action) => {
-  const openedProject = state.opened.find(i => i.uuid === action.uuid);
+  const openedProject = selectOpenedProject(state, action.uuid);
   if (openedProject === undefined) {
     // OPEN NEW PROJECT
     const { project } = action;
@@ -49,9 +52,10 @@ const addOpenedProject = (state, action) => {
         data: [],
       })),
     });
-    const newState = _.assignIn({}, state, {
+    const newState = {
+      ...state,
       opened,
-    });
+    };
     return newState;
   }
   // DONT OPEN
@@ -60,8 +64,7 @@ const addOpenedProject = (state, action) => {
 
 
 const addVisualization = (state, action) => {
-  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
-  const openedProject = state.opened[projectIndex];
+  const openedProject = selectOpenedProject(state);
   const uiVisualizations = openedProject.meta.visualizations || [];
   const id = uiVisualizations.length;
   openedProject.visualizations.push({
@@ -70,52 +73,49 @@ const addVisualization = (state, action) => {
     isLoading: false,
     errorMessage: '',
   });
-  openedProject.meta.visualizations = _.union([],
-    openedProject.meta.visualizations,
-    [{
+  // ADD VIS
+  openedProject.meta.visualizations = [
+    ...openedProject.meta.visualizations || [],
+    {
       id,
       specUUID: action.uuid,
-    }]);
+    }];
+  // ADD LAYOUT
   openedProject.meta.layouts = openedProject.meta.layouts
   || {
     lg: [],
   };
-  openedProject.meta.layouts.lg = _.union([],
-    openedProject.meta.layouts.lg,
-    [{
+  openedProject.meta.layouts.lg = [
+    ...openedProject.meta.layouts.lg || [],
+    {
       i: id.toString(), x: 0, y: 0, w: 6, h: 4, minW: 3, minH: 3,
-    }]);
-  state.opened[projectIndex] = openedProject;
-  return _.assignIn({}, state, {
-    opened: _.union([], state.opened),
-  });
+    }];
+  return {
+    ...state,
+    opened: state.opened || [],
+  };
 };
 
 const invalidateVisualizationsData = (state) => {
-  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
-  const openedProject = state.opened[projectIndex];
+  const openedProject = selectOpenedProject(state);
   const uiVisualizations = openedProject.visualizations || [];
   openedProject.visualizations = uiVisualizations.map((uiVis) => {
     const updatedVis = {
       ...uiVis,
       invalidateData: true,
     };
-    // const foundIndex = openedProject.visualizations.findIndex(x => x.id === id);
-    // openedProject.visualizations[foundIndex] = updatedVis;
     return updatedVis;
   });
-  state.opened[projectIndex] = openedProject;
-  return _.assignIn({}, state, {
-    opened: _.union([], state.opened),
-  });
+  return {
+    ...state,
+    opened: state.opened || [],
+  };
 };
 
 
 const fetchVisualizationDataStarted = (state, action) => {
   const id = action.payload[0];
-  const { uuid, opened } = state;
-  const projectIndex = opened.findIndex(i => i.uuid === uuid);
-  const openedProject = opened[projectIndex];
+  const openedProject = selectOpenedProject(state);
   const uiVisualizations = openedProject.visualizations || [];
   const visIndex = openedProject.visualizations.findIndex(x => x.id === id);
   const visualization = uiVisualizations[visIndex];
@@ -125,15 +125,14 @@ const fetchVisualizationDataStarted = (state, action) => {
     invalidateData: false,
   };
   openedProject.visualizations[visIndex] = updatedVis;
-  state.opened[projectIndex] = openedProject;
-  return _.assignIn({}, state, {
-    opened: _.union([], state.opened),
-  });
+  return {
+    ...state,
+    opened: state.opened || [],
+  };
 };
 
 const fetchVisualizationDataSucceeded = (state, action) => {
-  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
-  const openedProject = state.opened[projectIndex];
+  const openedProject = selectOpenedProject(state);
   const {
     data,
     id,
@@ -149,20 +148,19 @@ const fetchVisualizationDataSucceeded = (state, action) => {
   };
   const foundIndex = openedProject.visualizations.findIndex(x => x.id === id);
   openedProject.visualizations[foundIndex] = updatedVis;
-  state.opened[projectIndex] = openedProject;
-  return _.assignIn({}, state, {
-    opened: _.union([], state.opened),
-  });
+  return {
+    ...state,
+    opened: state.opened,
+  };
 };
 
 const changeLayouts = (state, action) => {
-  const projectIndex = state.opened.findIndex(i => i.uuid === state.uuid);
-  const openedProject = state.opened[projectIndex];
+  const openedProject = selectOpenedProject(state);
   openedProject.meta.layouts = action.layouts;
-  state.opened[projectIndex] = openedProject;
-  return _.assignIn({}, state, {
-    opened: _.union([], state.opened),
-  });
+  return {
+    ...state,
+    opened: state.opened,
+  };
 };
 
 export const workspace = (state = initialState, action) => {
@@ -170,24 +168,28 @@ export const workspace = (state = initialState, action) => {
     case OPEN_PROJECT:
       return addOpenedProject(state, action);
     case SET_ACTIVE_PROJECT:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         uuid: action.uuid,
         editMode: false,
         editIsDraggable: false,
         editIsResizable: false,
-      });
+      };
     case OPEN_ADD_VISUALIZATION_MODAL:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         showAddVisualizationModal: true,
-      });
+      };
     case CLOSE_ADD_VISUALIZATION_MODAL:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         showAddVisualizationModal: false,
-      });
+      };
     case ADD_VISUALIZATIONS:
-      return _.assignIn({}, state, {
-        visualizations: _.union([], state.visualizations, action.uuids),
-      });
+      return {
+        ...state,
+        visualizations: [...state.visualizations, action.uuids],
+      };
     case ADD_VISUALIZATION:
       return addVisualization(state, action);
     case CHANGE_LAYOUTS:
@@ -199,33 +201,39 @@ export const workspace = (state = initialState, action) => {
     case INVALIDATE_VISUALIZATIONS_DATA:
       return invalidateVisualizationsData(state, action);
     case ENABLE_WORKSPACE_EDIT_MODE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editMode: true,
         editIsDraggable: true,
         editIsResizable: true,
-      });
+      };
     case DISABLE_WORKSPACE_EDIT_MODE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editMode: false,
         editIsDraggable: false,
         editIsResizable: false,
-      });
+      };
     case ENABLE_WORKSPACE_EDIT_DRAGGABLE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editIsDraggable: true,
-      });
+      };
     case DISABLE_WORKSPACE_EDIT_DRAGGABLE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editIsDraggable: false,
-      });
+      };
     case ENABLE_WORKSPACE_EDIT_RESIZABLE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editIsResizable: true,
-      });
+      };
     case DISABLE_WORKSPACE_EDIT_RESIZABLE:
-      return _.assignIn({}, state, {
+      return {
+        ...state,
         editIsResizable: false,
-      });
+      };
     default:
       return state;
   }
