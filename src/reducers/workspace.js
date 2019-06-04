@@ -20,6 +20,7 @@ import {
   DISABLE_WORKSPACE_EDIT_DRAGGABLE,
 } from '../constants/action-types';
 
+
 const initialState = {
   uuid: 0,
   showAddVisualizationModal: false,
@@ -31,11 +32,13 @@ const initialState = {
 };
 
 // eslint-disable-next-line max-len
-const selectOpenedProject = (workspaceState, uuid) => (uuid ? workspaceState.opened.find(i => i.uuid === uuid)
-  : workspaceState.opened.find(i => i.uuid === workspaceState.uuid));
+const selectOpenedProject = workspaceState => workspaceState.opened.find(i => i.uuid === workspaceState.uuid);
+
+// eslint-disable-next-line max-len
+const selectOpenedProjectById = (workspaceState, uuid) => workspaceState.opened.find(i => i.uuid === uuid);
 
 const addOpenedProject = (state, action) => {
-  const openedProject = selectOpenedProject(state, action.uuid);
+  const openedProject = selectOpenedProjectById(state, action.uuid);
   if (openedProject === undefined) {
     // OPEN NEW PROJECT
     const { project } = action;
