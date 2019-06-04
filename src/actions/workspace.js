@@ -21,14 +21,17 @@ import {
 import {
   esFetchVisualizationData,
 } from '../libs/elasticsearch';
+import {
+  selectProjectMeta,
+} from '../selectors';
 
 export const openProject = uuid => async (dispatch, getState) => {
-  const { projects } = getState().metaData;
-  const project = projects.find(i => i.uuid === uuid);
+  const state = getState();
+  const project = selectProjectMeta(state, uuid);
   dispatch({
     type: OPEN_PROJECT,
     uuid,
-    project: project ? Object.assign({}, project) : undefined,
+    project: project ? { ...project } : undefined,
   });
 };
 

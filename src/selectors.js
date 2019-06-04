@@ -68,6 +68,12 @@ export const selectProjectsMeta = (state) => {
   return projects;
 };
 
+export const selectProjectMeta = (state, uuid) => {
+  const { projects } = state.metaData;
+  const project = projects.find(i => i.uuid === uuid);
+  return project;
+};
+
 export const selectVisualizationsMeta = (state) => {
   const visualizations = _.get(state.metaData, 'visualizations', []);
   return visualizations;

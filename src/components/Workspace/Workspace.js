@@ -103,7 +103,7 @@ class Workspace extends React.Component {
     // console.log(nextProps);
     // console.log(nextState);
     const {
-      openedProject,
+      // openedProject,
       visualizations,
       editMode,
       editIsDraggable,
