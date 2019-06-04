@@ -9,7 +9,7 @@ export default class Header extends PureComponent {
     };
   }
 
-  toggleMenuBar(e) {
+  toggleMenuBar = (e) => {
     const { open } = this.state;
     if (e && e.preventDefault) {
       e.preventDefault();
@@ -19,7 +19,7 @@ export default class Header extends PureComponent {
     });
   }
 
-  closeMenuBar() {
+  closeMenuBar = () => {
     this.setState({ open: false });
   }
 
@@ -33,7 +33,7 @@ export default class Header extends PureComponent {
               <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link>
               <button
                 type="button"
-                onClick={e => this.toggleMenuBar(e)}
+                onClick={this.toggleMenuBar}
                 className={`navbar-burger ${open ? 'is-active' : ''}`}
                 aria-label="menu"
                 aria-expanded="false"
@@ -49,13 +49,13 @@ export default class Header extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-              <Link className="navbar-item" to="/" onClick={() => this.closeMenuBar()}>
+              <Link className="navbar-item" to="/" onClick={this.closeMenuBar}>
                 Home
               </Link>
-              <Link className="navbar-item" to="/dashboards" onClick={() => this.closeMenuBar()}>
+              <Link className="navbar-item" to="/dashboards" onClick={this.closeMenuBar}>
                 Dashboards
               </Link>
-              <Link className="navbar-item" to="/login" onClick={() => this.closeMenuBar()}>
+              <Link className="navbar-item" to="/login" onClick={this.closeMenuBar}>
                 Login
               </Link>
             </div>

@@ -272,7 +272,7 @@ class Visualization extends Component {
         data,
         isLoading,
       } = this.props;
-      let {
+      const {
         paddingVertical,
         paddingHorizontal,
       } = this.props;
@@ -282,13 +282,13 @@ class Visualization extends Component {
       } = this.state;
 
       const isVegaLite = visSpec.isVegaLite || false;
-      // Add high level spec props
-      if (visSpec.paddingHorizontal) {
-        paddingHorizontal += visSpec.paddingHorizontal;
-      }
-      if (visSpec.paddingVertical) {
-        paddingVertical += visSpec.paddingVertical;
-      }
+      // // Add high level spec props
+      // if (visSpec.paddingHorizontal) {
+      //   paddingHorizontal += visSpec.paddingHorizontal;
+      // }
+      // if (visSpec.paddingVertical) {
+      //   paddingVertical += visSpec.paddingVertical;
+      // }
       // console.log('render');
       return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions

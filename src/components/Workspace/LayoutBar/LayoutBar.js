@@ -94,6 +94,22 @@ class LayoutBar extends PureComponent {
     }
   }
 
+  dispatchOpenAddVisualizationModal = () => {
+    const { dispatch } = this.props;
+    dispatch(openAddVisualizationModal());
+  }
+
+  dispatchInvalidateVisualizationsData = () => {
+    const { dispatch } = this.props;
+    dispatch(invalidateVisualizationsData());
+  }
+
+  dispatchSaveOpenedProjectMeta = () => {
+    const { dispatch } = this.props;
+    dispatch(saveOpenedProjectMeta());
+  }
+
+
   toggleMenuBar(e) {
     const { open } = this.state;
     if (e && e.preventDefault) {
@@ -107,7 +123,6 @@ class LayoutBar extends PureComponent {
   closeMenuBar() {
     this.setState({ open: false });
   }
-
 
   render() {
     const {
@@ -130,7 +145,7 @@ class LayoutBar extends PureComponent {
               <b className="navbar-item">Layout</b>
               <button
                 type="button"
-                onClick={e => this.toggleMenuBar(e)}
+                onClick={this.toggleMenuBar}
                 className={`navbar-burger ${open ? 'is-active' : ''}`}
                 aria-label="menu"
                 aria-expanded="false"
@@ -148,15 +163,15 @@ class LayoutBar extends PureComponent {
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
               <Button
                 label="Add new chart"
-                onPress={() => dispatch(openAddVisualizationModal())}
+                onPress={this.dispatchOpenAddVisualizationModal}
               />
               <Button
                 label="Refresh data"
-                onPress={() => dispatch(invalidateVisualizationsData())}
+                onPress={this.dispatchInvalidateVisualizationsData}
               />
               <Button
                 label="Save project"
-                onPress={() => dispatch(saveOpenedProjectMeta())}
+                onPress={this.dispatchSaveOpenedProjectMeta}
               />
               <div className={`${styles.item}`}>
                 <div className="field">

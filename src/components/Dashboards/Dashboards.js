@@ -110,7 +110,7 @@ class Dashboards extends React.Component {
               <button
                 type="button"
                 className="button has-text-centered is-primary"
-                onClick={() => this.fetchProjects()}
+                onClick={this.fetchProjects}
               >
               Refresh
               </button>

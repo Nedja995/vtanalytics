@@ -11,7 +11,7 @@ class EditorBar extends PureComponent {
     };
   }
 
-  toggleMenuBar(e) {
+  toggleMenuBar = (e) => {
     const { open } = this.state;
     if (e && e.preventDefault) {
       e.preventDefault();
@@ -21,7 +21,7 @@ class EditorBar extends PureComponent {
     });
   }
 
-  closeMenuBar() {
+  closeMenuBar = () => {
     this.setState({ open: false });
   }
 
@@ -57,7 +57,7 @@ class EditorBar extends PureComponent {
               <button
                 type="button"
                 className={`${open ? 'navbar-item' : ''} has-width-150`}
-                onClick={() => onSave()}
+                onClick={onSave}
               >
                 Save
               </button>

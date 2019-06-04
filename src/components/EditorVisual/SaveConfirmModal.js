@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+const emptyFunction = () => {};
+
 class SaveConfirmModal extends React.Component {
   constructor(props) {
     super(props);
@@ -11,7 +13,7 @@ class SaveConfirmModal extends React.Component {
   }
 
   // eslint-disable-next-line class-methods-use-this
-  async handleSubmit(e) {
+  handleSubmit = async (e) => {
     // console.log(e);
     if (e && e.preventDefault) e.preventDefault();
     const data = new FormData(e.target);
@@ -41,14 +43,14 @@ class SaveConfirmModal extends React.Component {
           role="button"
           tabIndex="0"
           onClick={onClose}
-          onKeyUp={() => {}}
+          onKeyUp={emptyFunction}
         />
         <div className="modal-content">
           <div className="is-fullwidth">
             <div className="column is-fullwidth">
               <div className="box">
                 <h1 className="title">Save new visualization</h1>
-                <form onSubmit={e => this.handleSubmit(e)}>
+                <form onSubmit={this.handleSubmit}>
                   {/* <div className="field">
                     <label className="label" htmlFor="name">
                     Name

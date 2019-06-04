@@ -22,6 +22,8 @@ import {
   selectVisualizationsMeta,
 } from '../../../selectors';
 
+const emptyFunction = () => {};
+
 export default @connect(state => ({
   isActive: selectIsActiveAddVisualizationModal(state),
   visualizations: selectVisualizationsMeta(state),
@@ -101,18 +103,18 @@ class AddVisualModal extends Component {
           className="modal-background"
           role="button"
           tabIndex="0"
-          onClick={() => this.onClose()}
-          onKeyUp={() => {}}
+          onClick={this.onClose}
+          onKeyUp={emptyFunction}
         />
         <div className="modal-content">
 
           <div className="list">
-            <MakeVizButton onClick={() => {}} />
+            <MakeVizButton onClick={emptyFunction} />
             {visualizations.map((item, i) => (
               <Button
                 key={i.toString()}
                 vis={item}
-                onClick={vis => this.onAddVisualization(vis.uuid)}
+                onClick={this.onAddVisualization}
               />
             ))}
           </div>
@@ -122,7 +124,7 @@ class AddVisualModal extends Component {
           type="button"
           className="modal-close is-large"
           aria-label="close"
-          onClick={() => this.onClose()}
+          onClick={this.onClose}
         />
       </div>
     );

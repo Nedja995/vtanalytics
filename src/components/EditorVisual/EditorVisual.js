@@ -26,6 +26,7 @@ import {
 
 import './styles.css';
 
+const maxHeightStyle = () => ({ height: '100vh' });
 
 export default @connect(state => ({
   json: selectEditorVisualJson(state),
@@ -98,6 +99,10 @@ class EditorVisual extends Component {
     dispatch(saveVisualization(json));
   }
 
+  setEditorRef = (ref) => {
+    this.editorContainer = ref;
+  }
+
   render() {
     const {
       json,
@@ -119,11 +124,11 @@ class EditorVisual extends Component {
           className="columns"
         >
           <div
-            style={{ height: '100vh' }}
+            style={maxHeightStyle}
             className="column jsoneditor-react-container"
-            ref={(elem) => { this.editorContainer = elem; }}
+            ref={this.setEditorRef}
           />
-          <div className="column" style={{ height: '100vh' }}>
+          <div className="column" style={maxHeightStyle}>
             {json && (
             <Visualization
               editorMode

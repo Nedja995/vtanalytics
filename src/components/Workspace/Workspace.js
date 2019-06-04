@@ -92,11 +92,14 @@ class Workspace extends React.Component {
     this.state = {
       filters: [],
       project,
+      showVisualizations: false,
     };
   }
 
-
   componentDidMount() {
+    setTimeout(() => {
+      this.setState({ showVisualizations: true });
+    }, 0);
   }
 
   shouldComponentUpdate(nextProps, nextState) {
@@ -109,7 +112,10 @@ class Workspace extends React.Component {
       editIsDraggable,
       editIsResizable,
     } = this.props;
-    const { project } = this.state;
+    const {
+      project,
+      showVisualizations,
+    } = this.state;
     if (
       !_.isEqual(project, nextState.project)
       // || !_.isEqual(openedProject, nextProps.openedProject)
@@ -117,6 +123,7 @@ class Workspace extends React.Component {
       || editMode !== nextProps.editMode
       || editIsDraggable !== nextProps.editIsDraggable
       || editIsResizable !== nextProps.editIsResizable
+      || showVisualizations !== nextState.showVisualizations
     ) {
       // console.log(nextProps);
       return true;
@@ -183,6 +190,7 @@ class Workspace extends React.Component {
     const {
       filters,
       project,
+      showVisualizations,
     } = this.state;
     const {
       visualizations,
@@ -215,7 +223,7 @@ class Workspace extends React.Component {
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
-            {visualizations && (
+            {showVisualizations && visualizations && (
               <ResponsiveReactGridLayout
                 className="layout"
                 onLayoutChange={this.onLayoutChange}
@@ -234,6 +242,7 @@ class Workspace extends React.Component {
                       <div
                         key={viz.id.toString()}
                       >
+
                         <Vizualization
                           id={viz.id}
                           esindex={project.index}
@@ -242,6 +251,7 @@ class Workspace extends React.Component {
                           filters={filters}
                           addFilter={this.addFilter}
                         />
+
                       </div>
                     );
                   }

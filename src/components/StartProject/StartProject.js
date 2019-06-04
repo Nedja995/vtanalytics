@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { Redirect } from 'react-router-dom';
 import { startScrapping } from '../../libs/data/scrapper';
 
+const emptyFunction = () => {};
+
 class StartProject extends React.Component {
   onLoginRedirectUrl = '/dashboards';
 
@@ -59,14 +61,14 @@ class StartProject extends React.Component {
           role="button"
           tabIndex="0"
           onClick={onClose}
-          onKeyUp={() => {}}
+          onKeyUp={emptyFunction}
         />
         <div className="modal-content">
           <div className="is-fullwidth">
             <div className="column is-fullwidth">
               <div className="box">
                 <h1 className="title">Start new project</h1>
-                <form onSubmit={e => this.handleSubmit(e)}>
+                <form onSubmit={this.handleSubmit}>
                   <div className="field">
                     <label className="label" htmlFor="name">
                     Project name

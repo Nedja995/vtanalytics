@@ -91,7 +91,7 @@ class Login extends React.Component {
           <div className="column is-half">
             <div className="box">
               <h1 className="title">Login</h1>
-              <form onSubmit={e => this.onLogin(e)}>
+              <form onSubmit={this.onLogin}>
                 <div className="field">
                   <label className="label" htmlFor="email">
                     email
