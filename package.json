@@ -1,6 +1,6 @@
 {
   "name": "vtanalytics",
-  "version": "2.2.3",
+  "version": "2.2.6-alpha.0",
   "description": "OTwint Dashboard Progressive Web Application",
   "scripts": {
     "start": "pawjs --no-cache --env=development start",
@@ -8,18 +8,23 @@
     "build:demo": "pawjs --no-cache --config=./demo-pawconfig.json --env=production build",
     "lint": "pawjs lint",
     "test": "pawjs --no-cache test",
-    "snyk-protect": "snyk protect",
-    "prepare": "npm run snyk-protect"
+    "docker:dev:image": "docker build -t react-pwa -f docker/Dockerfile .",
+    "docker:dev:start": "docker run -it -v \"$PWD/src\":\"/app/src\" -p 3003:3003 react-pwa",
+    "docker:dev:list": "docker run -it -v \"$PWD/src\":\"/app/src\" -p 3003:3003 react-pwa yarn lint",
+    "docker:dev:test": "docker run -it -v \"$PWD/src\":\"/app/src\" -p 3003:3003 react-pwa yarn test",
+    "docker:prod:build": "docker run -it -v \"$PWD/src\":\"/app/src\" -v \"$PWD/dist\":\"/app/dist\" react-pwa yarn build",
+    "docker:prod:image": "npm run docker:dev:image && npm run docker:prod:build && docker build -t react-pwa-prod -f docker/prod/Dockerfile .",
+    "docker:prod:start": "docker run -it -p 3003:3003 react-pwa-prod"
   },
   "license": "MIT",
   "dependencies": {
-    "@pawjs/image-optimizer": "^2.2.0-beta.0",
-    "@pawjs/pawjs": "^2.4.0-beta.0",
+    "@pawjs/image-optimizer": "^2.2.2",
+    "@pawjs/pawjs": "^3.0.0-alpha.14",
     "@pawjs/redux": "^2.2.0",
-    "@pawjs/sass": "^2.2.0-beta.0",
-    "@pawjs/srcset": "^2.1.0-beta.0",
-    "@types/react": "^16.8.10",
-    "@types/react-dom": "^16.8.3",
+    "@pawjs/sass": "^2.2.1",
+    "@pawjs/srcset": "^2.1.1",
+    "@types/react": "^16.8.19",
+    "@types/react-dom": "^16.8.4",
     "bulma": "^0.7.4",
     "bulma-checkradio": "^1.1.0",
     "bulma-helpers": "^0.3.7",
@@ -30,7 +35,7 @@
     "elasticsearch": "^16.0.0",
     "eslint-import-resolver-webpack": "^0.11.0",
     "firebase": "^5.9.1",
-    "fork-ts-checker-webpack-plugin": "^1.0.1",
+    "fork-ts-checker-webpack-plugin": "^1.3.5",
     "jsoneditor": "^5.32.5",
     "loadash": "^1.0.0",
     "prop-types": "^15.7.2",
@@ -50,7 +55,7 @@
     "redux-thunk": "^2.3.0",
     "redux-thunk-actions": "^1.3.2",
     "reselect": "^4.0.0",
-    "snyk": "^1.143.1",
+    "snyk": "^1.173.1",
     "universal-fetch": "^1.0.0",
     "uuid": "^3.3.2",
     "vega": "^5.3.4",
@@ -59,6 +64,6 @@
   },
   "snyk": false,
   "devDependencies": {
-    "webpack-bundle-analyzer": "^3.1.0"
+    "webpack-bundle-analyzer": "^3.3.2"
   }
 }

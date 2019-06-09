@@ -3,12 +3,24 @@
 version: '3'
 
 services:
+  vtanalytics:
+    image: vtanalytics
+    build: .
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3003:3003
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.1.1
     environment:
       - cluster.name=docker-cluster
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - node.name=host1
+      - network.host=0.0.0.0
+      - http.port=9200
+      - discovery.seed_hosts=["host1"]
+      - discovery.type=single-node
     ulimits:
       memlock:
         soft: -1
@@ -17,7 +29,7 @@ services:
       - "9200:9200"
     volumes:
       - esdata:/usr/share/elasticsearch/data
-      - ./elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      # - ./elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
   kibana:
     image: docker.elastic.co/kibana/kibana:7.1.1
     ports:

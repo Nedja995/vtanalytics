@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 
 export default class Header extends PureComponent {
   constructor(props) {
@@ -30,7 +30,7 @@ export default class Header extends PureComponent {
         <nav className="navbar" role="navigation" aria-label="main navigation">
           <div className="container">
             <div className="navbar-brand">
-              <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link>
+              {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
               <button
                 type="button"
                 onClick={this.toggleMenuBar}
@@ -49,7 +49,27 @@ export default class Header extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-              <Link className="navbar-item" to="/" onClick={this.closeMenuBar}>
+            <a
+                href="/"
+                className="navbar-item"
+              >
+                Home
+              </a>
+              <a
+                href="/dashboards"
+                className="navbar-item"
+              >
+                Dashboards
+              </a>
+              <a
+                href="/login"
+                target="_blank"
+                rel="noreferrer noopener nofollow"
+                className="navbar-item"
+              >
+                Login
+              </a>
+              {/* <Link className="navbar-item" to="/" onClick={this.closeMenuBar}>
                 Home
               </Link>
               <Link className="navbar-item" to="/dashboards" onClick={this.closeMenuBar}>
@@ -57,7 +77,7 @@ export default class Header extends PureComponent {
               </Link>
               <Link className="navbar-item" to="/login" onClick={this.closeMenuBar}>
                 Login
-              </Link>
+              </Link> */}
             </div>
           </div>
         </nav>
