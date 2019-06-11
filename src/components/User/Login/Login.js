@@ -81,12 +81,15 @@ class Login extends React.Component {
       errorMsg,
       loaded,
     } = this.state;
+    const {
+      history,
+    } = this.props;
     if (!loaded) return null;
     if (loggedIn) {
       return <Redirect push={false} to={this.onLoginRedirectUrl} />;
     }
     return (
-      <GuestLayout>
+      <GuestLayout history={history}>
         <div className="columns is-centered p-t-xl p-r-md p-l-md">
           <div className="column is-half">
             <div className="box">

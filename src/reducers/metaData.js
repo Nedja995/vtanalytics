@@ -8,6 +8,9 @@ import {
   FETCH_VISUALIZATIONS_SUCCEEDED,
   SAVE_PROJECT_META_SUCCEEDED,
   SAVE_VISUALIZATION_SUCCEEDED,
+  REMOVE_PROJECT_SUCCEEDED,
+  SAVE_NEW_LAYOUT,
+  SAVE_NEW_LAYOUT_SUCCEEDED,
 } from '../constants/action-types';
 
 const initialState = {
@@ -17,12 +20,27 @@ const initialState = {
   didInvalidate: false,
 };
 
+const emptyArray = [];
+
+const mergeArrays = (array, array2) => {
+  return array.map((item, index) => {
+    const item2 = array2.find(i => i.id === item.id);
+    if (item2 !== undefined) {
+      item = {
+        ...item,
+        ...item2
+      };
+    }
+    return item;
+  });
+}
+
 const saveProjectMetaSucceeded = (state, newProject) => ({
   ...state,
   projects: _.unionWith(
     state.projects,
     [newProject],
-    (i, t) => i.uuid === t.uuid,
+    (i, t) => i.id === t.id,
   ),
 });
 
@@ -38,11 +56,12 @@ export const metaData = (state = initialState, action) => {
       return {
         ...state,
         isFetching: false,
-        projects: _.unionWith(
-          state.projects,
-          action.payload,
-          _.isEqual,
-        ),
+        projects: action.payload,
+        // projects: mergeArrays(
+        //   state.projects,
+        //   action.payload,
+        //  // _.isEqual,
+        // ),
       };
     case FETCH_PROJECTS_STATS_SUCCEEDED:
       return {
@@ -50,7 +69,7 @@ export const metaData = (state = initialState, action) => {
         projects: _.unionWith(
           state.projects,
           action.payload,
-          _.isEqual,
+          (i, j) => i.id === j.id,
         ),
       };
     case FETCH_VISUALIZATIONS_SUCCEEDED:
@@ -66,6 +85,15 @@ export const metaData = (state = initialState, action) => {
       return saveProjectMetaSucceeded(state, action.project);
     case SAVE_VISUALIZATION_SUCCEEDED:
       return state;
+    // case REMOVE_PROJECT_SUCCEEDED:
+    //   return {
+    //     ...state,
+    //     projects: _.unionWith(
+    //       state.projects,
+    //       action.payload,
+    //       (i, j) => i.id === j.id,
+    //     ),
+    //   };
     default:
       return state;
   }

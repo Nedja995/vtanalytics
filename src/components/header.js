@@ -1,12 +1,23 @@
 import React, { PureComponent } from 'react';
+import PropTypes from 'prop-types';
 // import { Link } from 'react-router-dom';
 
 export default class Header extends PureComponent {
+  static propTypes = {
+    history: PropTypes.object.isRequired
+  };
+
   constructor(props) {
     super(props);
     this.state = {
       open: false,
     };
+  }
+
+  goto = (url) => {
+    const { history } = this.props;
+    this.closeMenuBar();
+    history.push({ pathname: url });
   }
 
   toggleMenuBar = (e) => {
@@ -49,35 +60,15 @@ export default class Header extends PureComponent {
               </button>
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-            <a
-                href="/"
-                className="navbar-item"
-              >
+              <a className="navbar-item is-link" onClick={() => this.goto("/")}>
                 Home
               </a>
-              <a
-                href="/dashboards"
-                className="navbar-item"
-              >
+              <a className="navbar-item is-link" onClick={() => this.goto("/dashboards")}>
                 Dashboards
               </a>
-              <a
-                href="/login"
-                target="_blank"
-                rel="noreferrer noopener nofollow"
-                className="navbar-item"
-              >
+              <a className="navbar-item is-link" onClick={() => this.goto("/login")}>
                 Login
               </a>
-              {/* <Link className="navbar-item" to="/" onClick={this.closeMenuBar}>
-                Home
-              </Link>
-              <Link className="navbar-item" to="/dashboards" onClick={this.closeMenuBar}>
-                Dashboards
-              </Link>
-              <Link className="navbar-item" to="/login" onClick={this.closeMenuBar}>
-                Login
-              </Link> */}
             </div>
           </div>
         </nav>
@@ -85,3 +76,4 @@ export default class Header extends PureComponent {
     );
   }
 }
+

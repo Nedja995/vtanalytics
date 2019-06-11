@@ -32,12 +32,12 @@ class EditorBar extends PureComponent {
     } = this.props;
     return (
       <div>
-        <nav className="navbar" role="navigation" aria-label="main navigation">
+        <nav className="navbar" aria-label="main navigation">
           <div className={`container is-fluid is-marginless ${styles.barRow}`}>
             <div className="navbar-brand">
               <button
                 type="button"
-                onClick={e => this.toggleMenuBar(e)}
+                onClick={this.toggleMenuBar}
                 className={`navbar-burger ${open ? 'is-active' : ''}`}
                 aria-label="menu"
                 aria-expanded="false"

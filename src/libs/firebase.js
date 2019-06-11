@@ -18,12 +18,21 @@ app.initializeApp(config);
 const databaseRef = app.database().ref();
 const projectsRef = databaseRef.child('Projects');
 const chartsRef = databaseRef.child('Visualizations/Twitter');
+const layoutsRef = databaseRef.child('Layouts');
 
 export const fbFetchProjects = async () => {
   const resp = await projectsRef.once('value');
   const val = resp.val();
   const projects = dictToArray(val);
   return projects;
+};
+
+export const fbFetchLayouts = async () => {
+  const resp = await layoutsRef.once('value');
+  const val = resp.val();
+  console.log(val);
+  //const layouts = dictToArray(val);
+  return val;
 };
 
 export const fbFetchCharts = async () => {
@@ -37,26 +46,44 @@ export const fbFetchCharts = async () => {
   json = replaceAllSubstrings(json, '"schema"', '"$schema"');
   json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
   const keys = Object.keys(val);
-  const charts = keys.map(v => Object.assign({}, val[v], { uuid: v }));
+  const charts = keys.map(v => Object.assign({}, val[v], { id: v }));
   return charts;
 };
 
 export const fbUpdateProject = async (project) => {
   const {
-    uuid,
+    id,
     visualizations,
     layouts,
   } = project;
   const newData = {
-    uuid,
+    id,
     visualizations,
     layouts: JSON.parse(JSON.stringify(layouts)),
   };
-  const res = await projectsRef.child(uuid).update({
+  const res = await projectsRef.child(id).update({
     ...newData,
   });
   return res;
 };
+
+export const fbSaveNewLayout = async (name, visualizations, layouts) => {
+  const id = uuidv4();
+  const obj = {
+    visualizations,
+    layouts,
+  };
+  let json = JSON.stringify(obj);
+  console.log(json);
+  //json = replaceAllSubstrings(json, ':0,', ':{"empty":"empty"},');
+  console.log(json);
+  const obj2 = JSON.parse(json);
+  // json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
+  const res = await layoutsRef.child(id).set({
+    ...obj2
+  });
+  return res;
+}
 
 export const fbSaveVisualization = (visualizationSpec) => {
   let jsonText = JSON.stringify(visualizationSpec);
@@ -66,8 +93,8 @@ export const fbSaveVisualization = (visualizationSpec) => {
   jsonText = replaceAllSubstrings(jsonText, '"$schema"', '"schema"');
   jsonText = replaceAllSubstrings(jsonText, ':{}', ':{"empty":"empty"}');
   const json = JSON.parse(jsonText);
-  const uuid = uuidv4();
-  return chartsRef.child(uuid).set({
+  const id = uuidv4();
+  return chartsRef.child(id).set({
     ...json,
   });
 };

@@ -15,6 +15,8 @@ import FilterBar from '../FiltersBar';
 import LayoutBar from './LayoutBar';
 import Vizualization from '../Visualization';
 import AddVisualModal from './AddVisualModal';
+import SaveLayoutModal from './SaveLayoutModal';
+import ChangeLayoutModal from './ChangeLayoutModal';
 import {
   changeLayouts,
 } from '../../actions/workspace';
@@ -48,7 +50,7 @@ const mapStateToProps = (state) => {
 export default @connect(mapStateToProps)
 class Workspace extends React.Component {
   static defaultProps = {
-    dispatch: () => {},
+    dispatch: () => { },
     // layouts: {},
     editMode: false,
     editIsResizable: false,
@@ -60,7 +62,7 @@ class Workspace extends React.Component {
     dispatch: PropTypes.func,
     // eslint-disable-next-line react/forbid-prop-types
     openedProject: PropTypes.shape({
-      uuid: PropTypes.string.isRequired,
+      id: PropTypes.string.isRequired,
       meta: OpenedProject.isRequired,
     }).isRequired,
     editMode: PropTypes.bool,
@@ -83,7 +85,7 @@ class Workspace extends React.Component {
     const { layouts } = project;
     // if (layouts === undefined || layouts.length) {
     //   console.log('use local layout');
-    //   layouts = localLayouts(uuid);
+    //   layouts = localLayouts(id);
     //   // project.layouts = layouts;
     // }
     project.layouts = JSON.parse(JSON.stringify(layouts || defaultLayouts));
@@ -197,6 +199,7 @@ class Workspace extends React.Component {
       openedProject,
       editIsDraggable,
       editIsResizable,
+      history,
     } = this.props;
     const {
       name,
@@ -204,13 +207,15 @@ class Workspace extends React.Component {
     } = openedProject.meta;
     // console.log('render');
     return (
-      <GuestLayout>
+      <GuestLayout history={history}>
+        <ChangeLayoutModal />
+        <SaveLayoutModal />
         <AddVisualModal />
         <section className="m-t-lg">
           <h4 className="title is-4">
             Project:
             {' '}
-            { name }
+            {name}
           </h4>
           <LayoutBar
             onSaveToServer={this.onLayoutSaveToServer}
@@ -219,7 +224,7 @@ class Workspace extends React.Component {
             onLoadServer={this.onLoadServer}
             onSaveToLocal={this.onLayoutSaveToLocal}
             onLoadLocal={this.onLoadLocal}
-            // onOpenAddVisual={this.onOpenAddVisual}
+          // onOpenAddVisual={this.onOpenAddVisual}
           />
           <FilterBar filters={filters} onRemove={this.onFilterRemove} />
           <div className="full-container">
@@ -245,7 +250,7 @@ class Workspace extends React.Component {
 
                         <Vizualization
                           id={viz.id}
-                          esindex={project.index}
+                          esindex={project.index_tweets}
                           title={spec.type || 'title'}
                           visSpec={spec}
                           filters={filters}

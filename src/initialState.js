@@ -11,7 +11,7 @@ const AppInitialState = {
     didInvalidate: false,
   },
   workspace: {
-    uuid: 0, // current project specification unique id
+    id: 0, // current project specification unique id
     showAddVisualizationModal: false,
     errorMessage: '',
     editMode: false,
@@ -20,7 +20,7 @@ const AppInitialState = {
     opened: [ 
     // Store loaded projects.
     // For fast reopen, store unsaved changes on multiple projs.
-        uuid: 0, // project specification unique id
+        id: 0, // project specification unique id
         meta: {}, // proj specification
         visualizations: [
           {

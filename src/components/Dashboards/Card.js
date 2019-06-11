@@ -6,6 +6,7 @@ import lerpColor from '../../libs/lerp-colors';
 
 import {
   fetchVisualizations,
+  removeProject,
 } from '../../actions/metaData';
 import {
   openProject,
@@ -17,8 +18,8 @@ const isIncomplete = progress => (progress !== undefined && progress !== 100);
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
 const gotoProject = (dispatch, history, item) => {
-  dispatch(openProject(item.uuid))
-    .then(() => dispatch(setActiveProject(item.uuid)))
+  dispatch(openProject(item.id))
+    .then(() => dispatch(setActiveProject(item.id)))
     .then(() => dispatch(fetchVisualizations()))
     .then(() => {
       history.push({
@@ -26,6 +27,11 @@ const gotoProject = (dispatch, history, item) => {
       });
     });
 };
+
+const dispatchRemoveProject = (dispatch, id) => {
+  console.log('remove ' + id);
+  dispatch(removeProject(id));
+}
 
 const Card = (props) => {
   const {
@@ -37,12 +43,14 @@ const Card = (props) => {
   } = props;
   const {
     name,
+    id,
     description,
     progress,
     doc_count,
     users,
     min_date,
     max_date,
+    error,
   } = item;
   return (
     <div className="card" {...other} style={{ backgroundColor: getColor(progress) }}>
@@ -55,12 +63,13 @@ const Card = (props) => {
         {isIncomplete(progress) ? `progress: ${progress}` : undefined}
         <button
           type="button"
-          // onClick={() => onRemoveFunc(item)}
+          onClick={() => dispatchRemoveProject(dispatch, id)}
         >
         X
         </button>
       </header>
       <div className="card-content">
+        {error}
         {(doc_count) ? (
           <p>
             {`Tweets: ${doc_count}`}

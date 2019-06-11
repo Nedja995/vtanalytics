@@ -21,7 +21,7 @@ const visualizationType = PropTypes.shape({
   // Ignore filters
   ignoreFilters: PropTypes.bool,
   // Meta props
-  uuid: PropTypes.string,
+  id: PropTypes.string,
 });
 
 export { visualizationType };

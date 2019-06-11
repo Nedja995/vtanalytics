@@ -1,20 +1,23 @@
 /* eslint-disable camelcase */
 /* eslint-disable import/prefer-default-export */
 
+const server_url = process.env.SERVER_URL;
+
 export async function startScrapping(name, query, since, until, elasticsearch, esindex) {
   const payload = {
-    name,
-    search: query,
-    since,
-    until,
-    elasticsearch,
-    index_tweets: esindex,
+    Name: name,
+    Search: query,
+    Since: since,
+    Until: until,
+    Elasticsearch: elasticsearch,
+    Index_tweets: esindex,
+    Custom_index_tweets: true,
   };
   console.log('start');
 
-
+  console.log(server_url + '/fetch');
   try {
-    const rawResponse = await fetch('http://localhost:5000/fetch', {
+    const rawResponse = await fetch(server_url + '/fetch', {
       method: 'POST',
       headers: {
         Accept: 'application/json',

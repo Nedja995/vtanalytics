@@ -4,10 +4,10 @@ import Footer from './footer';
 
 export default function (props) {
   // eslint-disable-next-line
-  const { children } = props;
+  const { children, history } = props;
   return (
     <div>
-      <Header />
+      <Header history={history}/>
       {children}
       <br />
       <Footer />

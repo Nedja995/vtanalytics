@@ -6,6 +6,8 @@ import Button from './Button';
 // import { Link } from 'react-router-dom';
 import {
   openAddVisualizationModal,
+  openSaveLayoutModal,
+  openChangeLayoutModal,
   invalidateVisualizationsData,
   enableEditMode,
   enableEditIsDraggable,
@@ -38,7 +40,7 @@ class LayoutBar extends PureComponent {
   };
 
   static defaultProps = {
-    dispatch: () => {},
+    dispatch: () => { },
     editMode: false,
     editIsDraggable: false,
     editIsResizable: false,
@@ -109,8 +111,21 @@ class LayoutBar extends PureComponent {
     dispatch(saveOpenedProjectMeta());
   }
 
+  dispatchOpenChangeLayoutModal = () => {
+    const { dispatch } = this.props;
+    dispatch(openChangeLayoutModal());
+  }
+  // dispatchSaveNewLayout = () => {
+  //   const { dispatch } = this.props;
+  //   dispatch(saveNewLayout());
+  // }
 
-  toggleMenuBar(e) {
+  dispatchOpenSaveLayoutModal = () => {
+    const { dispatch } = this.props;
+    dispatch(openSaveLayoutModal());
+  }
+
+  toggleMenuBar = (e) => {
     const { open } = this.state;
     if (e && e.preventDefault) {
       e.preventDefault();
@@ -120,7 +135,7 @@ class LayoutBar extends PureComponent {
     });
   }
 
-  closeMenuBar() {
+  closeMenuBar = () => {
     this.setState({ open: false });
   }
 
@@ -170,6 +185,14 @@ class LayoutBar extends PureComponent {
                 onPress={this.dispatchInvalidateVisualizationsData}
               />
               <Button
+                label="Change layout"
+                onPress={this.dispatchOpenChangeLayoutModal}
+              />
+              <Button
+                label="Save layout"
+                onPress={this.dispatchOpenSaveLayoutModal}
+              />
+              <Button
                 label="Save project"
                 onPress={this.dispatchSaveOpenedProjectMeta}
               />
@@ -182,7 +205,7 @@ class LayoutBar extends PureComponent {
                     name="chk"
                     checked={editMode}
                     onChange={this.onChangeEditMode}
-                    // onClick={e => this.onChangeEditMode(e)}
+                  // onClick={e => this.onChangeEditMode(e)}
                   />
                   <label htmlFor="chk">Edit Layout</label>
                 </div>

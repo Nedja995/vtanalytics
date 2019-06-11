@@ -83,9 +83,9 @@ class AddVisualModal extends Component {
     dispatch(openAddVisualizationModal());
   }
 
-  onAddVisualization = (uuid) => {
+  onAddVisualization = (id) => {
     const { dispatch } = this.props;
-    dispatch(addVisualization(uuid));
+    dispatch(addVisualization(id));
   }
 
   render() {

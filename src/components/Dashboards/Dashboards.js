@@ -19,6 +19,9 @@ import {
   fetchProjectsStats,
 } from '../../actions/metaData';
 import {
+  fetchLayouts,
+} from '../../actions/layouts';
+import {
   selectProjectsMeta,
   selectIsFetchingMeta,
   selectIsActiveStartProjectModal,
@@ -34,7 +37,6 @@ class Dashboards extends React.Component {
     dispatch: () => { },
     projects: [],
     isActiveStartProjectModal: false,
-    history: undefined,
     isFetching: false,
   };
 
@@ -43,8 +45,6 @@ class Dashboards extends React.Component {
     // eslint-disable-next-line react/forbid-prop-types
     projects: PropTypes.array,
     isActiveStartProjectModal: PropTypes.bool,
-    // eslint-disable-next-line react/forbid-prop-types
-    history: PropTypes.object,
     isFetching: PropTypes.bool,
   };
 
@@ -57,8 +57,9 @@ class Dashboards extends React.Component {
   componentDidMount() {
     const { projects } = this.props;
     if (projects.length === 0) {
-      this.fetchProjects();
+      this.dispatchFetchProjects();
     }
+    this.dispatchFetchLayouts();
   }
 
 
@@ -79,10 +80,15 @@ class Dashboards extends React.Component {
     // this.setState({ isActiveStartProjectModal: false });
   }
 
-  fetchProjects = () => {
+  dispatchFetchProjects = () => {
     const { dispatch } = this.props;
     dispatch(fetchProjects())
       .then(projs => dispatch(fetchProjectsStats(projs)));
+  }
+
+  dispatchFetchLayouts = () => {
+    const { dispatch } = this.props;
+    dispatch(fetchLayouts());
   }
 
   render() {
@@ -94,7 +100,7 @@ class Dashboards extends React.Component {
       isFetching,
     } = this.props;
     return (
-      <GuestLayout>
+      <GuestLayout history={history}>
         <StartProject
           isActive={isActiveStartProjectModal}
           onClose={this.onCloseStartProjectModal}
@@ -105,14 +111,14 @@ class Dashboards extends React.Component {
             <div className="columns">
               {isFetching && <LoadingSpinner />}
               <h4 className="title is-4 column has-text-centered has-max-width-150">
-              Projects
+                Projects
               </h4>
               <button
                 type="button"
                 className="button has-text-centered is-primary"
-                onClick={this.fetchProjects}
+                onClick={this.dispatchFetchProjects}
               >
-              Refresh
+                Refresh
               </button>
               <div className="has-max-width-150" />
               <button
@@ -136,7 +142,7 @@ class Dashboards extends React.Component {
                     item={value}
                     history={history}
                     dispatch={dispatch}
-                    // onRemoveFunc={this.onRemoveProject}
+                  // onRemoveFunc={this.onRemoveProject}
                   />
                 ))}
             </Grid>

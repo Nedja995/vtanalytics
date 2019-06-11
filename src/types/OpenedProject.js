@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 
 const OpenedProject = PropTypes.shape({
-  uuid: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   description: PropTypes.string,
-  index: PropTypes.string.isRequired,
+  index_tweets: PropTypes.string.isRequired,
   visualizations: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number.isRequired,

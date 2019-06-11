@@ -7,9 +7,14 @@ import {
   OPEN_PROJECT,
   OPEN_ADD_VISUALIZATION_MODAL,
   CLOSE_ADD_VISUALIZATION_MODAL,
+  OPEN_CHANGE_LAYOUT_MODAL,
+  CLOSE_CHANGE_LAYOUT_MODAL,
+  OPEN_SAVE_LAYOUT_MODAL,
+  CLOSE_SAVE_LAYOUT_MODAL,
   CHANGE_LAYOUTS,
   FETCH_VISUALIZATION_DATA,
   INVALIDATE_VISUALIZATIONS_DATA,
+  SET_LAYOUT,
   //
   ENABLE_WORKSPACE_EDIT_MODE,
   DISABLE_WORKSPACE_EDIT_MODE,
@@ -23,21 +28,26 @@ import {
 } from '../libs/elasticsearch';
 import {
   selectProjectMeta,
+  selectOpenedProject,
+  selectLayoutById,
 } from '../selectors';
 
-export const openProject = uuid => async (dispatch, getState) => {
+const emptyObject = {};
+const emptyArray = [];
+
+export const openProject = id => async (dispatch, getState) => {
   const state = getState();
-  const project = selectProjectMeta(state, uuid);
+  const project = selectProjectMeta(state, id);
   dispatch({
     type: OPEN_PROJECT,
-    uuid,
+    id,
     project: project ? { ...project } : undefined,
   });
 };
 
-export const setActiveProject = uuid => async dispatch => dispatch({
+export const setActiveProject = id => async dispatch => dispatch({
   type: SET_ACTIVE_PROJECT,
-  uuid,
+  id,
 });
 
 export const openAddVisualizationModal = () => ({
@@ -48,25 +58,41 @@ export const closeAddVisualizationModal = () => ({
   type: CLOSE_ADD_VISUALIZATION_MODAL,
 });
 
-export const addVisualizations = uuids => async dispatch => dispatch({
-  type: ADD_VISUALIZATIONS,
-  uuids,
+export const openChangeLayoutModal = () => ({
+  type: OPEN_CHANGE_LAYOUT_MODAL,
 });
 
-export const addVisualization = uuid => async dispatch => dispatch({
+export const closeChangeLayoutModal = () => ({
+  type: CLOSE_CHANGE_LAYOUT_MODAL,
+});
+
+export const openSaveLayoutModal = () => ({
+  type: OPEN_SAVE_LAYOUT_MODAL,
+});
+
+export const closeSaveLayoutModal = () => ({
+  type: CLOSE_SAVE_LAYOUT_MODAL,
+});
+
+export const addVisualizations = ids => async dispatch => dispatch({
+  type: ADD_VISUALIZATIONS,
+  ids,
+});
+
+export const addVisualization = id => async dispatch => dispatch({
   type: ADD_VISUALIZATION,
-  uuid,
+  id,
 });
 
 export const invalidateVisualizationsData = () => ({
   type: INVALIDATE_VISUALIZATIONS_DATA,
 });
 
-// export const addVisualization = uuid => async (dispatch, getState) => {
+// export const addVisualization = id => async (dispatch, getState) => {
 //   const { projects } = getState().metaData;
 //   dispatch({
 //     type: ADD_VISUALIZATION,
-//     uuid,
+//     id,
 //   });
 // };
 export const changeLayouts = layouts => ({
@@ -74,6 +100,19 @@ export const changeLayouts = layouts => ({
   layouts,
 });
 
+export const setLayout = id => async (dispatch, getState) => {
+  const state = getState();
+  console.log(id);
+  const project = selectOpenedProject(state);
+  const layout = selectLayoutById(state, id);
+  dispatch({
+    type: SET_LAYOUT,
+    id,
+    layouts: layout.layouts || emptyObject,
+    visualizations: layout.visualizations || emptyArray,
+    name: layout.name,
+  });
+};
 
 export const fetchVisualizationData = createActionThunk(
   FETCH_VISUALIZATION_DATA,
@@ -104,12 +143,12 @@ export const disableEditIsDraggable = () => ({
   type: DISABLE_WORKSPACE_EDIT_DRAGGABLE,
 });
 
-// export const refreshVisualizationsData = uuid => async (dispatch, getState) => {
+// export const refreshVisualizationsData = id => async (dispatch, getState) => {
 //   const { projects } = getState().metaData;
-//   const project = projects.find(i => i.uuid === uuid);
+//   const project = projects.find(i => i.id === id);
 //   dispatch({
 //     type: REFRESH_VISUALIZATIONS_DATA,
-//     uuid,
+//     id,
 //     project: project ? Object.assign({}, project) : undefined,
 //   });
 // };

@@ -3,7 +3,7 @@
 /* eslint-disable quote-props */
 const TemplateVisualization = {
   "name": "Most Involved Profiles",
-  "uuid": "0",
+  "id": "0",
   "description": "Show most active profiles by tweets count",
   "type": "BarChartUsers",
   "filterName": "username",

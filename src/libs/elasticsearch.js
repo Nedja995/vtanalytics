@@ -4,17 +4,20 @@ import esclient from './esclient';
 
 export const esFetchProjectStats = async (projects) => {
   // console.log('fetchProjectsStats');
-  // console.log(projects);
+  //console.log(projects);
   // eslint-disable-next-line no-restricted-syntax
-  for (const key in projects) {
-    if (key in projects) {
-      const esindex = projects[key].index;
-      const stats = await getProjectStats(esindex);
-      projects[key].doc_count = stats.docs;
-      projects[key].users = stats.users;
-      projects[key].min_date = stats.min_date;
-      projects[key].max_date = stats.max_date;
+  for (const i in projects) {
+    const esindex = projects[i].index_tweets;
+    //console.log(esindex);
+    const stats = await getProjectStats(esindex);
+    if('error' in stats){
+      projects[i].error = stats.error;
+      continue;
     }
+    projects[i].doc_count = stats.docs;
+    projects[i].users = stats.users;
+    projects[i].min_date = stats.min_date;
+    projects[i].max_date = stats.max_date;
   }
   return projects;
 };
@@ -36,24 +39,32 @@ export const getProjectStats = async (index) => {
       max_date: { max: { field: 'date', format: 'yyyy-MM-dd' } },
     },
   };
-  const resp = await esclient.search({
-    index,
-    body: query,
-  });
-  // console.log('resp');
-  // console.log(resp);
-  // const { total } = resp.hits;
-  const { aggregations } = resp;
-  const { value } = aggregations.users;
-  const tweetsTotal = aggregations.tweets.value;
-  const min_date = aggregations.min_date.value_as_string;
-  const max_date = aggregations.max_date.value_as_string;
-  return {
-    docs: tweetsTotal,
-    users: value,
-    min_date,
-    max_date,
-  };
+  try{
+    const resp = await esclient.search({
+      index,
+      body: query,
+    });
+      // console.log('resp');
+    // console.log(resp);
+    // const { total } = resp.hits;
+    const { aggregations } = resp;
+    const { value } = aggregations.users;
+    const tweetsTotal = aggregations.tweets.value;
+    const min_date = aggregations.min_date.value_as_string;
+    const max_date = aggregations.max_date.value_as_string;
+    return {
+      docs: tweetsTotal,
+      users: value,
+      min_date,
+      max_date,
+    };          
+  } catch(err) {
+    console.log(err);
+    return {
+      error: "No index"
+    }
+  }
+
 };
 
 export const esFetchVisualizationData = async (index, visSpec) => {

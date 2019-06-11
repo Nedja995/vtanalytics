@@ -32,7 +32,7 @@ const Button = (props) => {
         <button
           type="button"
           className="navbar-item button is-primary"
-          onClick={() => onClick(vis.uuid)}
+          onClick={() => onClick(vis.id)}
         >
               Add
         </button>

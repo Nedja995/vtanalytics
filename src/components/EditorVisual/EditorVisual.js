@@ -40,7 +40,7 @@ class EditorVisual extends Component {
   };
 
   static defaultProps = {
-    dispatch: () => {},
+    dispatch: () => { },
     isActiveSaveModal: false,
     json: TemplateVisualization,
   }
@@ -107,19 +107,21 @@ class EditorVisual extends Component {
     const {
       json,
       isActiveSaveModal,
+      history,
     } = this.props;
     // console.log(json);
 
     return (
-      <GuestLayout>
+      <GuestLayout history={history}>
+        <EditorBar
+          onSave={this.onOpenSaveModal}
+        />
         <SaveConfirmDialog
           isActive={isActiveSaveModal}
           onClose={this.onCloseSaveModal}
           onConfirm={this.onConfirmSave}
         />
-        <EditorBar
-          onSave={this.onOpenSaveModal}
-        />
+
         <div
           className="columns"
         >
@@ -130,13 +132,13 @@ class EditorVisual extends Component {
           />
           <div className="column" style={maxHeightStyle}>
             {json && (
-            <Visualization
-              editorMode
-              id={1000}
-              esindex="tweets_1od5"
-              title={json.type || 'title'}
-              visSpec={json}
-            />
+              <Visualization
+                editorMode
+                id={1000}
+                esindex="tweets_1od5"
+                title={json.type || 'title'}
+                visSpec={json}
+              />
             )}
             {/*
               <Visualization

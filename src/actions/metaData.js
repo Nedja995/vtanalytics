@@ -8,6 +8,9 @@ import {
   SAVE_PROJECT_META_SUCCEEDED,
   SAVE_VISUALIZATION_STARTED,
   SAVE_VISUALIZATION_SUCCEEDED,
+  REMOVE_PROJECT,
+  SAVE_NEW_LAYOUT,
+  SAVE_NEW_LAYOUT_SUCCEEDED,
 } from '../constants/action-types';
 
 import {
@@ -15,10 +18,12 @@ import {
   fbFetchCharts,
   fbUpdateProject,
   fbSaveVisualization,
+  fbSaveNewLayout,
 } from '../libs/firebase';
 import {
   esFetchProjectStats,
 } from '../libs/elasticsearch';
+import { dbRemoveProject } from '../libs/server-client';
 // import { loadLocalVisualizationsSpec } from '../libs/loadLocalVisualizationsSpec';
 import { selectOpenedProject } from '../selectors';
 
@@ -59,6 +64,21 @@ export const saveOpenedProjectMeta = () => async (dispatch, getState) => {
   });
 };
 
+export const saveNewLayout = (name) => async (dispatch, getState) => {
+  dispatch({
+    type: SAVE_NEW_LAYOUT,
+  });
+  const state = getState();
+  const openedProject = selectOpenedProject(state);
+  const res = await fbSaveNewLayout(
+    name,
+    openedProject.meta.visualizations || [],
+    openedProject.meta.layouts || {});
+  dispatch({
+    type: SAVE_NEW_LAYOUT_SUCCEEDED,
+  });
+};
+
 export const saveVisualization = visualizationSpec => async (dispatch) => {
   dispatch({
     type: SAVE_VISUALIZATION_STARTED,
@@ -69,3 +89,9 @@ export const saveVisualization = visualizationSpec => async (dispatch) => {
     visualization: visualizationSpec,
   });
 };
+
+
+export const removeProject = createActionThunk(
+  REMOVE_PROJECT,
+  id => dbRemoveProject(id),
+);
