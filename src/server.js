@@ -2,7 +2,7 @@ import React from 'react';
 import ReduxServer from '@pawjs/redux/server';
 import thunkMiddleware from 'redux-thunk';
 import ReactPWAIcon from './resources/img/react-pwa.png';
-import * as AppReducers from './reducers';
+import * as AppReducers from './redux/reducers';
 
 export default class Server {
   constructor({ addPlugin }) {

@@ -10,18 +10,18 @@ import {
   openSaveLayoutModal,
   closeSaveLayoutModal,
   // save
-} from '../../actions/workspace';
+} from '../../redux/actions/ui-workspace';
 import {
   saveNewLayout,
-} from '../../actions/metaData';
+} from '../../redux/actions/layouts';
 import {
-  selectIsActiveSaveLayoutModal,
-} from '../../selectors';
+  selectShowSaveLayoutModal,
+} from '../../redux/reducers/ui-workspace';
 
 const emptyFunction = () => { };
 
 export default @connect(state => ({
-  isActive: selectIsActiveSaveLayoutModal(state)
+  isActive: selectShowSaveLayoutModal(state),
 }))
 class SaveLayoutModal extends Component {
   static defaultProps = {
@@ -60,6 +60,7 @@ class SaveLayoutModal extends Component {
     const { dispatch } = this.props;
     dispatch(saveNewLayout(name));
   }
+
   render() {
     const {
       isActive,
@@ -121,7 +122,7 @@ class SaveLayoutModal extends Component {
           aria-label="close"
           onClick={this.onClose}
         />
-      </div >
+      </div>
     );
   }
 }

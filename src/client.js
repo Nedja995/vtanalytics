@@ -11,7 +11,7 @@ import '../node_modules/react-resizable/css/styles.css';
 
 import ReduxClient from '@pawjs/redux/client';
 import thunkMiddleware from 'redux-thunk';
-import * as AppReducers from './reducers';
+import * as AppReducers from './redux/reducers';
 
 export default class Client {
   advertiseTimeout = 0;

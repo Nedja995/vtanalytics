@@ -10,19 +10,33 @@ import { Handler } from 'vega-tooltip';
 
 import _ from 'lodash';
 import styles from './styles.css';
-import getFiltersQuery from './filters';
+// import getFiltersQuery from './filters';
 import LoadingSpinner from '../LoadingSpinner';
 
 import {
   fetchVisualizationData,
-} from '../../actions/workspace';
+} from '../../redux/actions/ui-visualizations';
 import {
-  fetchEditorVisualizationData,
-} from '../../actions/editorVisual';
+  // selectUiVisualizationsByIds,
+  selectUiVisualizationDidInvalidate,
+  selectUiVisualizationIsFetching,
+  selectUiVisualizationVisualizationId,
+  selectUiVisualizationWorkspacesId,
+  selectUiVisualizationData,
+} from '../../redux/reducers/ui-visualizations';
 import {
-  selectVisualizationEditor,
-  selectOpenedProjectVisualization,
-} from '../../selectors';
+  selectVisualizationById,
+} from '../../redux/reducers/visualizations';
+import {
+  selectWorkspaceESIndex,
+} from '../../redux/reducers/workspaces';
+// import {
+//   fetchEditorVisualizationData,
+// } from '../../actions/editorVisual';
+// import {
+//   selectVisualizationEditor,
+//   selectOpenedProjectVisualization,
+// } from '../../selectors';
 
 const tooltipOptions = {
   theme: 'custom',
@@ -34,49 +48,49 @@ const mapStateToProps = (state, ownProps) => {
   // console.log(ownProps);
   const {
     id,
-    visSpec,
-    editorMode,
+    // visualization,
+    // editorMode,
   } = ownProps;
-  if (editorMode) {
-    // EDITOR MODE PROPS
-    const visualizationEditor = selectVisualizationEditor(state);
-    const {
-      invalidateData,
-      data,
-      isLoading,
-    } = visualizationEditor;
-    return ({
-      id,
-      isLoading,
-      data,
-      visSpec,
-      invalidateData,
-    });
-  }
-  const visualization = selectOpenedProjectVisualization(state, id);
-  const {
-    invalidateData,
-    isLoading,
-  } = visualization;
+  const visId = selectUiVisualizationVisualizationId(state, id);
+  const workspaceId = selectUiVisualizationWorkspacesId(state, id);
+  console.log(workspaceId);
+  // if (editorMode) {
+  //   // EDITOR MODE PROPS
+  //   const visualizationEditor = selectVisualizationEditor(state);
+  //   const {
+  //     didInvalidate,
+  //     data,
+  //     isFetching,
+  //   } = visualizationEditor;
+  //   return ({
+  //     id,
+  //     isFetching,
+  //     data,
+  //     visualization,
+  //     didInvalidate,
+  //   });
+  // }
+  // const visualizations = selectUiVisualizationsByIds(state, id);
   return ({
     id,
-    isLoading,
-    data: (visualization && visualization.data) || [],
-    visSpec,
-    invalidateData,
+    isFetching: selectUiVisualizationIsFetching(state, id),
+    data: selectUiVisualizationData(state, id),
+    visualization: selectVisualizationById(state, visId),
+    didInvalidate: selectUiVisualizationDidInvalidate(state, id),
+    esIndex: selectWorkspaceESIndex(state, workspaceId),
   });
 };
 export default @connect(mapStateToProps)
 class Visualization extends Component {
   static propTypes = {
-    title: PropTypes.string.isRequired,
-    isLoading: PropTypes.bool,
+    title: PropTypes.string,
+    isFetching: PropTypes.bool,
     editorMode: PropTypes.bool,
-    id: PropTypes.number.isRequired,
-    invalidateData: PropTypes.bool,
-    esindex: PropTypes.string.isRequired,
+    id: PropTypes.string.isRequired,
+    didInvalidate: PropTypes.bool,
+    esIndex: PropTypes.string.isRequired,
     // eslint-disable-next-line react/forbid-prop-types
-    visSpec: PropTypes.object.isRequired,
+    visualization: PropTypes.object.isRequired,
     // eslint-disable-next-line react/require-default-props
     dispatch: PropTypes.func,
     // eslint-disable-next-line react/forbid-prop-types
@@ -96,7 +110,8 @@ class Visualization extends Component {
       width: 600,
       height: 600,
       dispatch: () => {},
-      invalidateData: true,
+      title: '',
+      didInvalidate: false,
       editorMode: false,
       // uuid: '',
       // filters: [],
@@ -104,12 +119,13 @@ class Visualization extends Component {
       addFilter: ({ name, value }) => {},
       paddingVertical: 0,
       paddingHorizontal: 5,
-      isLoading: false,
+      isFetching: false,
       data: [],
     }
 
     constructor(props) {
       super(props);
+      console.log(props);
       this.state = {
         width: props.width,
         height: props.height,
@@ -121,10 +137,10 @@ class Visualization extends Component {
       // const {
       //   dispatch,
       //   id,
-      //   esindex,
-      //   visSpec,
+      //   esIndex,
+      //   visualization,
       // } = this.props;
-      // dispatch(fetchVisualizationData(id, esindex, visSpec));
+      // dispatch(fetchVisualizationData(id, esIndex, visualization));
       // this.fetchDataEs().then((res) => {
       //   this.setState({ data: res });
       // });
@@ -137,25 +153,26 @@ class Visualization extends Component {
       } = this.state;
       const {
         data,
-        isLoading,
+        isFetching,
         editorMode,
       } = this.props;
       const {
         // For data fetching
-        esindex,
-        visSpec,
+        esIndex,
+        visualization,
         dispatch,
         id,
-        invalidateData,
+        didInvalidate,
       } = nextProps;
-      if (invalidateData) {
+      if (didInvalidate) {
         if (editorMode) {
           dispatch(
-            fetchEditorVisualizationData(esindex, visSpec),
+            fetchEditorVisualizationData(esIndex, visualization),
           );
         } else {
+          console.log(`CALL FETCH VISUALIZATION DATA ${id}`);
           dispatch(
-            fetchVisualizationData(id, esindex, visSpec),
+            fetchVisualizationData(id),
           );
         }
       }
@@ -163,7 +180,7 @@ class Visualization extends Component {
         width !== nextState.width
         || height !== nextState.height
         || !_.isEqual(data, nextProps.data)
-        || isLoading !== nextProps.isLoading
+        || isFetching !== nextProps.isFetching
         || editorMode !== nextProps.editorMode
       ) {
         return true;
@@ -173,28 +190,28 @@ class Visualization extends Component {
 
     // componentDidUpdate() {
     //   const {
-    //   //   visSpec,
-    //     invalidateData,
+    //   //   visualization,
+    //     didInvalidate,
     //     dispatch,
     //     id,
-    //     esindex,
-    //     visSpec,
+    //     esIndex,
+    //     visualization,
     //     editorMode,
     //   } = this.props;
-    //   // if (invalidateData) {
+    //   // if (didInvalidate) {
     //   //   if (editorMode) {
     //   //     dispatch(
-    //   //       fetchEditorVisualizationData(esindex, visSpec),
+    //   //       fetchEditorVisualizationData(esIndex, visualization),
     //   //     );
     //   //   } else {
     //   //     dispatch(
-    //   //       fetchVisualizationData(id, esindex, visSpec),
+    //   //       fetchVisualizationData(id, esIndex, visualization),
     //   //     );
     //   //   }
     //   // }
     //   // if (// elasticsearch !== prevProps.elasticsearch
     //   //   !_.isEqual(filters, prevProps.filters)
-    //   //  || !_.isEqual(visSpec, prevProps.visSpec)
+    //   //  || !_.isEqual(visualization, prevProps.visualization)
     //   // ) {
     //   //   // this.fetchDataEs().then(res => this.setState({ data: res }));
     //   // }
@@ -214,31 +231,31 @@ class Visualization extends Component {
     //     index,
     //     filters,
     //   } = this.props;
-    //   let { visSpec } = this.props;
-    //   const esQueryBody = Object.assign({}, visSpec.esQueryBody);
-    //   if (visSpec.prepaireBody) {
-    //     visSpec = visSpec.prepaireBody(visSpec);
+    //   let { visualization } = this.props;
+    //   const esQueryBody = Object.assign({}, visualization.esQueryBody);
+    //   if (visualization.prepaireBody) {
+    //     visualization = visualization.prepaireBody(visualization);
     //   }
     //   const query = {
     //     index,
     //     body: esQueryBody,
     //   };
     //   let filtered = query;
-    //   if (!visSpec.ignoreFilters) {
+    //   if (!visualization.ignoreFilters) {
     //     filtered = getFiltersQuery(filtered, filters);
     //   }
     //   const resp = await elasticsearch.search(filtered);
-    //   const data = _.get(resp, visSpec.responseDataPath, []);
+    //   const data = _.get(resp, visualization.responseDataPath, []);
     //   return data;
     // }
 
     onSignalClick = (...args) => {
-      const { visSpec } = this.props;
-      if (!isNullOrEmpty(visSpec.filterName)) {
+      const { visualization } = this.props;
+      if (!isNullOrEmpty(visualization.filterName)) {
         if ('key' in args[1]) {
           // HANDLE USUAL CLICK EVENTS
           const { addFilter } = this.props;
-          addFilter({ name: visSpec.filterName, value: args[1].key });
+          addFilter({ name: visualization.filterName, value: args[1].key });
         } else if ('yearmonthdate_key_as_string' in args[1]) {
           // HANDLE DATETIME RANGE EVENT
           const from = args[1].yearmonthdate_key_as_string[0];
@@ -254,23 +271,23 @@ class Visualization extends Component {
 
     onMouseUp = () => {
       const {
-        visSpec,
+        visualization,
         addFilter,
       } = this.props;
-      if (visSpec.type !== 'DatetimeChart') {
+      if (visualization.type !== 'DatetimeChart') {
         return;
       }
       const { from } = this;
       const { to } = this;
-      addFilter({ name: visSpec.filterName, value: [from, to] });
+      addFilter({ name: visualization.filterName, value: [from, to] });
     }
 
     render() {
       const {
-        visSpec,
+        visualization,
         title,
         data,
-        isLoading,
+        isFetching,
       } = this.props;
       const {
         paddingVertical,
@@ -281,13 +298,13 @@ class Visualization extends Component {
         height,
       } = this.state;
 
-      const isVegaLite = visSpec.isVegaLite || false;
+      const isVegaLite = visualization.isVegaLite || false;
       // // Add high level spec props
-      // if (visSpec.paddingHorizontal) {
-      //   paddingHorizontal += visSpec.paddingHorizontal;
+      // if (visualization.paddingHorizontal) {
+      //   paddingHorizontal += visualization.paddingHorizontal;
       // }
-      // if (visSpec.paddingVertical) {
-      //   paddingVertical += visSpec.paddingVertical;
+      // if (visualization.paddingVertical) {
+      //   paddingVertical += visualization.paddingVertical;
       // }
       // console.log('render');
       return (
@@ -296,13 +313,13 @@ class Visualization extends Component {
           className={`${styles.root}`}
           onMouseUp={this.onMouseUp}
         >
-          {isLoading && (<LoadingSpinner />)}
+          {isFetching && (<LoadingSpinner />)}
 
           <div className={`${styles.title}`}>{title}</div>
           {data && (isVegaLite
             ? (
               <VegaLite
-                spec={visSpec.vegaSpec}
+                spec={visualization.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
                 data={{ values: data }}
@@ -311,7 +328,7 @@ class Visualization extends Component {
             )
             : (
               <Vega
-                spec={visSpec.vegaSpec}
+                spec={visualization.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
                 data={{ table: data }}

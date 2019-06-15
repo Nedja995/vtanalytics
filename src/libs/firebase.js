@@ -3,7 +3,7 @@ import app from 'firebase/app';
 import 'firebase/database';
 import 'firebase/auth';
 import uuidv4 from 'uuid/v4';
-import { dictToArray, replaceAllSubstrings } from './utils';
+import { replaceAllSubstrings } from './utils';
 
 const config = {
   apiKey: process.env.FIREBASE_API_KEY,
@@ -23,8 +23,8 @@ const layoutsRef = databaseRef.child('Layouts');
 export const fbFetchProjects = async () => {
   const resp = await projectsRef.once('value');
   const val = resp.val();
-  const projects = dictToArray(val);
-  return projects;
+  // const projects = dictToArray(val);
+  return val;
 };
 
 export const fbFetchLayouts = async () => {
@@ -47,7 +47,7 @@ export const fbFetchCharts = async () => {
   json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
   const keys = Object.keys(val);
   const charts = keys.map(v => Object.assign({}, val[v], { id: v }));
-  return charts;
+  return val;
 };
 
 export const fbUpdateProject = async (project) => {
@@ -70,6 +70,7 @@ export const fbUpdateProject = async (project) => {
 export const fbSaveNewLayout = async (name, visualizations, layouts) => {
   const id = uuidv4();
   const obj = {
+    name,
     visualizations,
     layouts,
   };

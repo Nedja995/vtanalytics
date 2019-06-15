@@ -6,21 +6,27 @@ import lerpColor from '../../libs/lerp-colors';
 
 import {
   fetchVisualizations,
-  removeProject,
-} from '../../actions/metaData';
+} from '../../redux/actions/visualizations';
 import {
-  openProject,
-  setActiveProject,
-} from '../../actions/workspace';
+  removeProject,
+} from '../../redux/actions/projects';
+import {
+  setActiveWorkspace,
+} from '../../redux/actions/ui-workspace';
+import {
+  openWorkspace,
+} from '../../redux/actions/workspaces';
+import { fetchLayouts } from '../../redux/actions/layouts';
 
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
 const gotoProject = (dispatch, history, item) => {
-  dispatch(openProject(item.id))
-    .then(() => dispatch(setActiveProject(item.id)))
+  dispatch(openWorkspace(item.id))
+    .then(() => dispatch(setActiveWorkspace(item.id)))
     .then(() => dispatch(fetchVisualizations()))
+    .then(() => dispatch(fetchLayouts()))
     .then(() => {
       history.push({
         pathname: '/project',
@@ -29,7 +35,7 @@ const gotoProject = (dispatch, history, item) => {
 };
 
 const dispatchRemoveProject = (dispatch, id) => {
-  console.log('remove ' + id);
+  console.log(`remove ${id}`);
   dispatch(removeProject(id));
 }
 

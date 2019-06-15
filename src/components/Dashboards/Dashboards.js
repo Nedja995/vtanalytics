@@ -12,24 +12,30 @@ import LoadingSpinner from '../LoadingSpinner';
 import {
   openNewProjectModal,
   closeNewProjectModal,
-} from '../../actions/dashboards';
+} from '../../redux/actions/ui-projects';
 
+import {
+  fetchLayouts,
+} from '../../redux/actions/layouts';
+import {
+  // selectProjectsList,
+  // selectProjectsIsFetching,
+  // selectProjectsMeta,
+  // selectIsFetchingMeta,
+  selectIsActiveStartProjectModal,
+} from '../../redux/reducers/ui-projects';
 import {
   fetchProjects,
   fetchProjectsStats,
-} from '../../actions/metaData';
+} from '../../redux/actions/projects';
 import {
-  fetchLayouts,
-} from '../../actions/layouts';
-import {
-  selectProjectsMeta,
-  selectIsFetchingMeta,
-  selectIsActiveStartProjectModal,
-} from '../../selectors';
+  selectProjectsList,
+  selectProjectsIsFetching,
+} from '../../redux/reducers/projects';
 
 export default @connect(state => ({
-  projects: selectProjectsMeta(state),
-  isFetching: selectIsFetchingMeta(state),
+  projects: selectProjectsList(state),
+  isFetching: selectProjectsIsFetching(state),
   isActiveStartProjectModal: selectIsActiveStartProjectModal(state),
 }))
 class Dashboards extends React.Component {

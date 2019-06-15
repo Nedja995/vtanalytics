@@ -7,21 +7,20 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import _ from 'lodash';
 import {
-  openSaveLayoutModal,
-  closeSaveLayoutModal,
-  setLayout,
+  openChangeLayoutModal,
+  closeChangeLayoutModal,
   // save
-} from '../../actions/workspace';
+} from '../../redux/actions/ui-workspace';
 import {
-  saveNewLayout,
-} from '../../actions/metaData';
+  selectShowChangeLayoutModal,
+} from '../../redux/reducers/ui-workspace';
 import {
-  fetchLayouts,
-} from '../../actions/layouts';
+  setPredefinedLayouts,
+} from '../../redux/actions/workspaces';
 import {
-  selectIsActiveChangeLayoutModal,
   selectLayoutsList,
-} from '../../selectors';
+} from '../../redux/reducers/layouts';
+
 
 const emptyFunction = () => { };
 
@@ -50,9 +49,9 @@ Button.defaultProps = {
 Button.propTypes = {
 
 };
-export default @connect(state => {
+export default @connect((state) => {
   const props = {
-    isActive: selectIsActiveChangeLayoutModal(state),
+    isActive: selectShowChangeLayoutModal(state),
     layouts: selectLayoutsList(state),
   };
   console.log(props);
@@ -82,24 +81,25 @@ class ChangeLayoutModal extends Component {
 
   onClose = () => {
     const { dispatch } = this.props;
-    dispatch(closeSaveLayoutModal());
+    dispatch(closeChangeLayoutModal());
   }
 
   onOpen = () => {
     const { dispatch } = this.props;
-    dispatch(openSaveLayoutModal());
+    dispatch(openChangeLayoutModal());
   }
 
   dispatchSetLayout = (id) => {
-    const { dispatch } = this.props;
+    const { dispatch, layouts } = this.props;
+    
     console.log(id);
-    dispatch(setLayout(id));
+    dispatch(setPredefinedLayouts(id));
   }
 
   render() {
     const {
       isActive,
-      layouts
+      layouts,
     } = this.props;
     const {
       error,
@@ -134,7 +134,7 @@ class ChangeLayoutModal extends Component {
           aria-label="close"
           onClick={this.onClose}
         />
-      </div >
+      </div>
     );
   }
 }

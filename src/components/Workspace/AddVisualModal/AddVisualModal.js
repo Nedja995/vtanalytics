@@ -11,22 +11,29 @@ import MakeVizButton from './MakeVizButton';
 // import { withFirebase } from '../Firebase';
 // import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
 
+// import {
+//   addVisualization,
+// } from '../../../actions/workspace';
 import {
-  addVisualization,
   openAddVisualizationModal,
   closeAddVisualizationModal,
-} from '../../../actions/workspace';
+} from '../../../redux/actions/ui-workspace';
 
 import {
-  selectIsActiveAddVisualizationModal,
-  selectVisualizationsMeta,
-} from '../../../selectors';
+  showAddVisualizationModal,
+} from '../../../redux/reducers/ui-workspace';
+import {
+  selectVisualizationsList,
+} from '../../../redux/reducers/visualizations';
+import {
+  addUiVisualization,
+} from '../../../redux/actions/ui-visualizations';
 
 const emptyFunction = () => {};
 
 export default @connect(state => ({
-  isActive: selectIsActiveAddVisualizationModal(state),
-  visualizations: selectVisualizationsMeta(state),
+  isActive: showAddVisualizationModal(state),
+  visualizations: selectVisualizationsList(state),
 }))
 class AddVisualModal extends Component {
   static defaultProps = {
@@ -85,7 +92,7 @@ class AddVisualModal extends Component {
 
   onAddVisualization = (id) => {
     const { dispatch } = this.props;
-    dispatch(addVisualization(id));
+    dispatch(addUiVisualization(id));
   }
 
   render() {

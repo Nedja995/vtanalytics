@@ -1,0 +1,160 @@
+/* eslint-disable import/prefer-default-export */
+import { createSelector } from 'reselect';
+import createCachedSelector from 're-reselect';
+// import _ from 'lodash';
+
+export const INVALIDATE_PROJECTS = 'INVALIDATE_PROJECTS';
+export const FETCH_PROJECTS = 'FETCH_PROJECTS'; // async
+export const FETCH_PROJECTS_STARTED = 'FETCH_PROJECTS_STARTED';
+export const FETCH_PROJECTS_SUCCEEDED = 'FETCH_PROJECTS_SUCCEEDED';
+
+export const FETCH_PROJECTS_STATS = 'FETCH_PROJECTS_STATS';// async
+export const FETCH_PROJECTS_STATS_STARTED = 'FETCH_PROJECTS_STATS_STARTED';// async
+export const FETCH_PROJECTS_STATS_SUCCEEDED = 'FETCH_PROJECTS_STATS_SUCCEEDED';
+
+export const REMOVE_PROJECT = 'REMOVE_PROJECT';
+export const REMOVE_PROJECT_SUCCEEDED = 'REMOVE_PROJECT_SUCCEEDED';
+
+// export const EDIT_PROJECT = 'EDIT_PROJECT';
+
+// const emptyArray = [];
+const emptyObject = {};
+
+const initialState = {
+  byId: emptyObject,
+  isFetching: false,
+  isFetchingStats: false,
+  didInvalidate: false,
+};
+
+const initialById = {};
+
+const initialProject = {
+  id: '',
+  name: 'n1infosa',
+  elasticsearch: '',
+  index_tweets: '',
+};
+
+const project = (state = initialProject, action) => {
+  switch (action.type) {
+    // case EDIT_PROJECT:
+    //   return {
+    //     ...state,
+    //     ...action.payload,
+    //   };
+    default:
+      return state;
+  }
+};
+
+const byId = (state = initialById, action) => {
+  switch (action.type) {
+    case FETCH_PROJECTS_SUCCEEDED:
+      return {
+        // ...state,
+        ...action.payload,
+      };
+    case FETCH_PROJECTS_STATS_SUCCEEDED:
+      // eslint-disable-next-line array-callback-return
+      return Object.keys(state).reduce((nextState, id) => {
+        // eslint-disable-next-line no-param-reassign
+        nextState[id] = {
+          ...state[id],
+          ...action.payload[id],
+        };
+      }, {});
+    // case EDIT_PROJECT:
+    //   return project(state[action.id], action);
+    default:
+      return state;
+  }
+};
+/*
+ * REDUCER
+ */
+export const reducer = (state = initialState, action) => {
+  // console.log(action);
+  switch (action.type) {
+    case INVALIDATE_PROJECTS:
+      return {
+        ...state,
+        didInvalidate: true,
+      };
+    case FETCH_PROJECTS_STARTED:
+      return {
+        ...state,
+        isFetching: true,
+        didInvalidate: false,
+      };
+    case FETCH_PROJECTS_SUCCEEDED:
+      return {
+        ...state,
+        isFetching: false,
+        byId: byId(state.byId, action),
+      };
+    case FETCH_PROJECTS_STATS_STARTED:
+      return {
+        ...state,
+        isFetchingStats: true,
+        didInvalidate: false,
+      };
+    case FETCH_PROJECTS_STATS_SUCCEEDED:
+      return {
+        ...state,
+        isFetchingStats: false,
+        byId: byId(state.byId, action.payload),
+      };
+    default:
+      return state;
+  }
+};
+
+
+/*
+ * SElECTORS
+ */
+export const selectProjects = state => state.projects;
+export const selectProjectsList = createSelector(
+  [selectProjects],
+  projects => Object.keys(projects.byId).map(k => ({ ...projects.byId[k], id: k })),
+);
+
+export const selectProjectById = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => ({ ...projects.byId[id], id }),
+)(
+  (state, id) => id,
+);
+
+export const selectProjectName = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].name,
+)(
+  (state, id) => id,
+);
+export const selectProjectElasticsearch = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].elasticsearch,
+)(
+  (state, id) => id,
+);
+export const selectProjectESIndex = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].index_tweets,
+)(
+  (state, id) => id,
+);
+
+export const selectProjectsIsFetching = createSelector(
+  [selectProjects],
+  projects => projects.isFetching,
+);
+export const selectProjectsDidInvalidate = createSelector(
+  [selectProjects],
+  projects => projects.didInvalidate,
+);

@@ -4,36 +4,42 @@ import { connect } from 'react-redux';
 import styles from './styles.css';
 import Button from './Button';
 // import { Link } from 'react-router-dom';
+// import {
+//   openSaveLayoutModal,
+//   invalidateVisualizationsData,
+// } from '../../../actions/workspace';
+// import {
+//   saveOpenedProjectMeta,
+// } from '../../../actions/metaData';
 import {
-  openAddVisualizationModal,
-  openSaveLayoutModal,
-  openChangeLayoutModal,
-  invalidateVisualizationsData,
   enableEditMode,
   enableEditIsDraggable,
   enableEditIsResizable,
   disableEditMode,
   disableEditIsDraggable,
   disableEditIsResizable,
-} from '../../../actions/workspace';
+  openAddVisualizationModal,
+  openChangeLayoutModal,
+  openSaveLayoutModal,
+} from '../../../redux/actions/ui-workspace';
 import {
-  saveOpenedProjectMeta,
-} from '../../../actions/metaData';
-
+  selectIsEditMode,
+  selectIsDraggable,
+  selectIsResizable,
+} from '../../../redux/reducers/ui-workspace';
 import {
-  selectWorkspaceIsEditMode,
-  selectWorkspaceIsDraggable,
-  selectWorkspaceIsResizable,
-} from '../../../selectors';
+  invalidateVisualizationsDataByWorkspaceId,
+} from '../../../redux/actions/ui-visualizations';
 
 export default @connect(state => ({
-  editMode: selectWorkspaceIsEditMode(state),
-  editIsDraggable: selectWorkspaceIsDraggable(state),
-  editIsResizable: selectWorkspaceIsResizable(state),
+  editMode: selectIsEditMode(state),
+  editIsDraggable: selectIsDraggable(state),
+  editIsResizable: selectIsResizable(state),
 }))
 class LayoutBar extends PureComponent {
   static propTypes = {
     dispatch: PropTypes.func,
+    workspaceId: PropTypes.string,
     editMode: PropTypes.bool,
     editIsDraggable: PropTypes.bool,
     editIsResizable: PropTypes.bool,
@@ -41,6 +47,7 @@ class LayoutBar extends PureComponent {
 
   static defaultProps = {
     dispatch: () => { },
+    workspaceId: '',
     editMode: false,
     editIsDraggable: false,
     editIsResizable: false,
@@ -102,8 +109,8 @@ class LayoutBar extends PureComponent {
   }
 
   dispatchInvalidateVisualizationsData = () => {
-    const { dispatch } = this.props;
-    dispatch(invalidateVisualizationsData());
+    const { dispatch, workspaceId } = this.props;
+    dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
   }
 
   dispatchSaveOpenedProjectMeta = () => {
