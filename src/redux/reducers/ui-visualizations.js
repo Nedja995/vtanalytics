@@ -31,10 +31,9 @@ const initialUIVisualization = {
   visualizationId: '',
   workspaceId: '',
   data: [],
-  didInvalidate: false,
+  didInvalidate: true,
   isFetching: false,
   error: '',
-  layoutName: '',
 };
 
 const uiVisualization = (state = initialUIVisualization, action) => {
@@ -46,7 +45,6 @@ const uiVisualization = (state = initialUIVisualization, action) => {
         id: action.id,
         visualizationId: action.visualizationId,
         workspaceId: action.workspaceId,
-        layoutName: action.layoutName,
       };
     case INVALIDATE_VISUALIZATION_DATA:
       return {
@@ -103,16 +101,6 @@ const byId = (state = initialById, action) => {
         ...state,
         [action.id]: uiVisualization(state[action.id], { id: action.id, ...action }),
       };
-    // case ADD_UI_VISUALIZATIONS:
-    //   // eslint-disable-next-line array-callback-return
-    //   Object.keys(action.payload).map((k) => {
-    //     // eslint-disable-next-line no-param-reassign
-    //     action.payload[k] = {
-    //       ...action.payload[k],
-    //       ...initialUIVisualization,
-    //     };
-    //   });
-    //   return action.payload;
     case INVALIDATE_VISUALIZATION_DATA:
     case FETCH_VISUALIZATION_DATA_STARTED:
     case FETCH_VISUALIZATION_DATA_SUCCEEDED:
@@ -149,7 +137,6 @@ export const reducer = (state = initialState, action) => {
         workspaceId,
         newUiVisualizationsIds,
         visualizationsIds,
-        layoutName,
       } = action;
       if (newUiVisualizationsIds.length !== visualizationsIds.length) {
         console.error('Error in reducer. Bad param newUiVisualizationsIds');
@@ -167,7 +154,6 @@ export const reducer = (state = initialState, action) => {
           id: newId,
           workspaceId,
           visualizationId: visualizationsIds[i],
-          layoutName,
         });
       });
       return state;
@@ -189,15 +175,6 @@ export const selectUiVisualizationsByIds = createCachedSelector(
 )(
   (state, ids) => ids,
 );
-
-// export const selectUiVisualizationsKeyByWorkspaceIds = (state, workspaceId) => {
-//   const uiVisualizations = selectUiVisualizations(state);
-//   return Object.keys(uiVisualizations.byId).map((key) => {
-//     if (uiVisualizations.byId[key].workspaceId === workspaceId) {
-//       return key;
-//     }
-//   });
-// };
 
 export const selectUiVisualizationDidInvalidate = createCachedSelector(
   selectUiVisualizations,
@@ -222,7 +199,6 @@ export const selectUiVisualizationVisualizationId = createCachedSelector(
 )(
   (state, id) => id,
 );
-
 
 export const selectUiVisualizationWorkspacesId = createCachedSelector(
   selectUiVisualizations,

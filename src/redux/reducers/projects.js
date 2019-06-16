@@ -3,6 +3,9 @@ import { createSelector } from 'reselect';
 import createCachedSelector from 're-reselect';
 // import _ from 'lodash';
 
+export const ADD_PROJECT = 'ADD_PROJECT';
+export const EDIT_PROJECT = 'EDIT_PROJECT';
+
 export const INVALIDATE_PROJECTS = 'INVALIDATE_PROJECTS';
 export const FETCH_PROJECTS = 'FETCH_PROJECTS'; // async
 export const FETCH_PROJECTS_STARTED = 'FETCH_PROJECTS_STARTED';
@@ -17,7 +20,6 @@ export const REMOVE_PROJECT_SUCCEEDED = 'REMOVE_PROJECT_SUCCEEDED';
 
 export const SAVE_PROJECT_LAYOUT_STARTED = 'SAVE_PROJECT_LAYOUT_STARTED';
 export const SAVE_PROJECT_LAYOUT_SUCCEEDED = 'SAVE_PROJECT_LAYOUT_SUCCEEDED';
-// export const EDIT_PROJECT = 'EDIT_PROJECT';
 
 const emptyArray = [];
 const emptyObject = {};
@@ -43,11 +45,16 @@ const initialProject = {
 
 const project = (state = initialProject, action) => {
   switch (action.type) {
-    // case EDIT_PROJECT:
-    //   return {
-    //     ...state,
-    //     ...action.payload,
-    //   };
+    case ADD_PROJECT:
+      return {
+        ...state,
+        ...action.payload,
+      };
+    case EDIT_PROJECT:
+      return {
+        ...state,
+        ...action.payload,
+      };
     default:
       return state;
   }
@@ -56,21 +63,25 @@ const project = (state = initialProject, action) => {
 const byId = (state = initialById, action) => {
   switch (action.type) {
     case FETCH_PROJECTS_SUCCEEDED:
-      return {
-        // ...state,
-        ...action.payload,
-      };
+      // eslint-disable-next-line array-callback-return
+      Object.keys(action.payload).map((id) => {
+        // eslint-disable-next-line no-param-reassign
+        state[id] = project(state[id], {
+          type: ADD_PROJECT,
+          payload: action.payload[id],
+        });
+      });
+      return state;
     case FETCH_PROJECTS_STATS_SUCCEEDED:
       // eslint-disable-next-line array-callback-return
-      return Object.keys(state).reduce((nextState, id) => {
+      Object.keys(action.payload).map((id) => {
         // eslint-disable-next-line no-param-reassign
-        nextState[id] = {
-          ...state[id],
-          ...action.payload[id],
-        };
-      }, {});
-    // case EDIT_PROJECT:
-    //   return project(state[action.id], action);
+        state[id] = project(state[id], {
+          type: EDIT_PROJECT,
+          payload: action.payload[id],
+        });
+      });
+      return state;
     default:
       return state;
   }
@@ -108,7 +119,7 @@ export const reducer = (state = initialState, action) => {
       return {
         ...state,
         isFetchingStats: false,
-        byId: byId(state.byId, action.payload),
+        byId: byId(state.byId, action),
       };
     default:
       return state;

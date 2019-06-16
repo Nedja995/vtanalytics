@@ -77,11 +77,10 @@ export const fbSaveProjectLayout = async (
   const newData = {
     id: projectId,
     visualizations,
-    // layouts: JSON.parse(JSON.stringify(layouts)),
-    layouts,
+    layouts: JSON.parse(JSON.stringify(layouts)),
+    // layouts,
     layoutName,
   };
-  console.log(newData);
   const res = await projectsRef.child(projectId).update({
     ...newData,
   });

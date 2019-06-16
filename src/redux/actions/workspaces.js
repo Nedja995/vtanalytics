@@ -2,26 +2,28 @@
 import uuidv4 from 'uuid/v4';
 import {
   ADD_WORKSPACE,
-  OPEN_WORKSPACE,
   CHANGE_LAYOUTS,
   SET_PREDEFINED_LAYOUT,
+  SET_PROJECT_DEFAULT_LAYOUT,
   selectWorkspaceById,
+  selectWorkspaceProjectId,
 } from '../reducers/workspaces';
 import {
   selectActiveWorkspaceId,
 } from '../reducers/ui-workspace';
-// import {
-//   ADD_UI_VISUALIZATIONS,
-// } from '../reducers/ui-visualizations';
 import {
   updateWorkspaceUiVisualizations,
 } from './ui-visualizations';
 import {
   selectProjectById,
+  selectProjectLayouts,
+  selectProjectVisualizations,
+  selectProjectLayoutName,
 } from '../reducers/projects';
 import {
   selectLayoutById,
 } from '../reducers/layouts';
+import { replaceItemsIds } from '../../libs/grid-utils';
 
 export const changeLayouts = (workspaceId, layouts) => ({
   type: CHANGE_LAYOUTS,
@@ -29,7 +31,7 @@ export const changeLayouts = (workspaceId, layouts) => ({
   layouts,
 });
 
-export const setPredefinedLayouts = layoutId => async (dispatch, getState) => {
+export const setPredefinedLayout = layoutId => async (dispatch, getState) => {
   const state = getState();
   const layout = selectLayoutById(state, layoutId);
   const workspaceId = selectActiveWorkspaceId(state);
@@ -44,43 +46,7 @@ export const setPredefinedLayouts = layoutId => async (dispatch, getState) => {
       name,
     ),
   );
-  // Update layout with new ids
-  if ('lg' in layouts) {
-    Object.keys(layouts.lg).map((id, i) => {
-      if (i >= newUiVisualizationsIds.length) {
-        console.warn('Not enough newUiVisualizationsIds for lg layout');
-      } else {
-        layouts.lg[id].i = newUiVisualizationsIds[i];
-      }
-    });
-  }
-  if ('md' in layouts) {
-    Object.keys(layouts.md).map((id, i) => {
-      if (i >= newUiVisualizationsIds.length) {
-        console.warn('Not enough newUiVisualizationsIds for md layout');
-      } else {
-        layouts.md[id].i = newUiVisualizationsIds[i];
-      }
-    });
-  }
-  if ('sm' in layouts) {
-    Object.keys(layouts.sm).map((id, i) => {
-      if (i >= newUiVisualizationsIds.length) {
-        console.warn('Not enough newUiVisualizationsIds for sm layout');
-      } else {
-        layouts.sm[id].i = newUiVisualizationsIds[i];
-      }
-    });
-  }
-  if ('xs' in layouts) {
-    Object.keys(layouts.xs).map((id, i) => {
-      if (i >= newUiVisualizationsIds.length) {
-        console.warn('Not enough newUiVisualizationsIds for xs layout');
-      } else {
-        layouts.xs[id].i = newUiVisualizationsIds[i];
-      }
-    });
-  }
+  replaceItemsIds(layouts, newUiVisualizationsIds);
   dispatch({
     type: SET_PREDEFINED_LAYOUT,
     workspaceId,
@@ -90,6 +56,34 @@ export const setPredefinedLayouts = layoutId => async (dispatch, getState) => {
   });
 };
 
+export const loadDefaultProjectLayout = () => async (dispatch, getState) => {
+  const state = getState();
+  const workspaceId = selectActiveWorkspaceId(state);
+  const projectId = selectWorkspaceProjectId(state, workspaceId);
+
+  const visualizations = selectProjectVisualizations(state, projectId);
+  const layouts = selectProjectLayouts(state, projectId);
+  const layoutName = selectProjectLayoutName(state, projectId);
+
+  const newUiVisualizationsIds = visualizations.map(() => uuidv4());
+  // CREATE NEW LAYOUTS
+  dispatch(
+    updateWorkspaceUiVisualizations(
+      workspaceId,
+      visualizations,
+      newUiVisualizationsIds,
+      layoutName,
+    ),
+  );
+  replaceItemsIds(layouts, newUiVisualizationsIds);
+  dispatch({
+    type: SET_PROJECT_DEFAULT_LAYOUT,
+    workspaceId,
+    layouts,
+    visualizationsIds: newUiVisualizationsIds,
+    layoutName,
+  });
+};
 
 export const openWorkspace = id => async (dispatch, getState) => {
   const state = getState();

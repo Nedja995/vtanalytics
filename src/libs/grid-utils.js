@@ -23,3 +23,42 @@ export const addItemToLayouts = (layouts, itemProps) => {
   };
   return layouts;
 };
+
+export const replaceItemsIds = (layouts, newIdsList) => {
+  if ('lg' in layouts) {
+    Object.keys(layouts.lg).map((id, i) => {
+      if (i >= newIdsList.length) {
+        console.warn('Not enough newIdsList for lg layout');
+      } else {
+        layouts.lg[id].i = newIdsList[i];
+      }
+    });
+  }
+  if ('md' in layouts) {
+    Object.keys(layouts.md).map((id, i) => {
+      if (i >= newIdsList.length) {
+        console.warn('Not enough newIdsList for md layout');
+      } else {
+        layouts.md[id].i = newIdsList[i];
+      }
+    });
+  }
+  if ('sm' in layouts) {
+    Object.keys(layouts.sm).map((id, i) => {
+      if (i >= newIdsList.length) {
+        console.warn('Not enough newIdsList for sm layout');
+      } else {
+        layouts.sm[id].i = newIdsList[i];
+      }
+    });
+  }
+  if ('xs' in layouts) {
+    Object.keys(layouts.xs).map((id, i) => {
+      if (i >= newIdsList.length) {
+        console.warn('Not enough newIdsList for xs layout');
+      } else {
+        layouts.xs[id].i = newIdsList[i];
+      }
+    });
+  }
+};

@@ -1,6 +1,5 @@
 /* eslint-disable import/prefer-default-export */
 import uuidv4 from 'uuid/v4';
-import { createActionThunk } from 'redux-thunk-actions';
 import {
   ADD_UI_VISUALIZATION,
   // ADD_UI_VISUALIZATIONS,
@@ -33,20 +32,6 @@ export const addUiVisualization = visualizationId => async (dispatch, getState) 
   });
 };
 
-// export const updateWorkspaceUiVisualizations = (
-//   workspaceId,
-//   visualizationsIds,
-//   newUiVisualizationsIds,
-// ) => async (dispatch, getState) => {
-//   const state = getState();
-//   const workspaceId = selectActiveWorkspaceId(state);
-//   dispatch({
-//     type: UPDATE_WORKSPACE_UI_VISUALIZATIONS,
-//     workspaceId,
-//     visualizationsIds,
-//     newUiVisualizationsIds,
-//   });
-// };
 export const updateWorkspaceUiVisualizations = (
   workspaceId,
   visualizationsIds,
@@ -78,14 +63,6 @@ export const fetchVisualizationData = id => async (dispatch, getState) => {
     payload: data,
   });
 };
-
-// export const fetchVisualizationData = createActionThunk(
-//   FETCH_VISUALIZATION_DATA,
-//   async (id, index, visSpec) => ({
-//     data: await esFetchVisualizationData(index, visSpec),
-//     id,
-//   }),
-// );
 
 export const invalidateVisualizationsDataByWorkspaceId = workspaceId => ({
   type: INVALIDATE_VISUALIZATIONS_DATA,

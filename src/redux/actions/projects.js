@@ -18,10 +18,11 @@ import { selectActiveWorkspaceId } from '../reducers/ui-workspace';
 import {
   selectWorkspaceProjectId,
   selectWorkspaceLayoutName,
-  selectWorkspaceVisualizations,
+  selectWorkspaceUiVisualizationsIds,
   selectWorkspaceLayouts,
 } from '../reducers/workspaces';
-
+import { selectUiVisualizationVisualizationId } from '../reducers/ui-visualizations';
+import { replaceItemsIds } from '../../libs/grid-utils';
 
 export const invalidateProjects = () => ({
   type: INVALIDATE_PROJECTS,
@@ -47,20 +48,24 @@ export const saveOpenedProjectLayout = () => async (dispatch, getState) => {
   const state = getState();
   const workspaceId = selectActiveWorkspaceId(state);
   const projectId = selectWorkspaceProjectId(state, workspaceId);
-  const visualizations = selectWorkspaceVisualizations(state, workspaceId);
+  const uiVisualizationsIds = selectWorkspaceUiVisualizationsIds(state, workspaceId);
   const layouts = selectWorkspaceLayouts(state, workspaceId);
   const layoutName = selectWorkspaceLayoutName(state, workspaceId);
+  // REPLACE "UI VISUALIZATIONS IDS" WITH "VISUALIZATIONS IDS"
+  const visualizationsIds = uiVisualizationsIds
+    .map(id => selectUiVisualizationVisualizationId(state, id));
+  replaceItemsIds(layouts, visualizationsIds);
   dispatch({
     type: SAVE_PROJECT_LAYOUT_STARTED,
     workspaceId,
     projectId,
-    visualizations,
+    visualizations: visualizationsIds,
     layouts,
     layoutName,
   });
   const res = await fbSaveProjectLayout(
     projectId,
-    visualizations,
+    visualizationsIds,
     layouts,
     layoutName,
   );

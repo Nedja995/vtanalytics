@@ -15,7 +15,7 @@ import {
   selectShowChangeLayoutModal,
 } from '../../redux/reducers/ui-workspace';
 import {
-  setPredefinedLayouts,
+  setPredefinedLayout,
 } from '../../redux/actions/workspaces';
 import {
   selectLayoutsList,
@@ -93,7 +93,8 @@ class ChangeLayoutModal extends Component {
     const { dispatch, layouts } = this.props;
     
     // console.log(id);
-    dispatch(setPredefinedLayouts(id));
+    dispatch(setPredefinedLayout(id));
+    this.onClose();
   }
 
   render() {

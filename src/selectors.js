@@ -60,7 +60,7 @@
 //   },
 // );
 
-// export const selectWorkspaceVisualizations = (state) => {
+// export const selectWorkspaceUiVisualizationsIds = (state) => {
 //   const openedProject = selectOpenedProject(state);
 //   return openedProject.meta.visualizations.map((vis) => {
 //     const spec = selectVisualizationSpec(state, vis.specUUID);

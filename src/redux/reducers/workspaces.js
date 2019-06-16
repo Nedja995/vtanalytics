@@ -10,6 +10,7 @@ export const NEW_WORKSPACE = 'workspaces/new';
 export const OPEN_WORKSPACE = 'workspaces/open';
 export const CHANGE_LAYOUTS = 'CHANGE_LAYOUTS';
 export const SET_PREDEFINED_LAYOUT = 'SET_PREDEFINED_LAYOUT';
+export const SET_PROJECT_DEFAULT_LAYOUT = 'SET_PROJECT_DEFAULT_LAYOUT';
 
 const emptyArray = [];
 const emptyObject = {};
@@ -24,7 +25,7 @@ const initialById = {};
 const initialWorkspace = {
   id: emptyString,
   projectId: emptyString,
-  visualizations: emptyArray,
+  uiVisualizationsIds: emptyArray,
   layouts: emptyObject,
   layoutName: emptyString,
   elasticsearch: emptyString,
@@ -46,8 +47,8 @@ const workspace = (state = initialWorkspace, action) => {
     case ADD_UI_VISUALIZATION:
       return {
         ...state,
-        visualizations: _.union(
-          state.visualizations,
+        uiVisualizationsIds: _.union(
+          state.uiVisualizationsIds,
           [action.id],
         ),
         layouts: addItemToLayouts(state.layouts, {
@@ -59,11 +60,12 @@ const workspace = (state = initialWorkspace, action) => {
         ...state,
         layouts: action.layouts,
       };
+    case SET_PROJECT_DEFAULT_LAYOUT:
     case SET_PREDEFINED_LAYOUT:
       return {
         ...state,
         layouts: action.layouts,
-        visualizations: action.visualizationsIds,
+        uiVisualizationsIds: action.visualizationsIds,
         layoutName: action.layoutName,
       };
     default:
@@ -76,6 +78,7 @@ const byId = (state = initialById, action) => {
     case CHANGE_LAYOUTS:
     case SET_PREDEFINED_LAYOUT:
     case ADD_UI_VISUALIZATION:
+    case SET_PROJECT_DEFAULT_LAYOUT:
       return {
         ...state,
         [action.workspaceId]:
@@ -128,10 +131,10 @@ export const selectWorkspaceProjectId = createCachedSelector(
   (state, id) => id,
 );
 
-export const selectWorkspaceVisualizations = createCachedSelector(
+export const selectWorkspaceUiVisualizationsIds = createCachedSelector(
   selectWorkspaces,
   (state, id) => id,
-  (workspaces, id) => workspaces.byId[id].visualizations,
+  (workspaces, id) => workspaces.byId[id].uiVisualizationsIds,
 )(
   (state, id) => id,
 );
@@ -140,9 +143,9 @@ export const selectWorkspaceVisualizationsList = createCachedSelector(
   selectWorkspaces,
   (state, id) => id,
   (workspaces, id) => {
-    const { visualizations } = workspaces.byId[id];
-    if (visualizations) {
-      return Object.keys(visualizations).map(k => visualizations[k]);
+    const { uiVisualizationsIds } = workspaces.byId[id];
+    if (uiVisualizationsIds) {
+      return Object.keys(uiVisualizationsIds).map(k => uiVisualizationsIds[k]);
     }
     return [];
   },

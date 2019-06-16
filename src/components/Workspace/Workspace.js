@@ -25,7 +25,7 @@ import { OpenedProject } from '../../types/OpenedProject';
 // import {
 //   selectOpenedProject,
 //   selectWorkspace,
-//   selectWorkspaceVisualizations,
+//   selectWorkspaceUiVisualizationsIds,
 // } from '../../selectors';
 import {
   selectActiveWorkspaceId,
@@ -38,11 +38,12 @@ import {
   selectWorkspaceProjectId,
   selectWorkspaceLayoutName,
   selectWorkspaceLayouts,
-  selectWorkspaceVisualizations,
+  selectWorkspaceUiVisualizationsIds,
   selectWorkspaceVisualizationsList,
 } from '../../redux/reducers/workspaces';
 import {
   changeLayouts,
+  loadDefaultProjectLayout,
 } from '../../redux/actions/workspaces';
 import {
   selectProjectName,
@@ -138,9 +139,13 @@ class Workspace extends React.Component {
   }
 
   componentDidMount() {
+    const { dispatch, visualizations } = this.props;
     setTimeout(() => {
       this.setState({ showVisualizations: true });
     }, 0);
+    if (visualizations.length === 0) {
+      dispatch(loadDefaultProjectLayout());
+    }
   }
 
   shouldComponentUpdate(nextProps, nextState) {

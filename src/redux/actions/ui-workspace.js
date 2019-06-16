@@ -13,34 +13,11 @@ import {
   ENABLE_WORKSPACE_EDIT_DRAGGABLE,
   DISABLE_WORKSPACE_EDIT_DRAGGABLE,
 } from '../reducers/ui-workspace';
-// import {
-//   selectWorkspaceById,
-// } from '../reducers/workspaces';
-// import {
-//   selectProjectById,
-// } from '../reducers/projects';
 
 export const setActiveWorkspace = id => async dispatch => dispatch({
   type: SET_ACTIVE_WORKSPACE,
   id,
 });
-
-
-// export const setActiveWorkspace = projectId => async (dispatch, getState) => {
-//   const state = getState();
-//   const workspace = selectWorkspaceById(state, projectId);
-//   if (workspace) {
-//     dispatch({
-//       type: SET_ACTIVE_WORKSPACE,
-//       id: projectId,
-//     });
-//   } else {
-//     const project = selectProjectById(state, projectId);
-//     dispatch(
-      
-//     );
-//   }
-// };
 
 export const openAddVisualizationModal = () => ({
   type: OPEN_ADD_VISUALIZATION_MODAL,
