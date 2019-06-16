@@ -51,7 +51,7 @@ import {
 } from '../../redux/reducers/projects';
 
 const mapStateToProps = (state) => {
-  console.log(state);
+  // console.log(state);
   // const workspace = selectWorselectEditModekspace(state);
   const workspaceId = selectActiveWorkspaceId(state);
   const projectId = selectWorkspaceProjectId(state, workspaceId);
@@ -116,7 +116,7 @@ class Workspace extends React.Component {
 
   constructor(props) {
     super(props);
-    console.log(props);
+    // console.log(props);
     // const { openedProject } = props;
     // const project = openedProject.meta;
     // const { layouts } = project;
@@ -177,7 +177,8 @@ class Workspace extends React.Component {
 
   onLayoutChange = (layout, layouts) => {
     const { dispatch, workspaceId } = this.props;
-    console.log('layout change');
+    console.log('layouts change');
+    console.log(layouts);
     // const { project } = this.state;
     // project.layouts = layouts;
     // this.setState({ layouts });

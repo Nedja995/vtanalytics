@@ -3,6 +3,7 @@ import { createSelector } from 'reselect';
 import createCachedSelector from 're-reselect';
 import _ from 'lodash';
 import { ADD_UI_VISUALIZATION } from './ui-visualizations';
+import { addItemToLayouts } from '../../libs/grid-utils';
 
 export const ADD_WORKSPACE = 'ADD_WORKSPACE';
 export const NEW_WORKSPACE = 'workspaces/new';
@@ -12,6 +13,7 @@ export const SET_PREDEFINED_LAYOUT = 'SET_PREDEFINED_LAYOUT';
 
 const emptyArray = [];
 const emptyObject = {};
+const emptyString = '';
 
 const initialState = {
   byId: emptyObject,
@@ -20,15 +22,13 @@ const initialState = {
 const initialById = {};
 
 const initialWorkspace = {
-  id: '',
-  projectId: '',
-  // dataById: emptyObject,
-  // layout: {
+  id: emptyString,
+  projectId: emptyString,
   visualizations: emptyArray,
   layouts: emptyObject,
-  elasticsearch: '',
-  esIndex: '',
-  // },
+  layoutName: emptyString,
+  elasticsearch: emptyString,
+  esIndex: emptyString,
 };
 
 
@@ -50,6 +50,9 @@ const workspace = (state = initialWorkspace, action) => {
           state.visualizations,
           [action.id],
         ),
+        layouts: addItemToLayouts(state.layouts, {
+          i: action.id,
+        }),
       };
     case CHANGE_LAYOUTS:
       return {
@@ -61,26 +64,22 @@ const workspace = (state = initialWorkspace, action) => {
         ...state,
         layouts: action.layouts,
         visualizations: action.visualizationsIds,
-        layoutName: action.name,
+        layoutName: action.layoutName,
       };
-      // case OPEN_WORKSPACE:
-      //   return {
-      //     id: action.id,
-      //   };
     default:
       return state;
   }
 };
 
 const byId = (state = initialById, action) => {
-  console.log(action);
   switch (action.type) {
     case CHANGE_LAYOUTS:
     case SET_PREDEFINED_LAYOUT:
     case ADD_UI_VISUALIZATION:
       return {
         ...state,
-        [action.workspaceId]: workspace(state[action.workspaceId], action),
+        [action.workspaceId]:
+          workspace(state[action.workspaceId], action),
       };
     case OPEN_WORKSPACE:
     case ADD_WORKSPACE:
@@ -104,7 +103,8 @@ export const selectWorkspaces = state => state.workspaces;
 
 export const selectWorkspacesList = createSelector(
   [selectWorkspaces],
-  workspaces => Object.keys(workspaces.byId).map(k => ({ ...workspaces.byId[k], id: k })),
+  workspaces => Object.keys(workspaces.byId)
+    .map(k => ({ ...workspaces.byId[k], id: k })),
 );
 // export const selectWorkspaceById = (state, id) => {
 //   const workspaces = selectWorkspaces(state);
@@ -114,7 +114,8 @@ export const selectWorkspacesList = createSelector(
 export const selectWorkspaceById = createCachedSelector(
   selectWorkspaces,
   (state, id) => id,
-  (workspaces, id) => (id in workspaces.byId ? workspaces.byId[id] : undefined),
+  (workspaces, id) => (id in workspaces.byId
+    ? workspaces.byId[id] : undefined),
 )(
   (state, id) => id,
 );
@@ -168,7 +169,7 @@ export const selectWorkspaceESIndex = createCachedSelector(
 export const selectWorkspaceLayoutName = createCachedSelector(
   selectWorkspaces,
   (state, id) => id,
-  (workspaces, id) => workspaces.byId[id].LayoutName,
+  (workspaces, id) => workspaces.byId[id].layoutName,
 )(
   (state, id) => id,
 );

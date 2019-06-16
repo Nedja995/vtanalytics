@@ -67,6 +67,27 @@ export const fbUpdateProject = async (project) => {
   return res;
 };
 
+
+export const fbSaveProjectLayout = async (
+  projectId,
+  visualizations,
+  layouts,
+  layoutName,
+) => {
+  const newData = {
+    id: projectId,
+    visualizations,
+    // layouts: JSON.parse(JSON.stringify(layouts)),
+    layouts,
+    layoutName,
+  };
+  console.log(newData);
+  const res = await projectsRef.child(projectId).update({
+    ...newData,
+  });
+  return res;
+};
+
 export const fbSaveNewLayout = async (name, visualizations, layouts) => {
   const id = uuidv4();
   const obj = {
@@ -81,7 +102,7 @@ export const fbSaveNewLayout = async (name, visualizations, layouts) => {
   const obj2 = JSON.parse(json);
   // json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
   const res = await layoutsRef.child(id).set({
-    ...obj2
+    ...obj2,
   });
   return res;
 }

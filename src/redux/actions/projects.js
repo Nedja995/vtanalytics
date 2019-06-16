@@ -5,10 +5,23 @@ import {
   FETCH_PROJECTS_STATS,
   INVALIDATE_PROJECTS,
   REMOVE_PROJECT,
+  SAVE_PROJECT_LAYOUT_STARTED,
+  SAVE_PROJECT_LAYOUT_SUCCEEDED,
 } from '../reducers/projects';
-import { fbFetchProjects } from '../../libs/firebase';
+import {
+  fbSaveProjectLayout,
+  fbFetchProjects,
+} from '../../libs/firebase';
 import { dbRemoveProject } from '../../libs/server-client';
 import { esFetchProjectStats } from '../../libs/elasticsearch';
+import { selectActiveWorkspaceId } from '../reducers/ui-workspace';
+import {
+  selectWorkspaceProjectId,
+  selectWorkspaceLayoutName,
+  selectWorkspaceVisualizations,
+  selectWorkspaceLayouts,
+} from '../reducers/workspaces';
+
 
 export const invalidateProjects = () => ({
   type: INVALIDATE_PROJECTS,
@@ -29,3 +42,31 @@ export const removeProject = createActionThunk(
   REMOVE_PROJECT,
   id => dbRemoveProject(id),
 );
+
+export const saveOpenedProjectLayout = () => async (dispatch, getState) => {
+  const state = getState();
+  const workspaceId = selectActiveWorkspaceId(state);
+  const projectId = selectWorkspaceProjectId(state, workspaceId);
+  const visualizations = selectWorkspaceVisualizations(state, workspaceId);
+  const layouts = selectWorkspaceLayouts(state, workspaceId);
+  const layoutName = selectWorkspaceLayoutName(state, workspaceId);
+  dispatch({
+    type: SAVE_PROJECT_LAYOUT_STARTED,
+    workspaceId,
+    projectId,
+    visualizations,
+    layouts,
+    layoutName,
+  });
+  const res = await fbSaveProjectLayout(
+    projectId,
+    visualizations,
+    layouts,
+    layoutName,
+  );
+  dispatch({
+    type: SAVE_PROJECT_LAYOUT_SUCCEEDED,
+    projectId,
+    workspaceId,
+  });
+};

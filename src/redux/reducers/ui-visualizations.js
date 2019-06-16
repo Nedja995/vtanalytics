@@ -34,11 +34,11 @@ const initialUIVisualization = {
   didInvalidate: false,
   isFetching: false,
   error: '',
+  layoutName: '',
 };
 
-
 const uiVisualization = (state = initialUIVisualization, action) => {
-  console.log(state);
+  // console.log(state);
   switch (action.type) {
     case ADD_UI_VISUALIZATION:
       return {
@@ -46,6 +46,7 @@ const uiVisualization = (state = initialUIVisualization, action) => {
         id: action.id,
         visualizationId: action.visualizationId,
         workspaceId: action.workspaceId,
+        layoutName: action.layoutName,
       };
     case INVALIDATE_VISUALIZATION_DATA:
       return {
@@ -130,6 +131,7 @@ const byId = (state = initialById, action) => {
 };
 
 export const reducer = (state = initialState, action) => {
+  // console.log(state, action);
   switch (action.type) {
     case ADD_UI_VISUALIZATION:
     case ADD_UI_VISUALIZATIONS:
@@ -143,22 +145,20 @@ export const reducer = (state = initialState, action) => {
       };
     case UPDATE_WORKSPACE_UI_VISUALIZATIONS:
       // eslint-disable-next-line no-case-declarations
-      const { workspaceId, newUiVisualizationsIds, visualizationsIds } = action;
+      const {
+        workspaceId,
+        newUiVisualizationsIds,
+        visualizationsIds,
+        layoutName,
+      } = action;
       if (newUiVisualizationsIds.length !== visualizationsIds.length) {
         console.error('Error in reducer. Bad param newUiVisualizationsIds');
         return state;
       }
-      // eslint-disable-next-line consistent-return
-      const visualizationsKeys = Object.keys(state.byId).map((key) => {
-        if (state.byId[key].workspaceId === workspaceId) {
-          return key;
-        }
-      });
+
       // REMOVE EXISTING UI VISUALIZATIONS
-      state.byId = {
-        ...visualizationsKeys,
-        ...state.byId,
-      };
+      state.byId = _.pickBy(state.byId, v => v.workspaceId !== workspaceId);
+
       // ADD NEW UI VISUALIZATIONS
       // eslint-disable-next-line array-callback-return
       newUiVisualizationsIds.map((newId, i) => {
@@ -167,6 +167,7 @@ export const reducer = (state = initialState, action) => {
           id: newId,
           workspaceId,
           visualizationId: visualizationsIds[i],
+          layoutName,
         });
       });
       return state;

@@ -30,6 +30,7 @@ import {
 import {
   invalidateVisualizationsDataByWorkspaceId,
 } from '../../../redux/actions/ui-visualizations';
+import { saveOpenedProjectLayout } from '../../../redux/actions/projects';
 
 export default @connect(state => ({
   editMode: selectIsEditMode(state),
@@ -110,12 +111,13 @@ class LayoutBar extends PureComponent {
 
   dispatchInvalidateVisualizationsData = () => {
     const { dispatch, workspaceId } = this.props;
+    console.log(workspaceId);
     dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
   }
 
   dispatchSaveOpenedProjectMeta = () => {
     const { dispatch } = this.props;
-    dispatch(saveOpenedProjectMeta());
+    dispatch(saveOpenedProjectLayout());
   }
 
   dispatchOpenChangeLayoutModal = () => {

@@ -15,9 +15,11 @@ export const FETCH_PROJECTS_STATS_SUCCEEDED = 'FETCH_PROJECTS_STATS_SUCCEEDED';
 export const REMOVE_PROJECT = 'REMOVE_PROJECT';
 export const REMOVE_PROJECT_SUCCEEDED = 'REMOVE_PROJECT_SUCCEEDED';
 
+export const SAVE_PROJECT_LAYOUT_STARTED = 'SAVE_PROJECT_LAYOUT_STARTED';
+export const SAVE_PROJECT_LAYOUT_SUCCEEDED = 'SAVE_PROJECT_LAYOUT_SUCCEEDED';
 // export const EDIT_PROJECT = 'EDIT_PROJECT';
 
-// const emptyArray = [];
+const emptyArray = [];
 const emptyObject = {};
 
 const initialState = {
@@ -34,6 +36,9 @@ const initialProject = {
   name: 'n1infosa',
   elasticsearch: '',
   index_tweets: '',
+  visualizations: emptyArray,
+  layouts: emptyObject,
+  layoutName: 'Custom',
 };
 
 const project = (state = initialProject, action) => {
@@ -149,6 +154,29 @@ export const selectProjectESIndex = createCachedSelector(
 )(
   (state, id) => id,
 );
+
+export const selectProjectVisualizations = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].visualizations,
+)(
+  (state, id) => id,
+);
+export const selectProjectLayouts = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].layouts,
+)(
+  (state, id) => id,
+);
+export const selectProjectLayoutName = createCachedSelector(
+  selectProjects,
+  (state, id) => id,
+  (projects, id) => projects.byId[id].layoutName,
+)(
+  (state, id) => id,
+);
+
 
 export const selectProjectsIsFetching = createSelector(
   [selectProjects],

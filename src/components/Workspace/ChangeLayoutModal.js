@@ -27,7 +27,7 @@ const emptyFunction = () => { };
 
 const Button = (props) => {
   const { name, id, onClick, ...other } = props;
-  console.log(props);
+  // console.log(props);
   return (
     <div className="card" {...other}>
       <div className="card-content">
@@ -54,7 +54,7 @@ export default @connect((state) => {
     isActive: selectShowChangeLayoutModal(state),
     layouts: selectLayoutsList(state),
   };
-  console.log(props);
+  // console.log(props);
   return props;
 })
 class ChangeLayoutModal extends Component {
@@ -72,7 +72,7 @@ class ChangeLayoutModal extends Component {
 
   constructor(props) {
     super(props);
-    console.log(props.layouts);
+    // console.log(props.layouts);
     this.state = {
       error: '',
       errorMsg: '',
@@ -92,7 +92,7 @@ class ChangeLayoutModal extends Component {
   dispatchSetLayout = (id) => {
     const { dispatch, layouts } = this.props;
     
-    console.log(id);
+    // console.log(id);
     dispatch(setPredefinedLayouts(id));
   }
 

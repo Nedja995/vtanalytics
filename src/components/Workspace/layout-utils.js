@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 import { WidthProvider, Responsive } from 'react-grid-layout';
 
 function getFromLS(id, key) {
@@ -14,6 +15,31 @@ function getFromLS(id, key) {
   }
   return ls[key];
 }
+
+const defaultItemProps = {
+  w: 12, h: 2, x: 0, y: 0, i: '0', minW: 2, minH: 2, moved: false, static: false,
+};
+const addItemToLayouts = (layouts, itemProps) => {
+  const lg = layouts.lg || [];
+  const md = layouts.md || [];
+  const sm = layouts.sm || [];
+  const xs = layouts.xs || [];
+  const newItem = {
+    ...defaultItemProps,
+    ...itemProps,
+  };
+  lg.push(newItem);
+  md.push(newItem);
+  sm.push(newItem);
+  xs.push(newItem);
+  // const {
+  //   lg, md, sm, xs,
+  // } = layouts;
+  // if (!lg) { layouts.lg = []; }
+  // if (!md) { layouts.md = []; }
+  // if (!sm) { layouts.sm = []; }
+  // if (!xs) { layouts.xs = []; }
+};
 
 const ResponsiveReactGridLayout = WidthProvider(Responsive);
 const localLayouts = id => getFromLS(id, 'layouts') || {};

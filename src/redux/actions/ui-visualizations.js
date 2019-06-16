@@ -34,7 +34,7 @@ export const addUiVisualization = visualizationId => async (dispatch, getState) 
 };
 
 // export const updateWorkspaceUiVisualizations = (
-//   workspaceid,
+//   workspaceId,
 //   visualizationsIds,
 //   newUiVisualizationsIds,
 // ) => async (dispatch, getState) => {
@@ -42,20 +42,22 @@ export const addUiVisualization = visualizationId => async (dispatch, getState) 
 //   const workspaceId = selectActiveWorkspaceId(state);
 //   dispatch({
 //     type: UPDATE_WORKSPACE_UI_VISUALIZATIONS,
-//     workspaceid,
+//     workspaceId,
 //     visualizationsIds,
 //     newUiVisualizationsIds,
 //   });
 // };
 export const updateWorkspaceUiVisualizations = (
-  workspaceid,
+  workspaceId,
   visualizationsIds,
   newUiVisualizationsIds,
+  layoutName,
 ) => ({
   type: UPDATE_WORKSPACE_UI_VISUALIZATIONS,
-  workspaceid,
+  workspaceId,
   visualizationsIds,
   newUiVisualizationsIds,
+  layoutName,
 });
 
 export const fetchVisualizationData = id => async (dispatch, getState) => {

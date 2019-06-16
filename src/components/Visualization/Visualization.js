@@ -53,7 +53,7 @@ const mapStateToProps = (state, ownProps) => {
   } = ownProps;
   const visId = selectUiVisualizationVisualizationId(state, id);
   const workspaceId = selectUiVisualizationWorkspacesId(state, id);
-  console.log(workspaceId);
+  // console.log(workspaceId);
   // if (editorMode) {
   //   // EDITOR MODE PROPS
   //   const visualizationEditor = selectVisualizationEditor(state);
@@ -125,7 +125,7 @@ class Visualization extends Component {
 
     constructor(props) {
       super(props);
-      console.log(props);
+      // console.log(props);
       this.state = {
         width: props.width,
         height: props.height,
