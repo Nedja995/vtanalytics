@@ -1,12 +1,12 @@
 .row {
     /* display:flex;
     flex-direction:row; */
-    background-color: rgb(214, 166, 144);
+    /* background-color: rgb(214, 166, 144); */
 }
 .button {
     margin: 10px
 }
 .item {
     margin: 10px;
-    background: rgba(1, 1, 1, 0.1)
+    /* background: rgba(1, 1, 1, 0.1) */
 }

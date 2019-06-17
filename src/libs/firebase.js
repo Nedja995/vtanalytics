@@ -1,3 +1,4 @@
+/* eslint-disable no-param-reassign */
 /* eslint-disable import/prefer-default-export */
 import app from 'firebase/app';
 import 'firebase/database';
@@ -29,9 +30,10 @@ export const fbFetchProjects = async () => {
 
 export const fbFetchLayouts = async () => {
   const resp = await layoutsRef.once('value');
+  // console.log(resp);
   const val = resp.val();
-  console.log(val);
-  //const layouts = dictToArray(val);
+  // console.log(val);
+  // const layouts = dictToArray(val);
   return val;
 };
 
@@ -94,9 +96,9 @@ export const fbSaveNewLayout = async (name, visualizations, layouts) => {
     visualizations,
     layouts,
   };
-  let json = JSON.stringify(obj);
+  const json = JSON.stringify(obj);
   console.log(json);
-  //json = replaceAllSubstrings(json, ':0,', ':{"empty":"empty"},');
+  // json = replaceAllSubstrings(json, ':0,', ':{"empty":"empty"},');
   console.log(json);
   const obj2 = JSON.parse(json);
   // json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
@@ -104,9 +106,13 @@ export const fbSaveNewLayout = async (name, visualizations, layouts) => {
     ...obj2,
   });
   return res;
-}
+};
 
-export const fbSaveVisualization = (visualizationSpec) => {
+export const fbSaveVisualization = (id, visualizationSpec) => {
+  visualizationSpec = {
+    ...visualizationSpec,
+    id,
+  };
   let jsonText = JSON.stringify(visualizationSpec);
   // WORKAROUND FIREBASE EMPTY VALUES NOT SAVING
   // before saving
@@ -114,7 +120,6 @@ export const fbSaveVisualization = (visualizationSpec) => {
   jsonText = replaceAllSubstrings(jsonText, '"$schema"', '"schema"');
   jsonText = replaceAllSubstrings(jsonText, ':{}', ':{"empty":"empty"}');
   const json = JSON.parse(jsonText);
-  const id = uuidv4();
   return chartsRef.child(id).set({
     ...json,
   });

@@ -9,3 +9,7 @@
 .title {
   text-align: center;
 }
+
+.statusBar {
+  width: 100%;
+}

@@ -1,28 +1,30 @@
+/* eslint-disable no-param-reassign */
 /* eslint-disable import/prefer-default-export */
 import _ from 'lodash';
 import esclient from './esclient';
 
 export const esFetchProjectStats = async (projects) => {
   // console.log('fetchProjectsStats');
-  //console.log(projects);
+  // console.log(projects);
   // eslint-disable-next-line no-restricted-syntax
   for (const i in projects) {
     const esindex = projects[i].index_tweets;
-    //console.log(esindex);
-    const stats = await getProjectStats(esindex);
-    if('error' in stats){
-      projects[i].error = stats.error;
-      continue;
+    // console.log(esindex);
+    // eslint-disable-next-line no-use-before-define
+    const result = await getProjectStats(esindex);
+    if (result.success) {
+      projects[i].doc_count = result.data.docs;
+      projects[i].users = result.data.users;
+      projects[i].min_date = result.data.min_date;
+      projects[i].max_date = result.data.max_date;
+    } else {
+      projects[i].error = result.error;
     }
-    projects[i].doc_count = stats.docs;
-    projects[i].users = stats.users;
-    projects[i].min_date = stats.min_date;
-    projects[i].max_date = stats.max_date;
   }
   return projects;
 };
 
-export const getProjectStats = async (index) => {
+const getProjectStats = async (index) => {
   const query = {
     aggs: {
       users: {
@@ -39,7 +41,7 @@ export const getProjectStats = async (index) => {
       max_date: { max: { field: 'date', format: 'yyyy-MM-dd' } },
     },
   };
-  try{
+  try {
     const resp = await esclient.search({
       index,
       body: query,
@@ -53,18 +55,22 @@ export const getProjectStats = async (index) => {
     const min_date = aggregations.min_date.value_as_string;
     const max_date = aggregations.max_date.value_as_string;
     return {
-      docs: tweetsTotal,
-      users: value,
-      min_date,
-      max_date,
-    };          
-  } catch(err) {
-    console.log(err);
+      success: true,
+      data: {
+        docs: tweetsTotal,
+        users: value,
+        min_date,
+        max_date,
+      },
+    };
+  } catch (err) {
     return {
-      error: "No index"
-    }
+      success: false,
+      error: `Elasticsearch error.\n
+              Index: ${index}\n
+              Message: ${err.message}`,
+    };
   }
-
 };
 
 export const esFetchVisualizationData = async (index, visSpec) => {
@@ -74,9 +80,21 @@ export const esFetchVisualizationData = async (index, visSpec) => {
     index,
     body: esQueryBody,
   };
-  const resp = await esclient.search(query);
-  // console.log(resp);
-  const data = _.get(resp, visSpec.responseDataPath, []);
-  // console.log(data);
-  return data;
+  try {
+    const resp = await esclient.search(query);
+    // console.log(resp);
+    const data = _.get(resp, visSpec.responseDataPath, []);
+    // console.log(data);
+    return {
+      success: true,
+      data,
+    };
+  } catch (err) {
+    return {
+      success: false,
+      error: `Elasticsearch error.\n
+              Index: ${index}\n
+              Message: ${err.message}`,
+    };
+  }
 };

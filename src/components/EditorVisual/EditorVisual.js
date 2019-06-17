@@ -1,32 +1,29 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import JSONEditor from 'jsoneditor';
+import { connect } from 'react-redux';
 import uuidv4 from 'uuid/v4';
 
-import { connect } from 'react-redux';
 import GuestLayout from '../guest-layout';
 import 'jsoneditor/dist/jsoneditor.css';
 import Visualization from '../Visualization';
 import TemplateVisualization from './defaultSchema';
 import EditorBar from './EditorBar';
 import SaveConfirmDialog from './SaveConfirmModal';
-import {
-  saveVisualization,
-} from '../../actions/metaData';
+
 import {
   invalidateEditorVisualizationData,
   openEditorSaveModal,
   closeEditorSaveModal,
-} from '../../actions/editorVisual';
+} from '../../redux/actions/editor-visual';
 import { visualizationType } from '../../types/VisualizationSpec';
 import {
   selectEditorVisualJson,
   selectEditorVisualIsActiveSaveModal,
-} from '../../selectors';
+} from '../../redux/reducers/editor-visual';
+import { saveVisualization } from '../../redux/actions/visualizations';
 
 import './styles.css';
-
-const maxHeightStyle = () => ({ height: '100vh' });
 
 export default @connect(state => ({
   json: selectEditorVisualJson(state),
@@ -126,25 +123,24 @@ class EditorVisual extends Component {
           className="columns"
         >
           <div
-            style={maxHeightStyle}
+            style={{ height: '100vh' }}
             className="column jsoneditor-react-container"
             ref={this.setEditorRef}
           />
-          <div className="column" style={maxHeightStyle}>
+          <div className="column" style={{ height: '100vh' }}>
+            asdas
             {json && (
               <Visualization
                 editorMode
-                id={1000}
-                esindex="tweets_1od5"
-                title={json.type || 'title'}
-                visSpec={json}
+                id={'noid'}
+                esIndex="tweets_1od5"
+                specification={json}
               />
             )}
-            {/*
-              <Visualization
-                title={json.name || json.type || 'no name'}
-                visSpec={json}
-                index="tweets_1od5"
+            {/* <Visualization
+              title={json.name || json.type || 'no name'}
+              visSpec={json}
+              index="tweets_1od5"
               />
             )} */}
           </div>

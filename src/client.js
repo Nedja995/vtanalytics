@@ -12,6 +12,8 @@ import '../node_modules/react-resizable/css/styles.css';
 import ReduxClient from '@pawjs/redux/client';
 import thunkMiddleware from 'redux-thunk';
 import * as AppReducers from './redux/reducers';
+import applyAppMiddlewares from './redux/middlewares';
+
 
 export default class Client {
   advertiseTimeout = 0;
@@ -20,7 +22,8 @@ export default class Client {
     const reduxClient = new ReduxClient({ addPlugin });
     reduxClient.setReducers(AppReducers);
     reduxClient.addMiddleware(thunkMiddleware);
-
+    applyAppMiddlewares(middleware => reduxClient.addMiddleware(middleware));
+    // reduxClient.addMiddleware(loggerMiddleware);
     // If you want to add some redux enahncers
     // reduxClient.addEnhancer(SomeEnhancer);
     addPlugin(reduxClient);

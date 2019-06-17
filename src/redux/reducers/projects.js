@@ -10,25 +10,29 @@ export const INVALIDATE_PROJECTS = 'INVALIDATE_PROJECTS';
 export const FETCH_PROJECTS = 'FETCH_PROJECTS'; // async
 export const FETCH_PROJECTS_STARTED = 'FETCH_PROJECTS_STARTED';
 export const FETCH_PROJECTS_SUCCEEDED = 'FETCH_PROJECTS_SUCCEEDED';
+export const FETCH_PROJECTS_FAILED = 'FETCH_PROJECTS_FAILED';
 
 export const FETCH_PROJECTS_STATS = 'FETCH_PROJECTS_STATS';// async
 export const FETCH_PROJECTS_STATS_STARTED = 'FETCH_PROJECTS_STATS_STARTED';// async
 export const FETCH_PROJECTS_STATS_SUCCEEDED = 'FETCH_PROJECTS_STATS_SUCCEEDED';
+export const FETCH_PROJECTS_STATS_FAILED = 'FETCH_PROJECTS_STATS_FAILED';
 
 export const REMOVE_PROJECT = 'REMOVE_PROJECT';
 export const REMOVE_PROJECT_SUCCEEDED = 'REMOVE_PROJECT_SUCCEEDED';
 
 export const SAVE_PROJECT_LAYOUT_STARTED = 'SAVE_PROJECT_LAYOUT_STARTED';
 export const SAVE_PROJECT_LAYOUT_SUCCEEDED = 'SAVE_PROJECT_LAYOUT_SUCCEEDED';
+export const SAVE_PROJECT_LAYOUT_FAILED = 'SAVE_PROJECT_LAYOUT_FAILED';
 
 const emptyArray = [];
 const emptyObject = {};
 
 const initialState = {
   byId: emptyObject,
+  didInvalidate: false,
   isFetching: false,
   isFetchingStats: false,
-  didInvalidate: false,
+  isSaving: false,
 };
 
 const initialById = {};
@@ -41,6 +45,7 @@ const initialProject = {
   visualizations: emptyArray,
   layouts: emptyObject,
   layoutName: 'Custom',
+  error: '',
 };
 
 const project = (state = initialProject, action) => {
@@ -68,7 +73,10 @@ const byId = (state = initialById, action) => {
         // eslint-disable-next-line no-param-reassign
         state[id] = project(state[id], {
           type: ADD_PROJECT,
-          payload: action.payload[id],
+          payload: {
+            ...action.payload[id],
+            error: '',
+          },
         });
       });
       return state;
@@ -78,7 +86,10 @@ const byId = (state = initialById, action) => {
         // eslint-disable-next-line no-param-reassign
         state[id] = project(state[id], {
           type: EDIT_PROJECT,
-          payload: action.payload[id],
+          payload: {
+            ...action.payload[id],
+            error: '',
+          },
         });
       });
       return state;
@@ -103,6 +114,7 @@ export const reducer = (state = initialState, action) => {
         isFetching: true,
         didInvalidate: false,
       };
+    case FETCH_PROJECTS_FAILED:
     case FETCH_PROJECTS_SUCCEEDED:
       return {
         ...state,
@@ -120,6 +132,16 @@ export const reducer = (state = initialState, action) => {
         ...state,
         isFetchingStats: false,
         byId: byId(state.byId, action),
+      };
+    case SAVE_PROJECT_LAYOUT_STARTED:
+      return {
+        ...state,
+        isSaving: true,
+      };
+    case SAVE_PROJECT_LAYOUT_SUCCEEDED:
+      return {
+        ...state,
+        isSaving: false,
       };
     default:
       return state;

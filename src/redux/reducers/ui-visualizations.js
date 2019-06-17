@@ -12,6 +12,7 @@ export const ADD_UI_VISUALIZATIONS = 'ADD_UI_VISUALIZATIONS';
 export const FETCH_VISUALIZATION_DATA = 'FETCH_VISUALIZATION_DATA';
 export const FETCH_VISUALIZATION_DATA_STARTED = 'FETCH_VISUALIZATION_DATA_STARTED';
 export const FETCH_VISUALIZATION_DATA_SUCCEEDED = 'FETCH_VISUALIZATION_DATA_SUCCEEDED';
+export const FETCH_VISUALIZATION_DATA_FAILED = 'FETCH_VISUALIZATION_DATA_FAILED';
 export const INVALIDATE_VISUALIZATION_DATA = 'INVALIDATE_VISUALIZATION_DATA';
 export const INVALIDATE_VISUALIZATIONS_DATA = 'INVALIDATE_VISUALIZATIONS_DATA';
 
@@ -55,13 +56,21 @@ const uiVisualization = (state = initialUIVisualization, action) => {
       return {
         ...state,
         didInvalidate: false,
+        error: '',
         isFetching: true,
       };
     case FETCH_VISUALIZATION_DATA_SUCCEEDED:
       return {
         ...state,
         isFetching: false,
+        error: '',
         data: action.payload,
+      };
+    case FETCH_VISUALIZATION_DATA_FAILED:
+      return {
+        ...state,
+        isFetching: false,
+        error: action.error,
       };
     default:
       return state;
@@ -103,6 +112,7 @@ const byId = (state = initialById, action) => {
       };
     case INVALIDATE_VISUALIZATION_DATA:
     case FETCH_VISUALIZATION_DATA_STARTED:
+    case FETCH_VISUALIZATION_DATA_FAILED:
     case FETCH_VISUALIZATION_DATA_SUCCEEDED:
       return {
         ...state,
@@ -126,6 +136,7 @@ export const reducer = (state = initialState, action) => {
     case INVALIDATE_VISUALIZATION_DATA:
     case FETCH_VISUALIZATION_DATA_STARTED:
     case FETCH_VISUALIZATION_DATA_SUCCEEDED:
+    case FETCH_VISUALIZATION_DATA_FAILED:
     case INVALIDATE_VISUALIZATIONS_DATA:
       return {
         ...state,
@@ -180,6 +191,14 @@ export const selectUiVisualizationDidInvalidate = createCachedSelector(
   selectUiVisualizations,
   (state, id) => id,
   (uiVisualizations, id) => uiVisualizations.byId[id].didInvalidate,
+)(
+  (state, id) => id,
+);
+
+export const selectUiVisualizationError = createCachedSelector(
+  selectUiVisualizations,
+  (state, id) => id,
+  (uiVisualizations, id) => uiVisualizations.byId[id].error,
 )(
   (state, id) => id,
 );

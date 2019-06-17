@@ -3,12 +3,16 @@ import ReduxServer from '@pawjs/redux/server';
 import thunkMiddleware from 'redux-thunk';
 import ReactPWAIcon from './resources/img/react-pwa.png';
 import * as AppReducers from './redux/reducers';
+import applyAppMiddlewares from './redux/middlewares';
 
 export default class Server {
   constructor({ addPlugin }) {
     const reduxServer = new ReduxServer({ addPlugin });
     reduxServer.setReducers(AppReducers);
     reduxServer.addMiddleware(thunkMiddleware);
+    applyAppMiddlewares(middleware => reduxServer.addMiddleware(middleware));
+
+    // reduxServer.addMiddleware(loggerMiddleware);
     // If you want to add some redux enahncers
     // reduxServer.addEnhancer(SomeEnhancer);
     addPlugin(reduxServer);

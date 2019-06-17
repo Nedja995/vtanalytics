@@ -3,9 +3,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 // import { Link } from 'react-router-dom';
+const emptyFunction = () => {};
 
 const MakeVizButton = (props) => {
-  const { onClick, ...other } = props;
+  const { onClick, history, ...other } = props;
+  const goto = () => history.push({
+    pathname: '/editorVisual',
+  });
   return (
     <div className="card" {...other}>
       <div className="card-content">
@@ -23,7 +27,12 @@ const MakeVizButton = (props) => {
         {/* <Link className="button is-primary" to={{ pathname: '/editorVisual' }}>
         Make new visualization
         </Link> */}
-
+        <a className="button is-primary"
+          onClick={goto}
+          onKeyDown={emptyFunction}
+        >
+          Make new visualization
+        </a>
       </div>
     </div>
   );
@@ -33,5 +42,7 @@ MakeVizButton.defaultProps = {
 MakeVizButton.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
   onClick: PropTypes.func.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  history: PropTypes.object.isRequired,
 };
 export default MakeVizButton;

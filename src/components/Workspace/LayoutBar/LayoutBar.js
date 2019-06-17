@@ -186,29 +186,29 @@ class LayoutBar extends PureComponent {
             </div>
             <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
               <Button
-                label="Add new chart"
-                onPress={this.dispatchOpenAddVisualizationModal}
-              />
-              <Button
-                label="Refresh data"
+                label="Refresh"
                 onPress={this.dispatchInvalidateVisualizationsData}
               />
               <Button
-                label="Change layout"
+                label="Change"
                 onPress={this.dispatchOpenChangeLayoutModal}
               />
               <Button
-                label="Save layout"
+                label="Add Chart"
+                onPress={this.dispatchOpenAddVisualizationModal}
+              />
+              <Button
+                label="Save Layout"
                 onPress={this.dispatchOpenSaveLayoutModal}
               />
               <Button
-                label="Save project"
+                label="Save Project"
                 onPress={this.dispatchSaveOpenedProjectMeta}
               />
               <div className={`${styles.item}`}>
                 <div className="field">
                   <input
-                    className="switch is-large"
+                    className="switch is-medium"
                     id="chk"
                     type="checkbox"
                     name="chk"
@@ -223,7 +223,7 @@ class LayoutBar extends PureComponent {
                 <div className={`${styles.item}`}>
                   <div className="field">
                     <input
-                      className="switch is-large"
+                      className="switch is-medium"
                       id="chk2"
                       type="checkbox"
                       name="chk2"
@@ -238,7 +238,7 @@ class LayoutBar extends PureComponent {
                 <div className={`${styles.item}`}>
                   <div className="field">
                     <input
-                      className="switch is-large"
+                      className="switch is-medium"
                       id="chk3"
                       type="checkbox"
                       name="chk3"

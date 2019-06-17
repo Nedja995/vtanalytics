@@ -3,17 +3,12 @@
 
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-
 import { connect } from 'react-redux';
 import _ from 'lodash';
+
 import Button from './Button';
 import MakeVizButton from './MakeVizButton';
-// import { withFirebase } from '../Firebase';
-// import { replaceSchemaSymbol, dictToArray } from '../../libs/database';
 
-// import {
-//   addVisualization,
-// } from '../../../actions/workspace';
 import {
   openAddVisualizationModal,
   closeAddVisualizationModal,
@@ -47,6 +42,8 @@ class AddVisualModal extends Component {
     isActive: PropTypes.bool,
     // eslint-disable-next-line react/forbid-prop-types
     visualizations: PropTypes.array,
+    // eslint-disable-next-line react/forbid-prop-types
+    history: PropTypes.object.isRequired,
   };
 
   constructor(props) {
@@ -99,6 +96,7 @@ class AddVisualModal extends Component {
     const {
       isActive,
       visualizations,
+      history,
     } = this.props;
     // const {
     //   visualizations,
@@ -116,7 +114,7 @@ class AddVisualModal extends Component {
         <div className="modal-content">
 
           <div className="list">
-            <MakeVizButton onClick={emptyFunction} />
+            <MakeVizButton history={history} onClick={emptyFunction} />
             {visualizations.map((item, i) => (
               <Button
                 key={i.toString()}

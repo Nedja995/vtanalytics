@@ -17,6 +17,8 @@ import Vizualization from '../Visualization';
 import AddVisualModal from './AddVisualModal';
 import SaveLayoutModal from './SaveLayoutModal';
 import ChangeLayoutModal from './ChangeLayoutModal';
+// import Notifications from '../Notifications';
+
 // import {
 //   changeLayouts,
 // } from '../../actions/workspace';
@@ -94,6 +96,8 @@ class Workspace extends React.Component {
     esIndex: PropTypes.string,
     // eslint-disable-next-line react/forbid-prop-types
     layouts: PropTypes.object,
+    // eslint-disable-next-line react/forbid-prop-types
+    history: PropTypes.object.isRequired,
     // eslint-disable-next-line react/forbid-prop-types
     // openedProject: PropTypes.shape({
     //   id: PropTypes.string.isRequired,
@@ -262,8 +266,8 @@ class Workspace extends React.Component {
       <GuestLayout history={history}>
         <ChangeLayoutModal />
         <SaveLayoutModal />
-         
-        <AddVisualModal />
+        {/* <Notifications /> */}
+        <AddVisualModal history={history} />
         <section className="m-t-lg">
           <h4 className="title is-4">
             Project:
@@ -303,7 +307,7 @@ class Workspace extends React.Component {
                       filters={filters}
                       addFilter={this.addFilter}
                     />
-                  {/* {viz} */}
+                    {/* {viz} */}
                   </div>
                 ))}
                 {/* {visualizations.map((viz) => {

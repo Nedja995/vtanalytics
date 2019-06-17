@@ -7,36 +7,35 @@ import ReactResizeDetector from 'react-resize-detector';
 import Vega from 'react-vega';
 import VegaLite from 'react-vega-lite';
 import { Handler } from 'vega-tooltip';
-
 import _ from 'lodash';
+import ErrorBar from './ErrorBar';
+
 import styles from './styles.css';
 // import getFiltersQuery from './filters';
 import LoadingSpinner from '../LoadingSpinner';
 
+import { fetchVisualizationData } from '../../redux/actions/ui-visualizations';
 import {
-  fetchVisualizationData,
-} from '../../redux/actions/ui-visualizations';
-import {
-  // selectUiVisualizationsByIds,
   selectUiVisualizationDidInvalidate,
   selectUiVisualizationIsFetching,
   selectUiVisualizationVisualizationId,
   selectUiVisualizationWorkspacesId,
   selectUiVisualizationData,
+  selectUiVisualizationError,
 } from '../../redux/reducers/ui-visualizations';
+import { selectVisualizationById } from '../../redux/reducers/visualizations';
+import { selectWorkspaceESIndex } from '../../redux/reducers/workspaces';
 import {
-  selectVisualizationById,
-} from '../../redux/reducers/visualizations';
-import {
-  selectWorkspaceESIndex,
-} from '../../redux/reducers/workspaces';
-// import {
-//   fetchEditorVisualizationData,
-// } from '../../actions/editorVisual';
-// import {
-//   selectVisualizationEditor,
-//   selectOpenedProjectVisualization,
-// } from '../../selectors';
+  selectEditorVisualDidInvalidateData,
+  selectEditorVisualIsFetching,
+  selectEditorVisualData,
+  // selectEditorVisualEsIndex,
+  // selectEditorVisualElasticsearch,
+  // selectEditorVisualIsActiveSaveModal,
+  selectEditorVisualJson,
+  selectEditorVisualEsIndex,
+} from '../../redux/reducers/editor-visual';
+import { fetchEditorVisualizationData } from '../../redux/actions/editor-visual';
 
 const tooltipOptions = {
   theme: 'custom',
@@ -49,27 +48,24 @@ const mapStateToProps = (state, ownProps) => {
   const {
     id,
     // visualization,
-    // editorMode,
+    editorMode,
   } = ownProps;
+
+  if (editorMode) {
+    // EDITOR MODE PROPS
+    return ({
+      id,
+      isFetching: selectEditorVisualIsFetching(state),
+      data: selectEditorVisualData(state),
+      esIndex: selectEditorVisualEsIndex(state),
+      visualization: selectEditorVisualJson(state),
+      didInvalidate: selectEditorVisualDidInvalidateData(state),
+    });
+  }
+
   const visId = selectUiVisualizationVisualizationId(state, id);
   const workspaceId = selectUiVisualizationWorkspacesId(state, id);
   // console.log(workspaceId);
-  // if (editorMode) {
-  //   // EDITOR MODE PROPS
-  //   const visualizationEditor = selectVisualizationEditor(state);
-  //   const {
-  //     didInvalidate,
-  //     data,
-  //     isFetching,
-  //   } = visualizationEditor;
-  //   return ({
-  //     id,
-  //     isFetching,
-  //     data,
-  //     visualization,
-  //     didInvalidate,
-  //   });
-  // }
   // const visualizations = selectUiVisualizationsByIds(state, id);
   return ({
     id,
@@ -78,27 +74,29 @@ const mapStateToProps = (state, ownProps) => {
     visualization: selectVisualizationById(state, visId),
     didInvalidate: selectUiVisualizationDidInvalidate(state, id),
     esIndex: selectWorkspaceESIndex(state, workspaceId),
+    error: selectUiVisualizationError(state, id),
   });
 };
 export default @connect(mapStateToProps)
 class Visualization extends Component {
   static propTypes = {
-    title: PropTypes.string,
-    isFetching: PropTypes.bool,
-    editorMode: PropTypes.bool,
     id: PropTypes.string.isRequired,
-    didInvalidate: PropTypes.bool,
-    esIndex: PropTypes.string.isRequired,
     // eslint-disable-next-line react/forbid-prop-types
     visualization: PropTypes.object.isRequired,
+
+    title: PropTypes.string,
+    elasticsearch: PropTypes.string,
+    esIndex: PropTypes.string,
+    isFetching: PropTypes.bool,
+    editorMode: PropTypes.bool,
+    error: PropTypes.string,
+    // eslint-disable-next-line react/forbid-prop-types
+    specification: PropTypes.object,
+    didInvalidate: PropTypes.bool,
     // eslint-disable-next-line react/require-default-props
     dispatch: PropTypes.func,
     // eslint-disable-next-line react/forbid-prop-types
     data: PropTypes.array,
-    // filters: PropTypes.arrayOf(PropTypes.shape({
-    //   name: PropTypes.string,
-    //   value: PropTypes.any,
-    // })),
     addFilter: PropTypes.func,
     width: PropTypes.number,
     height: PropTypes.number,
@@ -113,6 +111,10 @@ class Visualization extends Component {
       title: '',
       didInvalidate: false,
       editorMode: false,
+      specification: {},
+      elasticsearch: '',
+      esIndex: '',
+      error: '',
       // uuid: '',
       // filters: [],
       // eslint-disable-next-line no-unused-vars
@@ -170,7 +172,6 @@ class Visualization extends Component {
             fetchEditorVisualizationData(esIndex, visualization),
           );
         } else {
-          console.log(`CALL FETCH VISUALIZATION DATA ${id}`);
           dispatch(
             fetchVisualizationData(id),
           );
@@ -288,6 +289,7 @@ class Visualization extends Component {
         title,
         data,
         isFetching,
+        error,
       } = this.props;
       const {
         paddingVertical,
@@ -297,7 +299,7 @@ class Visualization extends Component {
         width,
         height,
       } = this.state;
-
+      console.log(error);
       const isVegaLite = visualization.isVegaLite || false;
       // // Add high level spec props
       // if (visualization.paddingHorizontal) {
@@ -314,7 +316,8 @@ class Visualization extends Component {
           onMouseUp={this.onMouseUp}
         >
           {isFetching && (<LoadingSpinner />)}
-
+          {error.length > 0 && ErrorBar(error)}
+          {/* <StatusBar type="ERROR" text="HELLLOO" /> */}
           <div className={`${styles.title}`}>{title}</div>
           {data && (isVegaLite
             ? (

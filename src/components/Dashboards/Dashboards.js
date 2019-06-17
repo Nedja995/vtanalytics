@@ -65,7 +65,7 @@ class Dashboards extends React.Component {
     if (projects.length === 0) {
       this.dispatchFetchProjects();
     }
-    this.dispatchFetchLayouts();
+    // this.dispatchFetchLayouts();
   }
 
 

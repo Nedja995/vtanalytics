@@ -6,6 +6,7 @@ import {
   INVALIDATE_VISUALIZATIONS_DATA,
   FETCH_VISUALIZATION_DATA_STARTED,
   FETCH_VISUALIZATION_DATA_SUCCEEDED,
+  FETCH_VISUALIZATION_DATA_FAILED,
   UPDATE_WORKSPACE_UI_VISUALIZATIONS,
   selectUiVisualizationWorkspacesId,
   selectUiVisualizationVisualizationId,
@@ -55,13 +56,21 @@ export const fetchVisualizationData = id => async (dispatch, getState) => {
   const esIndex = selectWorkspaceESIndex(state, workspaceId);
   const visualizationId = selectUiVisualizationVisualizationId(state, id);
   const visualization = selectVisualizationById(state, visualizationId);
-  const data = await esFetchVisualizationData(esIndex, visualization);
-  // visSpec
-  dispatch({
-    type: FETCH_VISUALIZATION_DATA_SUCCEEDED,
-    id,
-    payload: data,
-  });
+  const response = await esFetchVisualizationData(esIndex, visualization);
+  if (response.success) {
+    // visSpec
+    dispatch({
+      type: FETCH_VISUALIZATION_DATA_SUCCEEDED,
+      id,
+      payload: response.data,
+    });
+  } else {
+    dispatch({
+      type: FETCH_VISUALIZATION_DATA_FAILED,
+      id,
+      error: response.error,
+    });
+  }
 };
 
 export const invalidateVisualizationsDataByWorkspaceId = workspaceId => ({

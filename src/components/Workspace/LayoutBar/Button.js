@@ -3,6 +3,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styles from './styles.css';
 
+const emptyFunction = () => {};
+
 const Button = (props) => {
   const {
     // key,
@@ -12,13 +14,13 @@ const Button = (props) => {
 
   return (
     <div className={`${styles.button}`}>
-      <button
-        type="button"
-        className="navbar-item"
-        onClick={() => onPress()}
+      <a
+        className="button"
+        onClick={onPress}
+        onKeyDown={emptyFunction}
       >
         {label}
-      </button>
+      </a>
     </div>
   );
 };

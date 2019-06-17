@@ -10,3 +10,5 @@ export { reducer as workspaces } from './reducers/workspaces';
 export { reducer as projects } from './reducers/projects';
 export { reducer as visualizations } from './reducers/visualizations';
 export { reducer as layouts } from './reducers/layouts';
+export { reducer as editorVisual } from './reducers/editor-visual';
+export { reducer as uiNotifications } from './reducers/ui-notifications';

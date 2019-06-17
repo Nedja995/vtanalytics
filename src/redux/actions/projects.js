@@ -7,6 +7,7 @@ import {
   REMOVE_PROJECT,
   SAVE_PROJECT_LAYOUT_STARTED,
   SAVE_PROJECT_LAYOUT_SUCCEEDED,
+  SAVE_PROJECT_LAYOUT_FAILED,
 } from '../reducers/projects';
 import {
   fbSaveProjectLayout,
@@ -63,15 +64,21 @@ export const saveOpenedProjectLayout = () => async (dispatch, getState) => {
     layouts,
     layoutName,
   });
-  const res = await fbSaveProjectLayout(
+  const result = await fbSaveProjectLayout(
     projectId,
     visualizationsIds,
     layouts,
     layoutName,
   );
-  dispatch({
-    type: SAVE_PROJECT_LAYOUT_SUCCEEDED,
-    projectId,
-    workspaceId,
-  });
+  if (result.success) {
+    dispatch({
+      type: SAVE_PROJECT_LAYOUT_SUCCEEDED,
+      projectId,
+      workspaceId,
+    });
+  } else {
+    dispatch({
+      type: SAVE_PROJECT_LAYOUT_FAILED,
+    });
+  }
 };
