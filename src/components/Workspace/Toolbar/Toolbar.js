@@ -3,14 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styles from './styles.css';
 import Button from './Button';
-// import { Link } from 'react-router-dom';
-// import {
-//   openSaveLayoutModal,
-//   invalidateVisualizationsData,
-// } from '../../../actions/workspace';
-// import {
-//   saveOpenedProjectMeta,
-// } from '../../../actions/metaData';
 import {
   enableEditMode,
   enableEditIsDraggable,
@@ -169,47 +161,70 @@ class Toolbar extends PureComponent {
     } = this.props;
     // console.log('render');
     return (
-      <div>
-        <nav className="navbar is-light" role="navigation" aria-label="main navigation">
-          <div className={`container is-fluid ${styles.row}`}>
-            <div className="navbar-brand">
-              <b className="navbar-item">Layout</b>
-              <button
-                type="button"
-                onClick={this.toggleMenuBar}
-                className={`navbar-burger ${open ? 'is-active' : ''}`}
-                aria-label="menu"
-                aria-expanded="false"
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  outline: 'none',
-                }}
-              >
-                <span aria-hidden="true" />
-                <span aria-hidden="true" />
-                <span aria-hidden="true" />
-              </button>
-            </div>
-            <div className={`navbar-menu buttons ${open ? 'is-active' : ''}`}>
+      <nav className="navbar is-light" role="navigation" aria-label="main navigation">
+        <div className="navbar-brand">
+          {/* <b className="navbar-item">Layout</b> */}
+          <button
+            type="button"
+            onClick={this.toggleMenuBar}
+            className={`navbar-burger ${open ? 'is-active' : ''}`}
+            aria-label="menu"
+            aria-expanded="false"
+            style={{
+              background: 'none',
+              border: 'none',
+              outline: 'none',
+            }}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+        </div>
+        <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
+          <Button
+            isLink
+            title="Refresh"
+            icon="fa-sync"
+                // onlyIcon
+            onPress={this.dispatchInvalidateVisualizationsData}
+          />
+          {/* PROJECT  */}
+          <div className="navbar-item has-dropdown is-hoverable has-margin-5">
+            <a className="navbar-link">
+                Project
+            </a>
+            <div className="navbar-dropdown has-width-200">
               <Button
-                title="Refresh"
-                icon="fa-sync"
-                onlyIcon
-                onPress={this.dispatchInvalidateVisualizationsData}
+                isLink
+                title="Save default layout"
+                icon="fa-save"
+                onPress={this.dispatchSaveOpenedProjectMeta}
               />
+            </div>
+          </div>
+          {/* LAYOUT  */}
+          <div className="navbar-item has-dropdown is-hoverable has-margin-5">
+            <a className="navbar-link">
+                Layout
+            </a>
+
+            <div className="navbar-dropdown has-width-200">
               <Button
+                isLink
                 title="Change"
                 onPress={this.dispatchOpenChangeLayoutModal}
               />
               <Button
+                isLink
                 title="Add Chart"
                 onPress={this.dispatchOpenAddVisualizationModal}
               />
-              <div className={`${styles.item}`}>
+              <hr className="navbar-divider" />
+              <div className={`${styles.item} has-margin-10`}>
                 <div className="field">
                   <input
-                    className="switch is-medium"
+                    className="switch"
                     id="chk"
                     type="checkbox"
                     name="chk"
@@ -220,52 +235,61 @@ class Toolbar extends PureComponent {
                 </div>
               </div>
               {editMode && (
-                <div className={`${styles.item}`}>
-                  <div className="field">
-                    <input
-                      className="switch is-medium"
-                      id="chk2"
-                      type="checkbox"
-                      name="chk2"
-                      checked={editIsDraggable}
-                      onChange={this.onChangeEditIsDraggable}
-                    />
-                    <label htmlFor="chk2">Draggable</label>
-                  </div>
+              <div className={`${styles.item} has-margin-10`}>
+                <div className="field">
+                  <input
+                    className="switch"
+                    id="chk2"
+                    type="checkbox"
+                    name="chk2"
+                    checked={editIsDraggable}
+                    onChange={this.onChangeEditIsDraggable}
+                  />
+                  <label htmlFor="chk2">Draggable</label>
                 </div>
+              </div>
               )}
               {editMode && (
-                <div className={`${styles.item}`}>
-                  <div className="field">
-                    <input
-                      className="switch is-medium"
-                      id="chk3"
-                      type="checkbox"
-                      name="chk3"
-                      checked={editIsResizable}
-                      onChange={this.onChangeEditIsResizable}
-                    />
-                    <label htmlFor="chk3">Resizable</label>
-                  </div>
+              <div className={`${styles.item} has-margin-10`}>
+                <div className="field">
+                  <input
+                    className="switch"
+                    id="chk3"
+                    type="checkbox"
+                    name="chk3"
+                    checked={editIsResizable}
+                    onChange={this.onChangeEditIsResizable}
+                  />
+                  <label htmlFor="chk3">Resizable</label>
                 </div>
-              )}
-
-              <div className="navbar-end buttons">
-                <Button
-                  title="Save Layout"
-                  icon="fa-plus-square"
-                  onPress={this.dispatchOpenSaveLayoutModal}
-                />
-                <Button
-                  title="Save Project"
-                  icon="fa-save"
-                  onPress={this.dispatchSaveOpenedProjectMeta}
-                />
               </div>
+              )}
+              <hr className="navbar-divider" />
+              <Button
+                isLink
+                title="Save Layout"
+                // icon="fa-plus-square"
+                onPress={this.dispatchOpenSaveLayoutModal}
+              />
             </div>
           </div>
-        </nav>
-      </div>
+          {/* <div className="navbar-end buttons">
+            <Button
+              isLink
+              title="Save Project"
+              icon="fa-save"
+              onPress={this.dispatchSaveOpenedProjectMeta}
+            />
+            <Button
+              isLink
+              title="Save Layout"
+              icon="fa-plus-square"
+              onPress={this.dispatchOpenSaveLayoutModal}
+            />
+          </div> */}
+        </div>
+
+      </nav>
     );
   }
 }

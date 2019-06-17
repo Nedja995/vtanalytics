@@ -266,9 +266,8 @@ class Workspace extends React.Component {
       <GuestLayout history={history}>
         <ChangeLayoutModal />
         <SaveLayoutModal />
-        {/* <Notifications /> */}
         <AddVisualModal history={history} />
-        <div className="tabs">
+        {/* <div className="tabs">
           <ul>
             <li className="is-active"><a>Pictures</a></li>
             <li><a>Music</a></li>
@@ -280,23 +279,22 @@ class Workspace extends React.Component {
             <li><a>Documents</a></li>
             <li><a>Documents</a></li>
           </ul>
-        </div>
+        </div> */}
+        <Toolbar
+          workspaceId={workspaceId}
+          onSaveToServer={this.onLayoutSaveToServer}
+            // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
+          onLoadDefault={this.onLoadDefault}
+          onLoadServer={this.onLoadServer}
+          onSaveToLocal={this.onLayoutSaveToLocal}
+          onLoadLocal={this.onLoadLocal}
+        />
         <section className="m-t-lg">
           {/* <h4 className="title is-4">
             Project:
             {' '}
             {projectName}
           </h4> */}
-          <Toolbar
-            workspaceId={workspaceId}
-            onSaveToServer={this.onLayoutSaveToServer}
-            // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
-            onLoadDefault={this.onLoadDefault}
-            onLoadServer={this.onLoadServer}
-            onSaveToLocal={this.onLayoutSaveToLocal}
-            onLoadLocal={this.onLoadLocal}
-          // onOpenAddVisual={this.onOpenAddVisual}
-          />
           {/* <FilterBar filters={filters} onRemove={this.onFilterRemove} /> */}
           <div className="full-container">
             {showVisualizations && visualizations && (

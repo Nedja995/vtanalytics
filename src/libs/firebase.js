@@ -83,10 +83,19 @@ export const fbSaveProjectLayout = async (
     // layouts,
     layoutName,
   };
-  const res = await projectsRef.child(projectId).update({
+  await projectsRef.child(projectId).update({
     ...newData,
   });
-  return res;
+  if (true) {
+    return {
+      success: true,
+    };
+  }
+  return {
+    success: false,
+    error: `Saving projet layout failed!\n
+            Firebase error`,
+  };
 };
 
 export const fbSaveNewLayout = async (name, visualizations, layouts) => {

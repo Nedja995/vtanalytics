@@ -79,6 +79,7 @@ export const saveOpenedProjectLayout = () => async (dispatch, getState) => {
   } else {
     dispatch({
       type: SAVE_PROJECT_LAYOUT_FAILED,
+      error: result.error,
     });
   }
 };

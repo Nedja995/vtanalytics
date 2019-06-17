@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 export default class Header extends PureComponent {
   static propTypes = {
-    history: PropTypes.object.isRequired
+    history: PropTypes.object.isRequired,
   };
 
   constructor(props) {
@@ -37,43 +37,38 @@ export default class Header extends PureComponent {
   render() {
     const { open } = this.state;
     return (
-      <div>
-        <nav className="navbar" role="navigation" aria-label="main navigation">
-          <div className="container">
-            <div className="navbar-brand">
-              {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
-              <button
-                type="button"
-                onClick={this.toggleMenuBar}
-                className={`navbar-burger ${open ? 'is-active' : ''}`}
-                aria-label="menu"
-                aria-expanded="false"
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  outline: 'none',
-                }}
-              >
-                <span aria-hidden="true" />
-                <span aria-hidden="true" />
-                <span aria-hidden="true" />
-              </button>
-            </div>
-            <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-              <a className="navbar-item is-link" onClick={() => this.goto("/")}>
+      <nav className="navbar" role="navigation" aria-label="main navigation">
+        <div className="navbar-brand">
+          {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
+          <button
+            type="button"
+            onClick={this.toggleMenuBar}
+            className={`navbar-burger ${open ? 'is-active' : ''}`}
+            aria-label="menu"
+            aria-expanded="false"
+            style={{
+              background: 'none',
+              border: 'none',
+              outline: 'none',
+            }}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+        </div>
+        <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
+          <a className="navbar-item is-link" onClick={() => this.goto('/')}>
                 Home
-              </a>
-              <a className="navbar-item is-link" onClick={() => this.goto("/dashboards")}>
+          </a>
+          <a className="navbar-item is-link" onClick={() => this.goto('/dashboards')}>
                 Dashboards
-              </a>
-              <a className="navbar-item is-link" onClick={() => this.goto("/login")}>
+          </a>
+          <a className="navbar-item is-link" onClick={() => this.goto('/login')}>
                 Login
-              </a>
-            </div>
-          </div>
-        </nav>
-      </div>
+          </a>
+        </div>
+      </nav>
     );
   }
 }
-

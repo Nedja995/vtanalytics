@@ -1,0 +1,8 @@
+@charset "utf-8";
+@import "../../../node_modules/bulma/sass/utilities/_all.sass";
+
+// $tablet: 600px;
+// $body-background-color: hsl(14, 100%, 53%);
+$navbar-breakpoint: 530px;
+
+@import "../../../node_modules/bulma/bulma.sass";

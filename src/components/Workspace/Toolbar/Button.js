@@ -12,7 +12,7 @@ const button = (title, icon, onPress, onlyIcon) => (
     title={title || ''}
     onClick={onPress}
   >
-    {icon && (<i className={`fas ${icon} has-margin-5`} />)}
+    {icon && (<i className={`fas ${icon} has-margin-10`} />)}
     {(title && !onlyIcon) && title}
   </button>
 );
@@ -20,11 +20,11 @@ const button = (title, icon, onPress, onlyIcon) => (
 const link = (title, icon, onPress, onlyIcon) => (
   <div className={`${styles.button}`}>
     <a
-      className="navbar-item is--brand"
+      className="navbar-item has-margin-5"
       onClick={onPress}
       onKeyDown={emptyFunction}
     >
-      {icon && (<i className={`fas ${icon} has-margin-5`} />)}
+      {icon && (<i className={`fas ${icon} has-margin-right-15`} />)}
       {(title && !onlyIcon) && title}
     </a>
   </div>
@@ -37,8 +37,11 @@ const Button = (props) => {
     icon,
     onPress,
     onlyIcon,
+    isLink,
   } = props;
-
+  if (isLink) {
+    return link(title, icon, onPress, onlyIcon);
+  }
   return button(title, icon, onPress, onlyIcon);
 };
 Button.defaultProps = {
@@ -46,11 +49,13 @@ Button.defaultProps = {
   icon: undefined,
   onlyIcon: false,
   onPress: () => {},
+  isLink: false,
 };
 Button.propTypes = {
   title: PropTypes.string,
   icon: PropTypes.string,
   onlyIcon: PropTypes.bool,
+  isLink: PropTypes.bool,
   // eslint-disable-next-line react/forbid-prop-types
   onPress: PropTypes.func,
 };

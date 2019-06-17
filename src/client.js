@@ -1,5 +1,6 @@
 // Bulma CSS for light weight CSS. One can any css framework
-import 'bulma/css/bulma.min.css';
+import './resources/css/global.scss';
+// import 'bulma/css/bulma.min.css';
 import 'bulma-helpers/css/bulma-helpers.min.css';
 import 'bulma-switch/dist/css/bulma-switch.min.css';
 import 'bulma-checkradio/dist/css/bulma-checkradio.min.css';
