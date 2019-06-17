@@ -8,6 +8,8 @@ import './resources/css/util.scss';
 import './resources/css/global.css';
 import '../node_modules/react-grid-layout/css/styles.css';
 import '../node_modules/react-resizable/css/styles.css';
+// import './resources/mobiriseicons/mobirise/style.css';
+import '../node_modules/@fortawesome/fontawesome-free/css/all.css';
 
 import ReduxClient from '@pawjs/redux/client';
 import thunkMiddleware from 'redux-thunk';

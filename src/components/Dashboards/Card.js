@@ -18,6 +18,7 @@ import {
 } from '../../redux/actions/workspaces';
 import { fetchLayouts } from '../../redux/actions/layouts';
 
+const emptyFunction = () => {};
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
@@ -37,7 +38,7 @@ const gotoProject = (dispatch, history, item) => {
 const dispatchRemoveProject = (dispatch, id) => {
   console.log(`remove ${id}`);
   dispatch(removeProject(id));
-}
+};
 
 const Card = (props) => {
   const {
@@ -60,32 +61,44 @@ const Card = (props) => {
   } = item;
   return (
     <div className="card" {...other} style={{ backgroundColor: getColor(progress) }}>
-      <header className="card-header">
-        <p className="card-header-title">
-          <button type="button" onClick={() => gotoProject(dispatch, history, item)}>
+      <div
+        onClick={() => gotoProject(dispatch, history, item)}
+        onKeyDown={emptyFunction}
+      >
+        <header className="card-header">
+          <p className="card-header-title">
             {name}
-          </button>
-        </p>
-        {isIncomplete(progress) ? `progress: ${progress}` : undefined}
-        <button
-          type="button"
-          onClick={() => dispatchRemoveProject(dispatch, id)}
-        >
-        X
-        </button>
-      </header>
-      <div className="card-content">
-        {error}
-        {(doc_count) ? (
-          <p>
-            {`Tweets: ${doc_count}`}
-            {(users) && ` Users: ${users}`}
+            {/* <a
+              className="button"
+              onClick={() => gotoProject(dispatch, history, item)}
+              onKeyDown={emptyFunction}
+            >
+              {name}
+            </a> */}
+            {/* <button type="button" onClick={() => gotoProject(dispatch, history, item)}>
+            {name}
+          </button> */}
           </p>
-        ) : undefined}
+          {isIncomplete(progress) ? `progress: ${progress}` : undefined}
+          <a
+            className="delete is-large"
+            onClick={() => dispatchRemoveProject(dispatch, id)}
+            onKeyDown={emptyFunction}
+          />
+        </header>
+        <div className="card-content">
+          {error}
+          {(doc_count) ? (
+            <p>
+              {`Tweets: ${doc_count}`}
+              {(users) && ` Users: ${users}`}
+            </p>
+          ) : undefined}
 
-        {(min_date) ? <p>{`${min_date} --> ${max_date}`}</p> : undefined}
-        <div className="content">
-          {description}
+          {(min_date) ? <p>{`${min_date} --> ${max_date}`}</p> : undefined}
+          <div className="content">
+            {description}
+          </div>
         </div>
       </div>
     </div>

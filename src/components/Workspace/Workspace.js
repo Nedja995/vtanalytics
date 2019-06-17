@@ -12,7 +12,7 @@ ResponsiveReactGridLayout,
   defaultLayouts,
 } from './layout-utils';
 import FilterBar from '../FiltersBar';
-import LayoutBar from './LayoutBar';
+import Toolbar from './Toolbar';
 import Vizualization from '../Visualization';
 import AddVisualModal from './AddVisualModal';
 import SaveLayoutModal from './SaveLayoutModal';
@@ -268,13 +268,26 @@ class Workspace extends React.Component {
         <SaveLayoutModal />
         {/* <Notifications /> */}
         <AddVisualModal history={history} />
+        <div className="tabs">
+          <ul>
+            <li className="is-active"><a>Pictures</a></li>
+            <li><a>Music</a></li>
+            <li><a>Videos</a></li>
+            <li><a>Documents</a></li>
+            <li><a>Documents</a></li>
+            <li><a>Documents</a></li>
+            <li><a>Documents</a></li>
+            <li><a>Documents</a></li>
+            <li><a>Documents</a></li>
+          </ul>
+        </div>
         <section className="m-t-lg">
-          <h4 className="title is-4">
+          {/* <h4 className="title is-4">
             Project:
             {' '}
             {projectName}
-          </h4>
-          <LayoutBar
+          </h4> */}
+          <Toolbar
             workspaceId={workspaceId}
             onSaveToServer={this.onLayoutSaveToServer}
             // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}

@@ -39,6 +39,22 @@ export default class Server {
       return true;
     });
 
+
+    // serverHandler.hooks.beforeHtmlRender.tapPromise('LoadExternCSS', async (Application) => {
+    //   const { htmlProps: { head } } = Application;
+    //   head.push(<link key="font-awesome" rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />);
+    // });
+
+
+    // serverHandler.hooks.beforeHtmlRender.tapPromise('AddCodeFundScript', async (Application) => {
+    //   Application.htmlProps.footer.push(<script id="ionicons" key="ionicons" src="https://unpkg.com/ionicons@4.5.9-1/dist/ionicons.js" />);
+    // });
+
+    // serverHandler.hooks.beforeHtmlRender.tapPromise('AddCodeFundScript', async (Application) => {
+    //   Application.htmlProps.footer.push(<script id="ionicons" key="ionicons" type="module" src="https://unpkg.com/ionicons@4.5.9-1/dist/ionicons/ionicons.esm.js" />);
+    //   Application.htmlProps.footer.push(<script id="ionicons2" key="ionicons2" nomodule="" src="https://unpkg.com/ionicons@4.5.9-1/dist/ionicons/ionicons.js" />);
+    // });
+
     // serverHandler.hooks.beforeHtmlRender.tapPromise('AddCodeFundScript', async (Application) => {
     //   Application.htmlProps.footer.push(<script id="js-codefund" async key="codefund" data-src="https://codefund.app/properties/136/funder.js" />);
     // });

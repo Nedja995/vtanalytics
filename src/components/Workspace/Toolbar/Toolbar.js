@@ -37,7 +37,7 @@ export default @connect(state => ({
   editIsDraggable: selectIsDraggable(state),
   editIsResizable: selectIsResizable(state),
 }))
-class LayoutBar extends PureComponent {
+class Toolbar extends PureComponent {
   static propTypes = {
     dispatch: PropTypes.func,
     workspaceId: PropTypes.string,
@@ -79,6 +79,7 @@ class LayoutBar extends PureComponent {
 
   onChangeEditMode = (e) => {
     const { dispatch, editMode } = this.props;
+    // this.closeMenuBar();
     if (editMode) {
       dispatch(disableEditMode());
     } else {
@@ -88,6 +89,7 @@ class LayoutBar extends PureComponent {
 
   onChangeEditIsDraggable = (e) => {
     const { dispatch, editIsDraggable } = this.props;
+    // this.closeMenuBar();
     if (editIsDraggable) {
       dispatch(disableEditIsDraggable());
     } else {
@@ -97,6 +99,7 @@ class LayoutBar extends PureComponent {
 
   onChangeEditIsResizable = (e) => {
     const { dispatch, editIsResizable } = this.props;
+    // this.closeMenuBar();
     if (editIsResizable) {
       dispatch(disableEditIsResizable());
     } else {
@@ -106,22 +109,25 @@ class LayoutBar extends PureComponent {
 
   dispatchOpenAddVisualizationModal = () => {
     const { dispatch } = this.props;
+    this.closeMenuBar();
     dispatch(openAddVisualizationModal());
   }
 
   dispatchInvalidateVisualizationsData = () => {
     const { dispatch, workspaceId } = this.props;
-    console.log(workspaceId);
+    this.closeMenuBar();
     dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
   }
 
   dispatchSaveOpenedProjectMeta = () => {
     const { dispatch } = this.props;
+    this.closeMenuBar();
     dispatch(saveOpenedProjectLayout());
   }
 
   dispatchOpenChangeLayoutModal = () => {
     const { dispatch } = this.props;
+    this.closeMenuBar();
     dispatch(openChangeLayoutModal());
   }
   // dispatchSaveNewLayout = () => {
@@ -131,6 +137,7 @@ class LayoutBar extends PureComponent {
 
   dispatchOpenSaveLayoutModal = () => {
     const { dispatch } = this.props;
+    this.closeMenuBar();
     dispatch(openSaveLayoutModal());
   }
 
@@ -163,8 +170,8 @@ class LayoutBar extends PureComponent {
     // console.log('render');
     return (
       <div>
-        <nav className="navbar" role="navigation" aria-label="main navigation">
-          <div className={`container is-fluid is-marginless ${styles.row}`}>
+        <nav className="navbar is-light" role="navigation" aria-label="main navigation">
+          <div className={`container is-fluid ${styles.row}`}>
             <div className="navbar-brand">
               <b className="navbar-item">Layout</b>
               <button
@@ -184,26 +191,20 @@ class LayoutBar extends PureComponent {
                 <span aria-hidden="true" />
               </button>
             </div>
-            <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
+            <div className={`navbar-menu buttons ${open ? 'is-active' : ''}`}>
               <Button
-                label="Refresh"
+                title="Refresh"
+                icon="fa-sync"
+                onlyIcon
                 onPress={this.dispatchInvalidateVisualizationsData}
               />
               <Button
-                label="Change"
+                title="Change"
                 onPress={this.dispatchOpenChangeLayoutModal}
               />
               <Button
-                label="Add Chart"
+                title="Add Chart"
                 onPress={this.dispatchOpenAddVisualizationModal}
-              />
-              <Button
-                label="Save Layout"
-                onPress={this.dispatchOpenSaveLayoutModal}
-              />
-              <Button
-                label="Save Project"
-                onPress={this.dispatchSaveOpenedProjectMeta}
               />
               <div className={`${styles.item}`}>
                 <div className="field">
@@ -214,7 +215,6 @@ class LayoutBar extends PureComponent {
                     name="chk"
                     checked={editMode}
                     onChange={this.onChangeEditMode}
-                  // onClick={e => this.onChangeEditMode(e)}
                   />
                   <label htmlFor="chk">Edit Layout</label>
                 </div>
@@ -249,6 +249,19 @@ class LayoutBar extends PureComponent {
                   </div>
                 </div>
               )}
+
+              <div className="navbar-end buttons">
+                <Button
+                  title="Save Layout"
+                  icon="fa-plus-square"
+                  onPress={this.dispatchOpenSaveLayoutModal}
+                />
+                <Button
+                  title="Save Project"
+                  icon="fa-save"
+                  onPress={this.dispatchSaveOpenedProjectMeta}
+                />
+              </div>
             </div>
           </div>
         </nav>

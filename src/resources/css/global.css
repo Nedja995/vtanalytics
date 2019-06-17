@@ -30,3 +30,13 @@ footer.footer a {
   color: red;
   font-size: 1.2em;
 }
+
+/* @media only screen and (max-width: 600px) {
+  .tabs ul {
+    flex-direction: column;
+
+    li {
+      width: 100%;
+    }
+  }
+} */

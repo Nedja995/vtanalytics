@@ -33,6 +33,8 @@ import {
   selectProjectsIsFetching,
 } from '../../redux/reducers/projects';
 
+const emptyFunction = () => {};
+
 export default @connect(state => ({
   projects: selectProjectsList(state),
   isFetching: selectProjectsIsFetching(state),
@@ -114,28 +116,31 @@ class Dashboards extends React.Component {
 
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
-            <div className="columns">
+            <div className="columns has-text-centered">
               {isFetching && <LoadingSpinner />}
-              <h4 className="title is-4 column has-text-centered has-max-width-150">
+              <h4 className="title is-5 column has-max-width-150">
                 Projects
               </h4>
-              <button
-                type="button"
-                className="button has-text-centered is-primary"
-                onClick={this.dispatchFetchProjects}
-              >
-                Refresh
-              </button>
-              <div className="has-max-width-150" />
-              <button
-                className="button has-text-centered is-primary "
-                type="button"
-                onClick={this.onOpenStartProjectModal}
-              >
-                Start new Project
-              </button>
+              <div className="buttons">
+                <button
+                  type="button"
+                  title="Refresh"
+                  className="button has-text-centered"
+                  onClick={this.dispatchFetchProjects}
+                >
+                  <i className="fas fa-sync" />
+                </button>
 
 
+                <button
+                  type="button"
+                  title="New Project"
+                  className="button has-text-centered"
+                  onClick={this.onOpenStartProjectModal}
+                >
+                  <i className="fas fa-folder-plus" />
+                </button>
+              </div>
             </div>
             <Grid
               width={320}
