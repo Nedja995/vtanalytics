@@ -4,6 +4,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import lerpColor from '../../libs/lerp-colors';
 
+import styles from './styles.css';
 import {
   fetchVisualizations,
 } from '../../redux/actions/visualizations';
@@ -62,22 +63,15 @@ const Card = (props) => {
   return (
     <div className="card" {...other} style={{ backgroundColor: getColor(progress) }}>
       <div
+        // id="cardButton"
+        className={`${styles.cardButton}`}
+        tabIndex="0"
         onClick={() => gotoProject(dispatch, history, item)}
         onKeyDown={emptyFunction}
       >
         <header className="card-header">
           <p className="card-header-title">
             {name}
-            {/* <a
-              className="button"
-              onClick={() => gotoProject(dispatch, history, item)}
-              onKeyDown={emptyFunction}
-            >
-              {name}
-            </a> */}
-            {/* <button type="button" onClick={() => gotoProject(dispatch, history, item)}>
-            {name}
-          </button> */}
           </p>
           {isIncomplete(progress) ? `progress: ${progress}` : undefined}
           <a

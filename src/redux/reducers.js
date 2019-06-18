@@ -12,3 +12,4 @@ export { reducer as visualizations } from './reducers/visualizations';
 export { reducer as layouts } from './reducers/layouts';
 export { reducer as editorVisual } from './reducers/editor-visual';
 export { reducer as uiNotifications } from './reducers/ui-notifications';
+export { reducer as user } from './reducers/user';

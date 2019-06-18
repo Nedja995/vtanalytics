@@ -1,11 +1,31 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
-// import { Link } from 'react-router-dom';
+import { connect } from 'react-redux';
+import { logout } from '../redux/actions/user';
+import {
+  selectUserDisplayName,
+  selectUserIsAuthenticated,
+} from '../redux/reducers/user';
 
-export default class Header extends PureComponent {
+const emptyFunction = () => {};
+
+export default @connect(state => ({
+  userName: selectUserDisplayName(state) || 'User',
+  isAuthenticated: selectUserIsAuthenticated(state),
+}))
+class Header extends PureComponent {
   static propTypes = {
     history: PropTypes.object.isRequired,
+    dispatch: PropTypes.func,
+    userName: PropTypes.string,
+    isAuthenticated: PropTypes.bool,
   };
+
+  static defaultProps = {
+    dispatch: () => {},
+    userName: 'User',
+    isAuthenticated: false,
+  }
 
   constructor(props) {
     super(props);
@@ -34,8 +54,17 @@ export default class Header extends PureComponent {
     this.setState({ open: false });
   }
 
+  dispatchLogout = () => {
+    const { dispatch } = this.props;
+    dispatch(logout());
+  }
+
   render() {
     const { open } = this.state;
+    const {
+      userName,
+      isAuthenticated,
+    } = this.props;
     return (
       <nav className="navbar" role="navigation" aria-label="main navigation">
         <div className="navbar-brand">
@@ -64,9 +93,40 @@ export default class Header extends PureComponent {
           <a className="navbar-item is-link" onClick={() => this.goto('/dashboards')}>
                 Dashboards
           </a>
-          <a className="navbar-item is-link" onClick={() => this.goto('/login')}>
+
+          {/* USER  */}
+          <div
+            className="navbar-end has-margin-right-30"
+            style={{
+              zIndex: 1111,
+            }}
+          >
+            <div className="navbar-item has-dropdown is-hoverable has-margin-5">
+              <a className="navbar-link">
+                {userName}
+              </a>
+              <div className="navbar-dropdown has-width-200">
+                {isAuthenticated ? (
+                  <a
+                    className="navbar-item is-link"
+                    onClick={this.dispatchLogout}
+                    onKeyDown={emptyFunction}
+                  >
+              Logout
+                  </a>
+                ) : (
+                  <a
+                    className="navbar-item is-link"
+                    onClick={() => this.goto('/login')}
+                    onKeyDown={() => {}}
+                  >
                 Login
-          </a>
+                  </a>
+
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </nav>
     );

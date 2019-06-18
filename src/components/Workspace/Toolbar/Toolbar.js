@@ -161,7 +161,7 @@ class Toolbar extends PureComponent {
     } = this.props;
     // console.log('render');
     return (
-      <nav className="navbar is-light" role="navigation" aria-label="main navigation">
+      <nav className="navbar is-light" role="navigation" aria-label="main navigation" style={{ zIndex: 1 }}>
         <div className="navbar-brand">
           {/* <b className="navbar-item">Layout</b> */}
           <button

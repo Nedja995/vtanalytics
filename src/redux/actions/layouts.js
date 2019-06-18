@@ -5,26 +5,20 @@ import { createActionThunk } from 'redux-thunk-actions';
 import {
   FETCH_LAYOUTS,
   INVALIDATE_LAYOUTS,
-  SAVE_NEW_LAYOUT,
+  SAVE_NEW_LAYOUT_STARTED,
   SAVE_NEW_LAYOUT_SUCCEEDED,
+  SAVE_NEW_LAYOUT_FAILED,
 } from '../reducers/layouts';
-import { 
-  fbFetchLayouts,
-  fbSaveNewLayout,
-} from '../../libs/firebase';
 import {
-  selectWorkspaceById,
   selectWorkspaceLayouts,
   selectWorkspaceVisualizationsList,
 } from '../reducers/workspaces';
+import { selectUiVisualizationVisualizationId } from '../reducers/ui-visualizations';
+import { selectActiveWorkspaceId } from '../reducers/ui-workspace';
 import {
-  selectUiVisualizationsByIds,
-  selectUiVisualizationVisualizationId,
-  selectUiVisualizationsVisualizationsIds,
-} from '../reducers/ui-visualizations';
-import {
-  selectActiveWorkspaceId,
-} from '../reducers/ui-workspace';
+  fbFetchLayouts,
+  fbSaveNewLayout,
+} from '../../libs/firebase';
 
 export const fetchLayouts = createActionThunk(
   FETCH_LAYOUTS,
@@ -37,7 +31,7 @@ export const invalidateLayouts = () => ({
 
 export const saveNewLayout = name => async (dispatch, getState) => {
   dispatch({
-    type: SAVE_NEW_LAYOUT,
+    type: SAVE_NEW_LAYOUT_STARTED,
   });
   const state = getState();
   const activeWorkspaceId = selectActiveWorkspaceId(state);
@@ -55,8 +49,17 @@ export const saveNewLayout = name => async (dispatch, getState) => {
     visualizationsIds,
     layouts,
   );
-  dispatch({
-    type: SAVE_NEW_LAYOUT_SUCCEEDED,
-  });
-  dispatch(invalidateLayouts());
+  if (res.success) {
+    dispatch({
+      type: SAVE_NEW_LAYOUT_SUCCEEDED,
+    });
+    dispatch(
+      invalidateLayouts(),
+    );
+  } else {
+    dispatch({
+      type: SAVE_NEW_LAYOUT_FAILED,
+      error: res.error,
+    });
+  }
 };

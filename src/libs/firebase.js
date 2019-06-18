@@ -4,6 +4,7 @@ import app from 'firebase/app';
 import 'firebase/database';
 import 'firebase/auth';
 import uuidv4 from 'uuid/v4';
+import { async } from 'q';
 import { replaceAllSubstrings } from './utils';
 
 const config = {
@@ -21,19 +22,67 @@ const projectsRef = databaseRef.child('Projects');
 const chartsRef = databaseRef.child('Visualizations/Twitter');
 const layoutsRef = databaseRef.child('Layouts');
 
+
+export const fbLogin = async (email, password) => {
+  try {
+    const result = await app.auth().signInWithEmailAndPassword(email, password);
+    return {
+      success: true,
+      user: {
+        email: result.user.email,
+        isVerified: result.user.emailVerified,
+        displayName: result.user.displayName,
+        refreshToken: result.user.refreshToken,
+      },
+    };
+  } catch (err) {
+    let ret = {
+      success: false,
+      error: `Login error.\n
+      Code: ${err.code}\n
+      Message: ${err.message}`,
+    };
+    console.log(err.message);
+    if (err.code === 'auth/user-not-found') {
+      ret = {
+        ...ret,
+        errorEmail: 'User not found.',
+      };
+    } else if (err.code === 'auth/wrong-password') {
+      ret = {
+        ...ret,
+        errorPassword: 'Wrong password.',
+      };
+    }
+    return ret;
+  }
+};
+
+export const fbLogout = async () => {
+  try {
+    await app.auth().signOut();
+  } catch (err) {
+    return {
+      success: false,
+      error: `Logout error.\n
+      Code: ${err.code}\n
+      Message: ${err.message}`,
+    };
+  }
+  return {
+    success: true,
+  };
+};
+
 export const fbFetchProjects = async () => {
   const resp = await projectsRef.once('value');
   const val = resp.val();
-  // const projects = dictToArray(val);
   return val;
 };
 
 export const fbFetchLayouts = async () => {
   const resp = await layoutsRef.once('value');
-  // console.log(resp);
   const val = resp.val();
-  // console.log(val);
-  // const layouts = dictToArray(val);
   return val;
 };
 
@@ -52,69 +101,60 @@ export const fbFetchCharts = async () => {
   return val;
 };
 
-export const fbUpdateProject = async (project) => {
-  const {
-    id,
-    visualizations,
-    layouts,
-  } = project;
-  const newData = {
-    id,
-    visualizations,
-    layouts: JSON.parse(JSON.stringify(layouts)),
-  };
-  const res = await projectsRef.child(id).update({
-    ...newData,
-  });
-  return res;
-};
-
-
 export const fbSaveProjectLayout = async (
   projectId,
   visualizations,
   layouts,
   layoutName,
 ) => {
-  const newData = {
-    id: projectId,
-    visualizations,
-    layouts: JSON.parse(JSON.stringify(layouts)),
-    // layouts,
-    layoutName,
-  };
-  await projectsRef.child(projectId).update({
-    ...newData,
-  });
-  if (true) {
+  try {
+    const newData = {
+      id: projectId,
+      visualizations,
+      layouts: JSON.parse(JSON.stringify(layouts)),
+      // layouts,
+      layoutName,
+    };
+    await projectsRef.child(projectId).update({
+      ...newData,
+    });
     return {
       success: true,
     };
+  } catch (err) {
+    return {
+      success: false,
+      error: `Saving projet layout failed!\n
+              Code: ${err.code}\n
+              Message: ${err.message}`,
+    };
   }
-  return {
-    success: false,
-    error: `Saving projet layout failed!\n
-            Firebase error`,
-  };
 };
 
 export const fbSaveNewLayout = async (name, visualizations, layouts) => {
-  const id = uuidv4();
-  const obj = {
-    name,
-    visualizations,
-    layouts,
-  };
-  const json = JSON.stringify(obj);
-  console.log(json);
-  // json = replaceAllSubstrings(json, ':0,', ':{"empty":"empty"},');
-  console.log(json);
-  const obj2 = JSON.parse(json);
-  // json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
-  const res = await layoutsRef.child(id).set({
-    ...obj2,
-  });
-  return res;
+  try {
+    const id = uuidv4();
+    const obj = {
+      name,
+      visualizations,
+      layouts,
+    };
+    const json = JSON.stringify(obj);
+    const obj2 = JSON.parse(json);
+    await layoutsRef.child(id).set({
+      ...obj2,
+    });
+    return {
+      success: true,
+    };
+  } catch (err) {
+    return {
+      success: false,
+      error: `Saving new layout failed!\n
+              Code: ${err.code}\n
+              Message: ${err.message}`,
+    };
+  }
 };
 
 export const fbSaveVisualization = (id, visualizationSpec) => {

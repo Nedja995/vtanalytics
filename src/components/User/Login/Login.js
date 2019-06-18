@@ -1,37 +1,56 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Redirect } from 'react-router-dom';
+import { connect } from 'react-redux';
+
 import GuestLayout from '../../guest-layout';
 import cookie from '../../../libs/cookie';
 import Authenticator from '../../fake-authenticator';
-import { withFirebase } from '../../Firebase';
+// import { withFirebase } from '../../Firebase';
+import { userLogin } from '../../../redux/actions/user';
+import {
+  selectUserError,
+  selectUserIsLogin,
+  selectUserErrorEmail,
+  selectUserErrorPassword,
+} from '../../../redux/reducers/user';
 
+export default @connect(state => ({
+  error: selectUserError(state),
+  errorEmail: selectUserErrorEmail(state),
+  errorPassword: selectUserErrorPassword(state),
+  isLogin: selectUserIsLogin(state),
+}))
 class Login extends React.Component {
   onLoginRedirectUrl = '/dashboard';
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      loaded: false,
-      loggedIn: false,
-      error: '',
-      errorMsg: '',
-    };
-  }
+  static propTypes = {
+    error: PropTypes.string,
+    errorEmail: PropTypes.string,
+    errorPassword: PropTypes.string,
+    isLogin: PropTypes.bool,
+  };
 
-  componentDidMount() {
-    const isLoggedIn = Authenticator.isLoggedIn();
-    if (isLoggedIn) {
-      this.setState({
-        loaded: true,
-        loggedIn: true,
-      });
-    } else {
-      this.setState({
-        loaded: true,
-      });
-    }
-  }
+  static defaultProps = {
+    isLogin: false,
+    error: '',
+    errorEmail: '',
+    errorPassword: '',
+  };
+
+  // componentDidMount() {
+  //   const isLoggedIn = Authenticator.isLoggedIn();
+  //   if (isLoggedIn) {
+  //     this.setState({
+  //       loaded: true,
+  //       loggedIn: true,
+  //     });
+  //   } else {
+  //     this.setState({
+  //       loaded: true,
+  //     });
+  //   }
+  // }
 
   //   handleSubmit(e) {
   //     if (e && e.preventDefault) e.preventDefault();
@@ -52,42 +71,41 @@ class Login extends React.Component {
   //   }
 
   onLogin = (event) => {
+    const { dispatch } = this.props;
     if (event && event.preventDefault) event.preventDefault();
     console.log('login');
-    const { firebase } = this.props;
+    // const { firebase } = this.props;
     const loginData = new FormData(event.target);
     const email = loginData.get('email');
     const password = loginData.get('password');
+    dispatch(userLogin(email, password));
 
-    firebase
-      .doSignInWithEmailAndPassword(email, password)
-      .then(() => {
-        console.log('loggedIn');
-        this.state({ loggedIn: true });
-        // this.setState({ ...INITIAL_STATE });
-        // this.props.history.push(ROUTES.HOME);
-      })
-      .catch((error) => {
-        this.setState({ error });
-      });
+    // firebase
+    //   .doSignInWithEmailAndPassword(email, password)
+    //   .then(() => {
+    //     console.log('loggedIn');
+    //     this.state({ loggedIn: true });
+    //     // this.setState({ ...INITIAL_STATE });
+    //     // this.props.history.push(ROUTES.HOME);
+    //   })
+    //   .catch((error) => {
+    //     this.setState({ error });
+    //   });
 
     event.preventDefault();
   };
 
   render() {
     const {
-      loggedIn,
       error,
-      errorMsg,
-      loaded,
-    } = this.state;
-    const {
+      errorEmail,
+      errorPassword,
       history,
     } = this.props;
-    if (!loaded) return null;
-    if (loggedIn) {
-      return <Redirect push={false} to={this.onLoginRedirectUrl} />;
-    }
+    // if (!loaded) return null;
+    // if (loggedIn) {
+    //   return <Redirect push={false} to={this.onLoginRedirectUrl} />;
+    // }
     return (
       <GuestLayout history={history}>
         <div className="columns is-centered p-t-xl p-r-md p-l-md">
@@ -103,11 +121,12 @@ class Login extends React.Component {
                         defaultValue="demo"
                         id="email"
                         name="email"
-                        className={`input ${error === 'email' ? 'is-danger' : ''}`}
+                        className={`input ${errorEmail === 'email' ? 'is-danger' : ''}`}
                         type="email"
                         placeholder="Username input"
                       />
                     </div>
+                    {errorEmail && (<p className="help is-danger">{errorEmail}</p>)}
                   </label>
                 </div>
                 <div className="field">
@@ -118,11 +137,12 @@ class Login extends React.Component {
                         defaultValue="demo"
                         id="password"
                         name="password"
-                        className={`input ${error === 'password' ? 'is-danger' : ''}`}
+                        className={`input ${errorPassword === 'password' ? 'is-danger' : ''}`}
                         type="password"
                         placeholder="********"
                       />
                     </div>
+                    {errorPassword && (<p className="help is-danger">{errorPassword}</p>)}
                   </label>
                 </div>
                 <div className="field is-grouped">
@@ -136,7 +156,7 @@ class Login extends React.Component {
                 {
                   error !== '' && (
                     <p className="help is-danger">
-                      {errorMsg}
+                      {error}
                     </p>
                   )
                 }
@@ -149,8 +169,3 @@ class Login extends React.Component {
     );
   }
 }
-Login.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types
-  firebase: PropTypes.object.isRequired,
-};
-export default withFirebase(Login);

@@ -1,0 +1,4 @@
+.cardButton:hover, .cardButton:focus{
+  background: rgb(224, 224, 224);
+  cursor: pointer;
+}
