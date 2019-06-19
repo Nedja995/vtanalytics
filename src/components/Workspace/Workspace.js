@@ -296,7 +296,6 @@ class Workspace extends React.Component {
     //   layouts,
     // } = openedProject.meta;
     // console.log('render');
-    console.log(filters);
     return (
       <GuestLayout history={history}>
         <ChangeLayoutModal />

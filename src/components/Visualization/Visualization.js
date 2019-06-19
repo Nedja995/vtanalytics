@@ -321,7 +321,6 @@ class Visualization extends Component {
       }
       const { from } = this;
       const { to } = this;
-      console.log(from);
       if (from === undefined
           || to === undefined) {
         this.dispatchRemoveFilter({
@@ -351,7 +350,6 @@ class Visualization extends Component {
         width,
         height,
       } = this.state;
-      console.log(error);
       const isVegaLite = visualization.isVegaLite || false;
       // // Add high level spec props
       // if (visualization.paddingHorizontal) {

@@ -39,8 +39,8 @@ Column.propTypes = {
 };
 
 export default (props) => {
-  const { children, history } = props;
-  return(
+  const { history } = props;
+  return (
     <GuestLayout history={history}>
       <section className="hero is-medium is-info is-bold">
         <div className="hero-body">
@@ -172,4 +172,4 @@ export default (props) => {
       </section>
     </GuestLayout>
   );
-}
+};

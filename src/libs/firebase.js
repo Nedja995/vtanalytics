@@ -93,11 +93,11 @@ export const fbFetchCharts = async () => {
   // on load from server
   // :{"empty":"empty"} ---> :{}
   // : "{}"  ----> : "{}"
-  let json = JSON.stringify(val);
-  json = replaceAllSubstrings(json, '"schema"', '"$schema"');
-  json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
-  const keys = Object.keys(val);
-  const charts = keys.map(v => Object.assign({}, val[v], { id: v }));
+  // let json = JSON.stringify(val);
+  // json = replaceAllSubstrings(json, '"schema"', '"$schema"');
+  // json = replaceAllSubstrings(json, ':{"empty":"empty"}', ':{}');
+  // const keys = Object.keys(val);
+  // const charts = keys.map(v => Object.assign({}, val[v], { id: v }));
   return val;
 };
 

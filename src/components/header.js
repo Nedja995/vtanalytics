@@ -7,7 +7,7 @@ import {
   selectUserIsAuthenticated,
 } from '../redux/reducers/user';
 
-const emptyFunction = () => {};
+// const emptyFunction = () => {};
 
 export default @connect(state => ({
   userName: selectUserDisplayName(state) || 'User',
@@ -15,6 +15,7 @@ export default @connect(state => ({
 }))
 class Header extends PureComponent {
   static propTypes = {
+    // eslint-disable-next-line react/forbid-prop-types
     history: PropTypes.object.isRequired,
     dispatch: PropTypes.func,
     userName: PropTypes.string,
@@ -66,69 +67,71 @@ class Header extends PureComponent {
       isAuthenticated,
     } = this.props;
     return (
-      <nav className="navbar" role="navigation" aria-label="main navigation">
-        <div className="navbar-brand">
-          {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
-          <button
-            type="button"
-            onClick={this.toggleMenuBar}
-            className={`navbar-burger ${open ? 'is-active' : ''}`}
-            aria-label="menu"
-            aria-expanded="false"
-            style={{
-              background: 'none',
-              border: 'none',
-              outline: 'none',
-            }}
-          >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-          </button>
-        </div>
-        <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
-          <a className="navbar-item is-link" onClick={() => this.goto('/')}>
+      <div>
+        <nav className="navbar" role="navigation" aria-label="main navigation">
+          <div className="navbar-brand">
+            {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
+            <button
+              type="button"
+              onClick={this.toggleMenuBar}
+              className={`navbar-burger ${open ? 'is-active' : ''}`}
+              aria-label="menu"
+              aria-expanded="false"
+              style={{
+                background: 'none',
+                border: 'none',
+                outline: 'none',
+              }}
+            >
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+            </button>
+          </div>
+          <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
+            <a className="navbar-item is-link" onClick={() => this.goto('/')}>
                 Home
-          </a>
-          <a className="navbar-item is-link" onClick={() => this.goto('/dashboards')}>
+            </a>
+            <a className="navbar-item is-link" onClick={() => this.goto('/dashboards')}>
                 Dashboards
-          </a>
+            </a>
 
-          {/* USER  */}
-          <div
-            className="navbar-end has-margin-right-30"
-            style={{
-              zIndex: 1111,
-            }}
-          >
-            <div className="navbar-item has-dropdown is-hoverable has-margin-5">
-              <a className="navbar-link">
-                {userName}
-              </a>
-              <div className="navbar-dropdown has-width-200">
-                {isAuthenticated ? (
-                  <a
-                    className="navbar-item is-link"
-                    onClick={this.dispatchLogout}
-                    onKeyDown={emptyFunction}
-                  >
+            {/* USER  */}
+            <div
+              className="navbar-end has-margin-right-30"
+              style={{
+                zIndex: 1111,
+              }}
+            >
+              <div className="navbar-item has-dropdown is-hoverable has-margin-5">
+                <a className="navbar-link">
+                  {userName}
+                </a>
+                <div className="navbar-dropdown has-width-200">
+                  {isAuthenticated ? (
+                    <a
+                      className="navbar-item is-link"
+                      onClick={this.dispatchLogout}
+                      onKeyDown={emptyFunction}
+                    >
               Logout
-                  </a>
-                ) : (
-                  <a
-                    className="navbar-item is-link"
-                    onClick={() => this.goto('/login')}
-                    onKeyDown={() => {}}
-                  >
+                    </a>
+                  ) : (
+                    <a
+                      className="navbar-item is-link"
+                      onClick={() => this.goto('/login')}
+                      onKeyDown={() => {}}
+                    >
                 Login
-                  </a>
+                    </a>
 
-                )}
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     );
   }
 }
