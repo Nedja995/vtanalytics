@@ -2,6 +2,7 @@
 /* eslint-disable import/prefer-default-export */
 import _ from 'lodash';
 import esclient from './esclient';
+import { addFilters } from './es-utils';
 
 export const esFetchProjectStats = async (projects) => {
   // console.log('fetchProjectsStats');
@@ -73,18 +74,23 @@ const getProjectStats = async (index) => {
   }
 };
 
-export const esFetchVisualizationData = async (index, visSpec) => {
+export const esFetchVisualizationData = async (index, visSpec, filters) => {
   // console.log('esFetchVisualizationData');
   const esQueryBody = Object.assign({}, visSpec.esQueryBody);
-  const query = {
+  let query = {
     index,
     body: esQueryBody,
   };
   try {
+    if (!visSpec.ignoreFilters) {
+      query = addFilters(
+        query,
+        filters,
+      );
+    }
+
     const resp = await esclient.search(query);
-    // console.log(resp);
     const data = _.get(resp, visSpec.responseDataPath, []);
-    // console.log(data);
     return {
       success: true,
       data,

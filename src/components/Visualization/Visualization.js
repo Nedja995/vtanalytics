@@ -24,7 +24,10 @@ import {
   selectUiVisualizationError,
 } from '../../redux/reducers/ui-visualizations';
 import { selectVisualizationById } from '../../redux/reducers/visualizations';
-import { selectWorkspaceESIndex } from '../../redux/reducers/workspaces';
+import {
+  selectWorkspaceESIndex,
+  selectWorkspaceFilters,
+} from '../../redux/reducers/workspaces';
 import {
   selectEditorVisualDidInvalidateData,
   selectEditorVisualIsFetching,
@@ -35,6 +38,7 @@ import {
   selectEditorVisualJson,
   selectEditorVisualEsIndex,
 } from '../../redux/reducers/editor-visual';
+import { addFilter, removeFilter } from '../../redux/actions/workspaces';
 import { fetchEditorVisualizationData } from '../../redux/actions/editor-visual';
 
 const tooltipOptions = {
@@ -69,9 +73,11 @@ const mapStateToProps = (state, ownProps) => {
   // const visualizations = selectUiVisualizationsByIds(state, id);
   return ({
     id,
+    workspaceId,
     isFetching: selectUiVisualizationIsFetching(state, id),
     data: selectUiVisualizationData(state, id),
     visualization: selectVisualizationById(state, visId),
+    filters: selectWorkspaceFilters(state, workspaceId),
     didInvalidate: selectUiVisualizationDidInvalidate(state, id),
     esIndex: selectWorkspaceESIndex(state, workspaceId),
     error: selectUiVisualizationError(state, id),
@@ -81,6 +87,7 @@ export default @connect(mapStateToProps)
 class Visualization extends Component {
   static propTypes = {
     id: PropTypes.string.isRequired,
+    workspaceId: PropTypes.string,
     // eslint-disable-next-line react/forbid-prop-types
     visualization: PropTypes.object.isRequired,
 
@@ -90,6 +97,8 @@ class Visualization extends Component {
     isFetching: PropTypes.bool,
     editorMode: PropTypes.bool,
     error: PropTypes.string,
+    // eslint-disable-next-line react/forbid-prop-types
+    filters: PropTypes.array,
     // eslint-disable-next-line react/forbid-prop-types
     specification: PropTypes.object,
     didInvalidate: PropTypes.bool,
@@ -108,6 +117,7 @@ class Visualization extends Component {
       width: 600,
       height: 600,
       dispatch: () => {},
+      workspaceId: '',
       title: '',
       didInvalidate: false,
       editorMode: false,
@@ -115,10 +125,11 @@ class Visualization extends Component {
       elasticsearch: '',
       esIndex: '',
       error: '',
+      filters: [],
       // uuid: '',
       // filters: [],
       // eslint-disable-next-line no-unused-vars
-      addFilter: ({ name, value }) => {},
+      addFilter: (filter) => {},
       paddingVertical: 0,
       paddingHorizontal: 5,
       isFetching: false,
@@ -157,6 +168,7 @@ class Visualization extends Component {
         data,
         isFetching,
         editorMode,
+        filters,
       } = this.props;
       const {
         // For data fetching
@@ -176,6 +188,13 @@ class Visualization extends Component {
             fetchVisualizationData(id),
           );
         }
+      }
+      if (!_.isEqual(filters, nextProps.filters)
+        && !visualization.ignoreFilters) {
+        dispatch(
+          fetchVisualizationData(id),
+        );
+        return true;
       }
       if (
         width !== nextState.width
@@ -250,13 +269,36 @@ class Visualization extends Component {
     //   return data;
     // }
 
+    dispatchAddFilter = (filter) => {
+      const { dispatch, workspaceId, visualization } = this.props;
+      dispatch(addFilter(workspaceId, {
+        name: filter.name,
+        value: filter.value,
+        esFilterQuery: visualization.esFilterQuery,
+        filterValuesPath: visualization.filterValuesPath,
+      }));
+    };
+
+    dispatchRemoveFilter = (filter) => {
+      const { dispatch, workspaceId } = this.props;
+      dispatch(
+        removeFilter(
+          workspaceId,
+          filter,
+        ),
+      );
+    };
+
     onSignalClick = (...args) => {
       const { visualization } = this.props;
       if (!isNullOrEmpty(visualization.filterName)) {
         if ('key' in args[1]) {
           // HANDLE USUAL CLICK EVENTS
-          const { addFilter } = this.props;
-          addFilter({ name: visualization.filterName, value: args[1].key });
+
+          this.dispatchAddFilter({
+            name: visualization.filterName,
+            value: args[1].key,
+          });
         } else if ('yearmonthdate_key_as_string' in args[1]) {
           // HANDLE DATETIME RANGE EVENT
           const from = args[1].yearmonthdate_key_as_string[0];
@@ -273,14 +315,24 @@ class Visualization extends Component {
     onMouseUp = () => {
       const {
         visualization,
-        addFilter,
       } = this.props;
       if (visualization.type !== 'DatetimeChart') {
         return;
       }
       const { from } = this;
       const { to } = this;
-      addFilter({ name: visualization.filterName, value: [from, to] });
+      console.log(from);
+      if (from === undefined
+          || to === undefined) {
+        this.dispatchRemoveFilter({
+          name: 'daterange',
+        });
+      }
+      this.dispatchAddFilter({
+        name: visualization.filterName,
+        value: [from, to],
+      });
+      // addFilter({ name: visualization.filterName, value: [from, to] });
     }
 
     render() {

@@ -6,30 +6,66 @@ import { ADD_UI_VISUALIZATION } from './ui-visualizations';
 import { addItemToLayouts } from '../../libs/grid-utils';
 
 export const ADD_WORKSPACE = 'ADD_WORKSPACE';
-export const NEW_WORKSPACE = 'workspaces/new';
-export const OPEN_WORKSPACE = 'workspaces/open';
+export const NEW_WORKSPACE = 'NEW_WORKSPACE';
 export const CHANGE_LAYOUTS = 'CHANGE_LAYOUTS';
 export const SET_PREDEFINED_LAYOUT = 'SET_PREDEFINED_LAYOUT';
 export const SET_PROJECT_DEFAULT_LAYOUT = 'SET_PROJECT_DEFAULT_LAYOUT';
 
-const emptyArray = [];
-const emptyObject = {};
-const emptyString = '';
-
-const initialState = {
-  byId: emptyObject,
-};
+export const ADD_WORKSPACE_FILTER = 'ADD_WORKSPACE_FILTER';
+export const REMOVE_WORKSPACE_FILTER = 'REMOVE_WORKSPACE_FILTER';
 
 const initialById = {};
 
+const initialState = {
+  byId: initialById,
+};
+// const initialFilters = [
+//   {
+//     name: 'UserFilter',
+//     value: 'someUsername',
+//   },
+// ];
+
 const initialWorkspace = {
-  id: emptyString,
-  projectId: emptyString,
-  uiVisualizationsIds: emptyArray,
-  layouts: emptyObject,
-  layoutName: emptyString,
-  elasticsearch: emptyString,
-  esIndex: emptyString,
+  id: '',
+  projectId: '',
+  uiVisualizationsIds: [],
+  layouts: {},
+  layoutName: '',
+  elasticsearch: '',
+  esIndex: '',
+  filters: [],
+};
+
+const addFilter = (filters, filter) => {
+  const newFilters = [
+    ...filters,
+  ];
+  if (filter.name === 'daterange') {
+    if (_.find(newFilters, i => i.name === filter.name)) {
+      const index = _.findIndex(newFilters, i => i.name === filter.name);
+      if (index > -1) {
+        newFilters.splice(index, 1, filter);
+      }
+      return [
+        ...newFilters,
+      ];
+    }
+  }
+  if (!_.find(filters, filter)) {
+    return [
+      ...filters,
+      filter,
+    ];
+  }
+  return filters;
+};
+
+const removeDaterange = (filters) => {
+  const index = _.findIndex(filters, i => i.name === 'daterange');
+  if (index > -1) {
+    filters.splice(index, 1);
+  }
 };
 
 
@@ -68,6 +104,28 @@ const workspace = (state = initialWorkspace, action) => {
         uiVisualizationsIds: action.visualizationsIds,
         layoutName: action.layoutName,
       };
+    case ADD_WORKSPACE_FILTER:
+      return {
+        ...state,
+        filters: addFilter(state.filters, action.filter),
+      };
+    case REMOVE_WORKSPACE_FILTER:
+      const filters = [...state.filters];
+      if (action.name === 'daterange') {
+        removeDaterange(filters);
+      } else {
+        const index = _.findIndex(filters,
+          i => i.name === action.filter.name && _.isEqual(i.value, action.filter.value));
+        console.log(index);
+        if (index > -1) {
+          filters.splice(index, 1);
+        }
+        console.log(filters);
+      }
+      return {
+        ...state,
+        filters,
+      };
     default:
       return state;
   }
@@ -75,20 +133,16 @@ const workspace = (state = initialWorkspace, action) => {
 
 const byId = (state = initialById, action) => {
   switch (action.type) {
+    case ADD_WORKSPACE:
     case CHANGE_LAYOUTS:
     case SET_PREDEFINED_LAYOUT:
     case ADD_UI_VISUALIZATION:
     case SET_PROJECT_DEFAULT_LAYOUT:
+    case ADD_WORKSPACE_FILTER:
+    case REMOVE_WORKSPACE_FILTER:
       return {
         ...state,
-        [action.workspaceId]:
-          workspace(state[action.workspaceId], action),
-      };
-    case OPEN_WORKSPACE:
-    case ADD_WORKSPACE:
-      return {
-        ...state,
-        [action.id]: workspace(state[action.id], action),
+        [action.workspaceId]: workspace(state[action.workspaceId], action),
       };
     default:
       return state;
@@ -149,6 +203,14 @@ export const selectWorkspaceVisualizationsList = createCachedSelector(
     }
     return [];
   },
+)(
+  (state, id) => id,
+);
+
+export const selectWorkspaceFilters = createCachedSelector(
+  selectWorkspaces,
+  (state, id) => id,
+  (workspaces, id) => workspaces.byId[id].filters,
 )(
   (state, id) => id,
 );

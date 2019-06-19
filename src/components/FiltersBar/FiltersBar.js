@@ -10,8 +10,8 @@ const FiltersBar = ({ filters, onRemove }) => (
     {filters.map(item => (
       <Button
         key={item.name.concat(item.value)}
-        onRemove={onRemove}
-        {...item}
+        onRemove={() => onRemove({ ...item })}
+        filter={item}
       />
     ))}
   </div>
@@ -20,10 +20,11 @@ FiltersBar.defaultProps = {
   filters: [],
 };
 FiltersBar.propTypes = {
-  filters: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string.isRequried,
-    value: PropTypes.any.isRequired,
-  })),
+  filter: PropTypes.arrayOf(PropTypes.object),
+  // filters: PropTypes.arrayOf(PropTypes.shape({
+  //   name: PropTypes.string.isRequried,
+  //   value: PropTypes.any.isRequired,
+  // })),
   onRemove: PropTypes.func.isRequired,
 };
 

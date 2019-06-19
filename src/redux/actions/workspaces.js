@@ -5,6 +5,8 @@ import {
   CHANGE_LAYOUTS,
   SET_PREDEFINED_LAYOUT,
   SET_PROJECT_DEFAULT_LAYOUT,
+  ADD_WORKSPACE_FILTER,
+  REMOVE_WORKSPACE_FILTER,
   selectWorkspaceById,
   selectWorkspaceProjectId,
 } from '../reducers/workspaces';
@@ -29,6 +31,18 @@ export const changeLayouts = (workspaceId, layouts) => ({
   type: CHANGE_LAYOUTS,
   workspaceId,
   layouts,
+});
+
+export const addFilter = (workspaceId, filter) => ({
+  type: ADD_WORKSPACE_FILTER,
+  workspaceId,
+  filter,
+});
+
+export const removeFilter = (workspaceId, filter) => ({
+  type: REMOVE_WORKSPACE_FILTER,
+  workspaceId,
+  filter,
 });
 
 export const setPredefinedLayout = layoutId => async (dispatch, getState) => {
@@ -92,7 +106,7 @@ export const openWorkspace = id => async (dispatch, getState) => {
     const project = selectProjectById(state, id);
     dispatch({
       type: ADD_WORKSPACE,
-      id,
+      workspaceId: id,
       projectId: project.id,
       name: project.name,
       esIndex: project.index_tweets,

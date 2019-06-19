@@ -17,18 +17,11 @@ import Vizualization from '../Visualization';
 import AddVisualModal from './AddVisualModal';
 import SaveLayoutModal from './SaveLayoutModal';
 import ChangeLayoutModal from './ChangeLayoutModal';
-// import Notifications from '../Notifications';
-
 // import {
 //   changeLayouts,
 // } from '../../actions/workspace';
 // import styles from './styles.css';
 import { OpenedProject } from '../../types/OpenedProject';
-// import {
-//   selectOpenedProject,
-//   selectWorkspace,
-//   selectWorkspaceUiVisualizationsIds,
-// } from '../../selectors';
 import {
   selectActiveWorkspaceId,
   selectIsEditMode,
@@ -42,16 +35,22 @@ import {
   selectWorkspaceLayouts,
   selectWorkspaceUiVisualizationsIds,
   selectWorkspaceVisualizationsList,
+  selectWorkspaceFilters,
 } from '../../redux/reducers/workspaces';
 import {
   changeLayouts,
   loadDefaultProjectLayout,
+  addFilter,
+  removeFilter,
 } from '../../redux/actions/workspaces';
 import {
   selectProjectName,
   selectProjectElasticsearch,
   selectProjectESIndex,
 } from '../../redux/reducers/projects';
+import {
+  invalidateVisualizationsDataByWorkspaceId,
+} from '../../redux/actions/ui-visualizations';
 
 const mapStateToProps = (state) => {
   // console.log(state);
@@ -59,6 +58,9 @@ const mapStateToProps = (state) => {
   const workspaceId = selectActiveWorkspaceId(state);
   const projectId = selectWorkspaceProjectId(state, workspaceId);
   const visualizationsList = selectWorkspaceVisualizationsList(state, workspaceId);
+  const filters = selectWorkspaceFilters(state, workspaceId);
+  // console.log('new');
+  // console.log(filters);
   return ({
     // ...workspace,
     workspaceId,
@@ -68,6 +70,7 @@ const mapStateToProps = (state) => {
     layouts: selectWorkspaceLayouts(state, workspaceId),
     visualizations: visualizationsList,
     projectId,
+    filters,
     // visualizations,
     editMode: selectIsEditMode(state),
     editIsDraggable: selectIsDraggable(state),
@@ -80,6 +83,7 @@ class Workspace extends React.Component {
   static defaultProps = {
     dispatch: () => { },
     layouts: {},
+    filters: [],
     esIndex: '',
     projectName: 'Unamed Project',
     editMode: false,
@@ -94,6 +98,14 @@ class Workspace extends React.Component {
     workspaceId: PropTypes.string.isRequired,
     projectName: PropTypes.string,
     esIndex: PropTypes.string,
+    filters: PropTypes.arrayOf(PropTypes.object),
+    // filters: PropTypes.arrayOf(PropTypes.shape({
+    //   name: PropTypes.string.isRequired,
+    //   value: PropTypes.oneOfType([
+    //     PropTypes.string,
+    //     PropTypes.array,
+    //   ]),
+    // })),
     // eslint-disable-next-line react/forbid-prop-types
     layouts: PropTypes.object,
     // eslint-disable-next-line react/forbid-prop-types
@@ -157,21 +169,32 @@ class Workspace extends React.Component {
     // console.log(nextState);
     const {
       // openedProject,
+      filters,
       layouts,
       visualizations,
       editMode,
       editIsDraggable,
       editIsResizable,
+      dispatch,
+      workspaceId,
     } = this.props;
     const {
       // project,
       // layouts,
       showVisualizations,
     } = this.state;
+    // console.log('props');
+    // console.log(filters);
+    // console.log(nextProps.filters);
+    // if (!_.isEqual(filters, nextProps.filters)) {
+    //   dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
+    //   return true;
+    // }
     if (
       // !_.isEqual(project, nextState.project)
       // || !_.isEqual(openedProject, nextProps.openedProject)
       !_.isEqual(layouts, nextProps.layouts)
+      || !_.isEqual(filters, nextProps.filters)
       || !_.isEqual(visualizations, nextProps.visualizations)
       || editMode !== nextProps.editMode
       || editIsDraggable !== nextProps.editIsDraggable
@@ -194,7 +217,17 @@ class Workspace extends React.Component {
     dispatch(changeLayouts(workspaceId, layouts));
   }
 
-  addFilter = ({ name, value }) => {
+  dispatchAddFilter = (filter) => {
+    const { dispatch, workspaceId } = this.props;
+    dispatch(addFilter(workspaceId, filter));
+  };
+
+  dispatchRemoveFilter = (filter) => {
+    const { dispatch, workspaceId } = this.props;
+    dispatch(removeFilter(workspaceId, filter));
+  };
+
+  addFilter = (filter) => {
     let { filters } = this.state;
     filters = filters.slice();
     // console.log(`add filter ${name}`);
@@ -202,10 +235,10 @@ class Workspace extends React.Component {
       // console.log(`from: ${value[0]} - ${value[1]}`);
       filters = filters.filter(el => el.name !== 'daterange');
       if (value[0] !== undefined) {
-        filters.push({ name, value });
+        filters.push(filter);
         this.setState({ filters });
       } else {
-        this.removeFilter({ name, value });
+        this.removeFilter(filter);
       }
     } else if (!filters.some(e => e.name === name && e.value === value)) {
       // filters.length = 0;
@@ -217,12 +250,12 @@ class Workspace extends React.Component {
       // if (name === 'hashtag') {
       //   filters = filters.filter(el => el.name !== 'hashtag');
       // }
-      filters.push({ name, value });
+      filters.push(filter);
       this.setState({ filters });
     }
   }
 
-  removeFilter = ({ name, value }) => {
+  removeFilter = (filter) => {
     let { filters } = this.state;
     filters = filters.slice();
     // console.log(`remove filter ${name}`);
@@ -236,17 +269,18 @@ class Workspace extends React.Component {
 
   onFilterRemove = (name, value) => {
     // console.log(`Remove filter: ${name} - ${value}`);
-    this.removeFilter({ name, value });
+    this.removeFilter(filter);
     // this.setState({ filters });
   }
 
   render() {
     const {
-      filters,
+      // filters,
       // project,
       showVisualizations,
     } = this.state;
     const {
+      filters,
       visualizations,
       // openedProject,
       workspaceId,
@@ -262,6 +296,7 @@ class Workspace extends React.Component {
     //   layouts,
     // } = openedProject.meta;
     // console.log('render');
+    console.log(filters);
     return (
       <GuestLayout history={history}>
         <ChangeLayoutModal />
@@ -295,7 +330,7 @@ class Workspace extends React.Component {
             {' '}
             {projectName}
           </h4> */}
-          {/* <FilterBar filters={filters} onRemove={this.onFilterRemove} /> */}
+          <FilterBar filters={filters} onRemove={this.dispatchRemoveFilter} />
           <div className="full-container">
             {showVisualizations && visualizations && (
               <ResponsiveReactGridLayout

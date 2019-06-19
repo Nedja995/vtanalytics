@@ -11,6 +11,7 @@ export const SAVE_VISUALIZATION = 'SAVE_VISUALIZATION';
 export const SAVE_VISUALIZATION_STARTED = 'SAVE_VISUALIZATION_STARTED';
 export const SAVE_VISUALIZATION_SUCCEEDED = 'SAVE_VISUALIZATION_SUCCEEDED';
 
+
 const emptyObject = {};
 const emptyString = '';
 const emptyArray = [];

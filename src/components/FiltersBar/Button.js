@@ -6,10 +6,13 @@ import styles from './styles.css';
 const Button = (props) => {
   const {
     // key,
-    name,
-    value,
+    filter,
     onRemove,
   } = props;
+  const {
+    name,
+    value,
+  } = filter;
 
   return (
     <div className={`${styles.button}`}>
@@ -21,7 +24,7 @@ const Button = (props) => {
       {' '}
       <button
         type="button"
-        onClick={() => onRemove(name, value)}
+        onClick={() => onRemove(filter)}
       >
         X
       </button>
@@ -31,9 +34,7 @@ const Button = (props) => {
 Button.defaultProps = {
 };
 Button.propTypes = {
-  name: PropTypes.string.isRequired,
-  // eslint-disable-next-line react/forbid-prop-types
-  value: PropTypes.any.isRequired,
+  filter: PropTypes.object.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
 export default Button;

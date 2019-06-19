@@ -16,6 +16,7 @@ import {
 } from '../reducers/ui-workspace';
 import {
   selectWorkspaceESIndex,
+  selectWorkspaceFilters,
 } from '../reducers/workspaces';
 import {
   selectVisualizationById,
@@ -56,7 +57,8 @@ export const fetchVisualizationData = id => async (dispatch, getState) => {
   const esIndex = selectWorkspaceESIndex(state, workspaceId);
   const visualizationId = selectUiVisualizationVisualizationId(state, id);
   const visualization = selectVisualizationById(state, visualizationId);
-  const response = await esFetchVisualizationData(esIndex, visualization);
+  const filters = selectWorkspaceFilters(state, workspaceId);
+  const response = await esFetchVisualizationData(esIndex, visualization, filters);
   if (response.success) {
     // visSpec
     dispatch({
