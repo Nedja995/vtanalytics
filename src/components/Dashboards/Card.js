@@ -25,15 +25,20 @@ const isIncomplete = progress => (progress !== undefined && progress !== 100);
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
 const gotoProject = (dispatch, history, item) => {
-  dispatch(openWorkspace(item.id))
-    .then(() => dispatch(setActiveWorkspace(item.id)))
-    .then(() => dispatch(fetchVisualizations()))
-    .then(() => dispatch(fetchLayouts()))
-    .then(() => {
-      history.push({
-        pathname: '/project',
-      });
-    });
+  history.push({
+    pathname: '/project',
+    search: `?id=${item.id}`,
+  });
+  // dispatch(openWorkspace(item.id))
+  //   .then(() => dispatch(setActiveWorkspace(item.id)))
+  //   .then(() => dispatch(fetchVisualizations()))
+  //   .then(() => dispatch(fetchLayouts()))
+  //   .then(() => {
+  //     history.push({
+  //       pathname: '/project',
+  //       search: `?id=${item.id}`,
+  //     });
+  //   });
 };
 
 const dispatchRemoveProject = (dispatch, id) => {

@@ -172,7 +172,7 @@ export const selectWorkspaceById = createCachedSelector(
   selectWorkspaces,
   (state, id) => id,
   (workspaces, id) => (id in workspaces.byId
-    ? workspaces.byId[id] : undefined),
+    ? { ...workspaces.byId[id], id } : undefined),
 )(
   (state, id) => id,
 );

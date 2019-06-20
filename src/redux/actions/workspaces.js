@@ -71,6 +71,7 @@ export const setPredefinedLayout = layoutId => async (dispatch, getState) => {
 };
 
 export const loadDefaultProjectLayout = () => async (dispatch, getState) => {
+  console.log('loadDefaultProjectLayout');
   const state = getState();
   const workspaceId = selectActiveWorkspaceId(state);
   const projectId = selectWorkspaceProjectId(state, workspaceId);

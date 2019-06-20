@@ -23,7 +23,7 @@ export default [
   },
   {
     path: '/project',
-    exact: true,
+    exact: false,
     component: () => import('../components/Workspace'),
     seo: {
       title: 'Project | VTAnalytics',

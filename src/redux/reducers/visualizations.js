@@ -11,11 +11,6 @@ export const SAVE_VISUALIZATION = 'SAVE_VISUALIZATION';
 export const SAVE_VISUALIZATION_STARTED = 'SAVE_VISUALIZATION_STARTED';
 export const SAVE_VISUALIZATION_SUCCEEDED = 'SAVE_VISUALIZATION_SUCCEEDED';
 
-
-const emptyObject = {};
-const emptyString = '';
-const emptyArray = [];
-
 const initialById = {};
 
 const initialState = {
@@ -26,17 +21,17 @@ const initialState = {
 };
 
 const initialVisualization = {
-  id: emptyString,
-  name: emptyString,
-  type: emptyString,
-  description: emptyString,
-  thumbnail: emptyString,
-  vegaSpec: emptyObject,
-  esQueryBody: emptyObject,
-  responseDataPath: emptyString,
-  filterName: emptyString,
-  esFilterQuery: emptyObject,
-  filterValuesPath: emptyArray,
+  id: '',
+  name: '',
+  type: '',
+  description: '',
+  thumbnail: '',
+  vegaSpec: {},
+  esQueryBody: {},
+  responseDataPath: '',
+  filterName: '',
+  esFilterQuery: {},
+  filterValuesPath: [],
 };
 
 

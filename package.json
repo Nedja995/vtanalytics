@@ -40,6 +40,7 @@
     "jsoneditor": "^5.32.5",
     "loadash": "^1.0.0",
     "prop-types": "^15.7.2",
+    "query-string": "^6.7.0",
     "re-reselect": "^3.1.0",
     "react": "^16.8.5",
     "react-css-grid": "^2.0.0-0",
