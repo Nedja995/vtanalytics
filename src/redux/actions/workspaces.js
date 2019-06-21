@@ -7,6 +7,8 @@ import {
   SET_PROJECT_DEFAULT_LAYOUT,
   ADD_WORKSPACE_FILTER,
   REMOVE_WORKSPACE_FILTER,
+  SET_WORKSPACE,
+  SET_WORKSPACE_FAILED,
   selectWorkspaceById,
   selectWorkspaceProjectId,
 } from '../reducers/workspaces';
@@ -26,6 +28,10 @@ import {
   selectLayoutById,
 } from '../reducers/layouts';
 import { replaceItemsIds } from '../../libs/grid-utils';
+import { fetchVisualizations } from './visualizations';
+import { setActiveWorkspace } from './ui-workspace';
+import { fetchProjects, fetchProjectsStats } from './projects';
+import { fetchLayouts } from './layouts';
 
 export const changeLayouts = (workspaceId, layouts) => ({
   type: CHANGE_LAYOUTS,
@@ -116,3 +122,48 @@ export const openWorkspace = id => async (dispatch, getState) => {
     });
   }
 };
+
+
+export const fetchProjectsData = () => async (dispatch) => {
+  const projects = await dispatch(fetchProjects());
+  await dispatch(fetchProjectsStats(projects))
+    .then(() => dispatch(fetchVisualizations()))
+    .then(() => dispatch(fetchLayouts()));
+  // console.log(projects);
+  return projects;
+};
+
+export const setWorkspaceByProjectName = name => async (dispatch) => {
+  console.log(`setWorkspaceByProjectName: ${name}`);
+  dispatch({
+    type: SET_WORKSPACE,
+    name,
+  });
+  const projects = await dispatch(fetchProjectsData());
+  let project;
+  Object.keys(projects).map((id) => {
+    if (projects[id].name === name) {
+      project = projects[id];
+    }
+  });
+  if (project) {
+    const projectId = project.id;
+    // console.log(`load project id ${projectId}`);
+    await dispatch(openWorkspace(projectId))
+      .then(() => dispatch(setActiveWorkspace(projectId)))
+      .then(() => dispatch(loadDefaultProjectLayout()));
+  } else {
+    console.log(`NO PROJECT NAMED ${name}`);
+    dispatch({
+      type: SET_WORKSPACE_FAILED,
+      error: `Project ${name} does not exist.`,
+    });
+    // dispatch()
+  }
+  // return projects;
+};
+
+export const setWorkspaceByProjectId = id => async dispatch => dispatch(fetchProjectsData())
+  .then(() => dispatch(openWorkspace(id)))
+  .then(() => dispatch(setActiveWorkspace(id)))
+  .then(() => dispatch(loadDefaultProjectLayout()));

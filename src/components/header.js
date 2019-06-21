@@ -6,8 +6,9 @@ import {
   selectUserDisplayName,
   selectUserIsAuthenticated,
 } from '../redux/reducers/user';
+// import { addNotification } from '../redux/actions/ui-notifications';
 
-// const emptyFunction = () => {};
+const emptyFunction = () => { };
 
 export default @connect(state => ({
   userName: selectUserDisplayName(state) || 'User',
@@ -16,14 +17,15 @@ export default @connect(state => ({
 class Header extends PureComponent {
   static propTypes = {
     // eslint-disable-next-line react/forbid-prop-types
-    history: PropTypes.object.isRequired,
+    history: PropTypes.object,
     dispatch: PropTypes.func,
     userName: PropTypes.string,
     isAuthenticated: PropTypes.bool,
   };
 
   static defaultProps = {
-    dispatch: () => {},
+    dispatch: () => { },
+    history: { push: (pathname) => { } },
     userName: 'User',
     isAuthenticated: false,
   }
@@ -90,10 +92,10 @@ class Header extends PureComponent {
           </div>
           <div className={`navbar-menu ${open ? 'is-active' : ''}`}>
             <a className="navbar-item is-link" onClick={() => this.goto('/')}>
-                Home
+              Home
             </a>
-            <a className="navbar-item is-link" onClick={() => this.goto('/dashboards')}>
-                Dashboards
+            <a className="navbar-item is-link" onClick={() => this.goto('/projects')}>
+              Projects
             </a>
 
             {/* USER  */}
@@ -114,16 +116,16 @@ class Header extends PureComponent {
                       onClick={this.dispatchLogout}
                       onKeyDown={emptyFunction}
                     >
-              Logout
+                      Logout
                     </a>
                   ) : (
                     <a
-                      className="navbar-item is-link"
-                      onClick={() => this.goto('/login')}
-                      onKeyDown={() => {}}
-                    >
-                Login
-                    </a>
+                        className="navbar-item is-link"
+                        onClick={() => this.goto('/login')}
+                        onKeyDown={() => { }}
+                      >
+                        Login
+                      </a>
 
                   )}
                 </div>

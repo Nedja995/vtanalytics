@@ -29,7 +29,7 @@ const emptyObject = {};
 
 const initialState = {
   byId: emptyObject,
-  didInvalidate: false,
+  didInvalidate: true,
   isFetching: false,
   isFetchingStats: false,
   isSaving: false,
@@ -188,6 +188,14 @@ export const selectProjectESIndex = createCachedSelector(
   (state, id) => id,
 );
 
+// export const selectProjectsDidInvalidate = createCachedSelector(
+//   selectProjects,
+//   (state, id) => id,
+//   (projects, id) => projects.didInvalidate,
+// )(
+//   (state, id) => id,
+// );
+
 export const selectProjectVisualizations = createCachedSelector(
   selectProjects,
   (state, id) => id,
@@ -215,6 +223,7 @@ export const selectProjectsIsFetching = createSelector(
   [selectProjects],
   projects => projects.isFetching,
 );
+
 export const selectProjectsDidInvalidate = createSelector(
   [selectProjects],
   projects => projects.didInvalidate,

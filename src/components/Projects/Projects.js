@@ -31,29 +31,44 @@ import {
 import {
   selectProjectsList,
   selectProjectsIsFetching,
+  selectProjectsDidInvalidate,
 } from '../../redux/reducers/projects';
 
-const emptyFunction = () => {};
+const emptyFunction = () => { };
 
-export default @connect(state => ({
-  projects: selectProjectsList(state),
-  isFetching: selectProjectsIsFetching(state),
-  isActiveStartProjectModal: selectIsActiveStartProjectModal(state),
-}))
-class Dashboards extends React.Component {
+export default @connect((state, ownProp) => {
+  // console.log(ownProp.loadedData);
+  let projects = selectProjectsList(state);
+  if (!projects || projects.length === 0) {
+    projects = ownProp.loadedData;
+  }
+  // console.log(projects);
+  return ({
+    projects,
+    isFetching: selectProjectsIsFetching(state),
+    isActiveStartProjectModal: selectIsActiveStartProjectModal(state),
+    didInvalidate: selectProjectsDidInvalidate(state),
+  });
+})
+class Projects extends React.Component {
   static defaultProps = {
     dispatch: () => { },
+    history: { push: () => { } },
     projects: [],
     isActiveStartProjectModal: false,
     isFetching: false,
+    didInvalidate: false,
   };
 
   static propTypes = {
     dispatch: PropTypes.func,
     // eslint-disable-next-line react/forbid-prop-types
+    history: PropTypes.object,
+    // eslint-disable-next-line react/forbid-prop-types
     projects: PropTypes.array,
     isActiveStartProjectModal: PropTypes.bool,
     isFetching: PropTypes.bool,
+    didInvalidate: PropTypes.bool,
   };
 
   constructor(props) {
@@ -63,8 +78,8 @@ class Dashboards extends React.Component {
   }
 
   componentDidMount() {
-    const { projects } = this.props;
-    if (projects.length === 0) {
+    const { didInvalidate } = this.props;
+    if (didInvalidate) {
       this.dispatchFetchProjects();
     }
     // this.dispatchFetchLayouts();
@@ -117,7 +132,6 @@ class Dashboards extends React.Component {
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
             <div className="columns has-text-centered">
-              {isFetching && <LoadingSpinner />}
               <h4 className="title is-5 column has-max-width-150">
                 Projects
               </h4>
@@ -142,6 +156,7 @@ class Dashboards extends React.Component {
                 </button>
               </div>
             </div>
+            {isFetching && <LoadingSpinner />}
             <Grid
               width={320}
               gap={24}

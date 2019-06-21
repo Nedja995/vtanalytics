@@ -80,6 +80,24 @@ export const fbFetchProjects = async () => {
   return val;
 };
 
+export const fbFetchProjectByName = async (name) => {
+  console.log(`fbFetchProjectByName: ${name}`);
+  const projects = await fbFetchProjects();
+  const project = projects.find(p => p.name === name);
+  // const resp = await projectsRef.orderByChild('name').equalTo(name).once('value');
+  // console.log(resp);
+  // const val = resp.val();
+  // console.log(val);
+  // const id = Object.keys(val)[0];
+  // const project = {
+  //   ...val[id],
+  //   id,
+  // };
+  console.log(project);
+  return project;
+};
+
+
 export const fbFetchLayouts = async () => {
   const resp = await layoutsRef.once('value');
   const val = resp.val();

@@ -10,6 +10,7 @@ import {
 } from '../reducers/projects';
 import { SAVE_NEW_LAYOUT_FAILED } from '../reducers/layouts';
 import { USER_LOGIN_SUCCEEDED, USER_LOGOUT_SUCCEEDED } from '../reducers/user';
+import { SET_WORKSPACE_FAILED } from '../reducers/workspaces';
 
 const INFO = 'INFO';
 const SUCCESS = 'SUCCESS';
@@ -32,6 +33,7 @@ export default store => next => (action) => {
                                              Message: ${action.payload.code}`));
       break;
     case SAVE_NEW_LAYOUT_FAILED:
+    case SET_WORKSPACE_FAILED:
     case SAVE_PROJECT_LAYOUT_FAILED:
     case FETCH_PROJECTS_STATS_FAILED:
       store.dispatch(addNotification(ERROR, action.error));

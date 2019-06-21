@@ -6,7 +6,7 @@ import { startScrapping } from '../../libs/data/scrapper';
 const emptyFunction = () => {};
 
 class StartProject extends React.Component {
-  onLoginRedirectUrl = '/dashboards';
+  onLoginRedirectUrl = '/projects';
 
   constructor(props) {
     super(props);

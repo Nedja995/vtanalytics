@@ -67,7 +67,7 @@ export default (props) => {
               link="/dashboards"
             />
             {/* <Column
-              title="Dashboards"
+              title="Projects"
               description="Explore dashboard for interesting projects/analysis."
               link="/dashboards"
             /> */}
@@ -95,7 +95,7 @@ export default (props) => {
               title="Project View"
               description="Dynamically add/remove visualizations or make new layout
               with simple drag&drop in the flexible grid layout."
-              link="/howto/project"
+              link="/howto/projects"
             />
             <Column
               title="User Roles"

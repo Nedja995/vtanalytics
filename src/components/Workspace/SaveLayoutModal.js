@@ -82,7 +82,7 @@ class SaveLayoutModal extends Component {
           <div className="is-fullwidth">
             <div className="column is-fullwidth">
               <div className="box">
-                <h1 className="title">Start new project</h1>
+                <h1 className="title">Save New Layout</h1>
                 <form onSubmit={this.handleSubmit}>
                   <div className="field">
                     <label className="label" htmlFor="name">

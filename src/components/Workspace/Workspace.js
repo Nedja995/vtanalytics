@@ -17,6 +17,7 @@ import Toolbar from './Toolbar';
 import Vizualization from '../Visualization';
 import AddVisualModal from './AddVisualModal';
 import SaveLayoutModal from './SaveLayoutModal';
+import LoadingSpinner from '../LoadingSpinner';
 import ChangeLayoutModal from './ChangeLayoutModal';
 import {
   selectActiveWorkspaceId,
@@ -32,10 +33,13 @@ import {
   selectWorkspaceVisualizationsList,
   selectWorkspaceFilters,
   selectWorkspaceById,
+  selectWorkspaceByProjectName,
 } from '../../redux/reducers/workspaces';
 import {
   changeLayouts,
   loadDefaultProjectLayout,
+  setWorkspaceByProjectId,
+  setWorkspaceByProjectName,
   addFilter,
   removeFilter,
 } from '../../redux/actions/workspaces';
@@ -43,41 +47,51 @@ import {
   selectProjectName,
   selectProjectESIndex,
 } from '../../redux/reducers/projects';
-import { loadProjectAndWorkspace } from '../../redux/actions/data';
 
 const mapStateToProps = (state, ownProps) => {
   const values = queryString.parse(ownProps.location.search);
+  // console.log(ownProps);
   let projectId;
   let projectName;
   let workspace;
-  if (values.id) {
-    projectId = values.id;
-    // console.log(`project id: ${projectId}`);
-    workspace = selectWorkspaceById(state, projectId);
-  } else if (values.name) {
+  let workspaceId;
+  if (values.name) {
     projectName = values.name;
+    // console.log(`|Workspace| Open with project name from query ${projectName}`);
+    workspace = selectWorkspaceByProjectName(state, projectName);
+  } else if (values.id) {
+    projectId = values.id;
+    // console.log(`|Workspace| Open with project id from query ${projectId}`);
+    workspace = selectWorkspaceById(state, projectId);
+  } else if (_.get(ownProps, 'match.params.name', undefined) !== undefined) {
+    projectName = _.get(ownProps, 'match.params.name', undefined);
+    // console.log(`|Workspace| Open with project name from arguments ${projectName}`);
+    workspace = selectWorkspaceByProjectName(state, projectName);
+  } else {
+    // console.log('|Workspace| Open active workspace');
+    workspaceId = selectActiveWorkspaceId(state);
   }
+
   // console.log(values.id); // "top"
   // console.log(values.name); // "im"
-  // console.log(workspace);
   // const workspace = selectWorselectEditModekspace(state);
   // workspaceId = selectActiveWorkspaceId(state);
   if (!workspace) {
     // PROJECT NOT LOADED
-    // console.log('dont exists');
     return {
       loaded: false,
-      values,
       projectId,
       projectName,
     };
   }
-  // projectId = selectWorkspaceProjectId(state, workspaceId);
-  const workspaceId = workspace.id;
+  if (workspace) {
+    workspaceId = workspace.id;
+  }
+  if (!projectId) {
+    projectId = selectWorkspaceProjectId(state, workspaceId);
+  }
   const visualizationsList = selectWorkspaceVisualizationsList(state, workspaceId);
   const filters = selectWorkspaceFilters(state, workspaceId);
-  // console.log('new');
-  // console.log(filters);
   return ({
     // ...workspace,
     loaded: true,
@@ -103,9 +117,10 @@ class Workspace extends React.Component {
     loaded: false,
     layouts: {},
     visualizations: [],
+    layoutName: undefined,
     filters: [],
-    esIndex: '',
-    projectId: '',
+    esIndex: undefined,
+    projectId: undefined,
     workspaceId: undefined,
     projectName: undefined,
     editMode: false,
@@ -129,6 +144,8 @@ class Workspace extends React.Component {
     //     PropTypes.array,
     //   ]),
     // })),
+    visualizations: PropTypes.arrayOf(PropTypes.string),
+    layoutName: PropTypes.string,
     // eslint-disable-next-line react/forbid-prop-types
     layouts: PropTypes.object,
     // eslint-disable-next-line react/forbid-prop-types
@@ -136,8 +153,6 @@ class Workspace extends React.Component {
     editMode: PropTypes.bool,
     editIsResizable: PropTypes.bool,
     editIsDraggable: PropTypes.bool,
-    // eslint-disable-next-line react/require-default-props
-    visualizations: PropTypes.arrayOf(PropTypes.string),
   };
 
   constructor(props) {
@@ -150,69 +165,58 @@ class Workspace extends React.Component {
   componentDidMount() {
     const {
       dispatch,
-      visualizations,
       loaded,
+      projectName,
       projectId,
     } = this.props;
-    setTimeout(() => {
-      this.setState({ showVisualizations: true });
-    }, 0);
-    // if (!loaded) {
-    //   dispatch(loadProjectAndWorkspace(projectId));
-    // }
-    // if (visualizations.length === 0) {
-    //   console.log('load default project layout');
-    //   dispatch(loadDefaultProjectLayout());
-    // }
+    // console.log(this.props);
+    // setTimeout(() => {
+    //   this.setState({ showVisualizations: true });
+    // }, 0);
+
+    if (!loaded) {
+      if (projectId) {
+        dispatch(setWorkspaceByProjectId(projectId));
+      } else if (projectName) {
+        dispatch(setWorkspaceByProjectName(projectName));
+      }
+    }
   }
 
   shouldComponentUpdate(nextProps, nextState) {
-    // console.log(nextProps);
-    // console.log(nextState);
     const {
       // openedProject,
       loaded,
       filters,
       layouts,
       visualizations,
+      layoutName,
       editMode,
       editIsDraggable,
       editIsResizable,
+      esIndex,
+      projectName,
       dispatch,
       workspaceId,
       projectId,
     } = this.props;
     const {
-      // project,
-      // layouts,
       showVisualizations,
     } = this.state;
-    // console.log('props');
-    // console.log(filters);
-    // console.log(nextProps.filters);
     // if (!_.isEqual(filters, nextProps.filters)) {
     //   dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
     //   return true;
     // }
-    // if (!loaded) {
-    //   dispatch(loadProjectAndWorkspace(projectId));
-    // }
-    // console.log(nextProps.loaded);
     // console.log(loaded);
-    // if (!loaded) {
-    //   console.log('dispatch');
-    //   dispatch(loadProjectAndWorkspace(projectId));
-    // }
-    // if (loaded && loaded !== nextProps.loaded) {
-    //   if (visualizations.length === 0) {
-    //     console.log('load default project layout');
-    //     dispatch(loadDefaultProjectLayout());
-    //   }
-    // }
+    // console.log(nextProps.loaded);
     if (
       // !_.isEqual(project, nextState.project)
       // || !_.isEqual(openedProject, nextProps.openedProject)
       !_.isEqual(layouts, nextProps.layouts)
+      || layoutName !== nextProps.layoutName
+      || projectName !== nextProps.projectName
+      || esIndex !== nextProps.esIndex
+      || projectId !== nextProps.projectId
       || workspaceId !== nextProps.workspaceId
       || loaded !== nextProps.loaded
       || !_.isEqual(filters, nextProps.filters)
@@ -222,26 +226,28 @@ class Workspace extends React.Component {
       || editIsResizable !== nextProps.editIsResizable
       || showVisualizations !== nextState.showVisualizations
     ) {
-      // console.log(nextProps);
+      // console.log('update');
       return true;
     }
     return false;
   }
 
-  componentDidUpdate(prevProps) {
+  async componentDidUpdate(prevProps) {
     const {
       dispatch,
       loaded,
       projectId,
       visualizations,
+      projectName,
     } = this.props;
-    // console.log(prevProps.loaded);
     // console.log(loaded);
-
-    if (!loaded) {
-      console.log('dispatch loadProjectAndWorkspace');
-      dispatch(loadProjectAndWorkspace(projectId));
-    }
+    // if (!loaded) {
+    //   if (projectId) {
+    //     dispatch(setWorkspaceByProjectId(projectId));
+    //   } else if (projectName) {
+    //     dispatch(setWorkspaceByProjectName(projectName));
+    //   }
+    // }
     // if (loaded && visualizations.length === 0) {
     //   console.log('dispatch load default project layout');
     //   // dispatch(loadDefaultProjectLayout());
@@ -269,11 +275,12 @@ class Workspace extends React.Component {
   };
 
   render() {
-    const {
-      // filters,
-      // project,
-      showVisualizations,
-    } = this.state;
+    // const {
+    //   // filters,
+    //   // project,
+    //   showVisualizations,
+    // } = this.state;
+    const showVisualizations = true;
     const {
       filters,
       visualizations,
@@ -285,7 +292,9 @@ class Workspace extends React.Component {
       projectName,
       layouts,
       esIndex,
+      loaded,
     } = this.props;
+
     // console.log('render');
     return (
       <GuestLayout history={history}>
@@ -308,20 +317,19 @@ class Workspace extends React.Component {
         <Toolbar
           workspaceId={workspaceId}
           onSaveToServer={this.onLayoutSaveToServer}
-            // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
+          // onLoadDefault={(visualizations) ? undefined : this.onLoadDefault}
           onLoadDefault={this.onLoadDefault}
           onLoadServer={this.onLoadServer}
           onSaveToLocal={this.onLayoutSaveToLocal}
           onLoadLocal={this.onLoadLocal}
         />
         <section className="m-t-lg">
-          {/* <h4 className="title is-4">
-            Project:
-            {' '}
+          <h4 className="title is-4">
             {projectName}
-          </h4> */}
+          </h4>
           <FilterBar filters={filters} onRemove={this.dispatchRemoveFilter} />
           <div className="full-container">
+            {(!loaded || !showVisualizations || visualizations.length === 0) && (<LoadingSpinner styles={{ position: 'relative' }} />)}
             {showVisualizations && visualizations && (
               <ResponsiveReactGridLayout
                 className="layout"

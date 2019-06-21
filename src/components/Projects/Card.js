@@ -19,15 +19,16 @@ import {
 } from '../../redux/actions/workspaces';
 import { fetchLayouts } from '../../redux/actions/layouts';
 
-const emptyFunction = () => {};
+const emptyFunction = () => { };
 const isIncomplete = progress => (progress !== undefined && progress !== 100);
 
 const getColor = progress => lerpColor('#f96161', '#ffffff', progress / 100);
 
 const gotoProject = (dispatch, history, item) => {
   history.push({
-    pathname: '/project',
-    search: `?id=${item.id}`,
+    // pathname: '/projects',
+    pathname: `/projects/${item.name}`,
+    // search: `?id=${item.id}`,
   });
   // dispatch(openWorkspace(item.id))
   //   .then(() => dispatch(setActiveWorkspace(item.id)))
@@ -35,7 +36,7 @@ const gotoProject = (dispatch, history, item) => {
   //   .then(() => dispatch(fetchLayouts()))
   //   .then(() => {
   //     history.push({
-  //       pathname: '/project',
+  //       pathname: '/projects',
   //       search: `?id=${item.id}`,
   //     });
   //   });
@@ -106,12 +107,14 @@ const Card = (props) => {
 Card.defaultProps = {
   // eslint-disable-next-line no-unused-vars
   // onRemoveFunc: (item) => {},
+  history: { push: item => { } },
+  dispatch: () => { },
 };
 Card.propTypes = {
   // eslint-disable-next-line react/forbid-prop-types
-  history: PropTypes.object.isRequired,
+  history: PropTypes.object,
   // eslint-disable-next-line react/forbid-prop-types
-  dispatch: PropTypes.func.isRequired,
+  dispatch: PropTypes.func,
   item: PropTypes.shape({
     name: PropTypes.string,
     description: PropTypes.string,

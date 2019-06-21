@@ -6,6 +6,8 @@ import { ADD_UI_VISUALIZATION } from './ui-visualizations';
 import { addItemToLayouts } from '../../libs/grid-utils';
 
 export const ADD_WORKSPACE = 'ADD_WORKSPACE';
+export const SET_WORKSPACE = 'SET_WORKSPACE';
+export const SET_WORKSPACE_FAILED = 'SET_WORKSPACE_FAILED';
 export const NEW_WORKSPACE = 'NEW_WORKSPACE';
 export const CHANGE_LAYOUTS = 'CHANGE_LAYOUTS';
 export const SET_PREDEFINED_LAYOUT = 'SET_PREDEFINED_LAYOUT';
@@ -34,6 +36,7 @@ const initialWorkspace = {
   layoutName: '',
   elasticsearch: '',
   esIndex: '',
+  projectName: undefined,
   filters: [],
 };
 
@@ -78,7 +81,7 @@ const workspace = (state = initialWorkspace, action) => {
         projectId: action.projectId,
         elasticsearch: action.elasticsearch,
         esIndex: action.esIndex,
-        name: action.name,
+        projectName: action.name,
       };
     case ADD_UI_VISUALIZATION:
       return {
@@ -175,6 +178,22 @@ export const selectWorkspaceById = createCachedSelector(
     ? { ...workspaces.byId[id], id } : undefined),
 )(
   (state, id) => id,
+);
+
+export const selectWorkspaceByProjectName = createCachedSelector(
+  selectWorkspaces,
+  (state, name) => name,
+  (workspaces, name) => {
+    let ret;
+    Object.keys(workspaces.byId).map((id) => {
+      if (workspaces.byId[id].projectName === name) {
+        ret = { ...workspaces.byId[id], id };
+      }
+    });
+    return ret;
+  },
+)(
+  (state, name) => name,
 );
 
 export const selectWorkspaceProjectId = createCachedSelector(
