@@ -19,6 +19,7 @@ import AddVisualModal from './AddVisualModal';
 import SaveLayoutModal from './SaveLayoutModal';
 import LoadingSpinner from '../LoadingSpinner';
 import ChangeLayoutModal from './ChangeLayoutModal';
+import Quickview from './quickview';
 import {
   selectActiveWorkspaceId,
   selectIsEditMode,
@@ -159,6 +160,7 @@ class Workspace extends React.Component {
     super(props);
     this.state = {
       showVisualizations: false,
+      showQuickView: false,
     };
   }
 
@@ -202,6 +204,7 @@ class Workspace extends React.Component {
     } = this.props;
     const {
       showVisualizations,
+      showQuickView,
     } = this.state;
     // if (!_.isEqual(filters, nextProps.filters)) {
     //   dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
@@ -213,6 +216,7 @@ class Workspace extends React.Component {
       // !_.isEqual(project, nextState.project)
       // || !_.isEqual(openedProject, nextProps.openedProject)
       !_.isEqual(layouts, nextProps.layouts)
+      || showQuickView !== nextState.showQuickView
       || layoutName !== nextProps.layoutName
       || projectName !== nextProps.projectName
       || esIndex !== nextProps.esIndex
@@ -274,12 +278,18 @@ class Workspace extends React.Component {
     dispatch(removeFilter(workspaceId, filter));
   };
 
+  toggleQuickView = () => {
+    const { showQuickView } = this.state;
+    this.setState({ showQuickView: !showQuickView });
+  };
+
   render() {
-    // const {
+    const {
+      showQuickView,
     //   // filters,
     //   // project,
     //   showVisualizations,
-    // } = this.state;
+    } = this.state;
     const showVisualizations = true;
     const {
       filters,
@@ -298,6 +308,7 @@ class Workspace extends React.Component {
     // console.log('render');
     return (
       <GuestLayout history={history}>
+        <Quickview isActive={showQuickView} />
         <ChangeLayoutModal />
         <SaveLayoutModal />
         <AddVisualModal history={history} />
@@ -329,7 +340,7 @@ class Workspace extends React.Component {
           </h4>
           <FilterBar filters={filters} onRemove={this.dispatchRemoveFilter} />
           <div className="full-container">
-            {(!loaded || !showVisualizations || visualizations.length === 0) && (<LoadingSpinner styles={{ position: 'relative' }} />)}
+            {(!loaded || !showVisualizations) && (<LoadingSpinner styles={{ position: 'relative' }} />)}
             {showVisualizations && visualizations && (
               <ResponsiveReactGridLayout
                 className="layout"
@@ -350,6 +361,7 @@ class Workspace extends React.Component {
                       id={viz}
                       filters={filters}
                       addFilter={this.addFilter}
+                      openQickview={this.toggleQuickView}
                     />
                   </div>
                 ))}

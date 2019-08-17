@@ -1,6 +1,9 @@
 // Bulma CSS for light weight CSS. One can any css framework
 import './resources/css/global.scss';
 // import 'bulma/css/bulma.min.css';
+// import 'bulma-steps/dist/css/';
+import bulmaSteps from 'bulma-steps/dist/js/bulma-steps';
+import bulmaQuickview from 'bulma-quickview/dist/js/bulma-quickview';
 import 'bulma-helpers/css/bulma-helpers.min.css';
 import 'bulma-switch/dist/css/bulma-switch.min.css';
 import 'bulma-checkradio/dist/css/bulma-checkradio.min.css';
@@ -17,6 +20,7 @@ import thunkMiddleware from 'redux-thunk';
 import * as AppReducers from './redux/reducers';
 import applyAppMiddlewares from './redux/middlewares';
 
+// bulmaSteps.attach();
 
 export default class Client {
   advertiseTimeout = 0;

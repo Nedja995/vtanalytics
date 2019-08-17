@@ -53,26 +53,26 @@ export default [
       description: '',
       // image: SkeletonLoading,
     },
-    // loadData: async ({ match, updateSeo }) => {
-    //   const { params } = match;
-    //   const project = await getProjectByName(params.name);
-    //   // const project = await fbFetchProjectByName(params.name);
-    //   // console.log(project2);
-    //   if (project) {
-    //     project.description = project.description || '';
-    //     updateSeo({
-    //       title: project.name,
-    //       description: `${project.layoutName}\n
-    //                     ${project.description}`,
-    //       keywords: [
-    //         ...project.description.split(' '),
-    //         ...keywords,
-    //         project.name,
-    //       ],
-    //     });
-    //     return project;
-    //   }
-    // },
+    loadData: async ({ match, updateSeo }) => {
+      const { params } = match;
+      const project = await getProjectByName(params.name);
+      // const project = await fbFetchProjectByName(params.name);
+      // console.log(project2);
+      if (project) {
+        project.description = project.description || '';
+        updateSeo({
+          title: project.name,
+          description: `${project.layoutName}\n
+                        ${project.description}`,
+          keywords: [
+            ...project.description.split(' '),
+            ...keywords,
+            project.name,
+          ],
+        });
+        return project;
+      }
+    },
   },
   {
     path: '/startProject',
@@ -90,6 +90,15 @@ export default [
     seo: {
       title: 'Edit Visualization | VEDashboard',
       description: 'Edit or make new visualization',
+    },
+  },
+  {
+    path: '/project/new',
+    exact: true,
+    component: () => import('../containers/NewProject'),
+    seo: {
+      title: 'New Project | VEDashboard',
+      description: 'Make new project in VEDDashbaord',
     },
   },
 ];

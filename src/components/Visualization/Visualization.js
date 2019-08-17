@@ -14,6 +14,7 @@ import styles from './styles.css';
 // import getFiltersQuery from './filters';
 import LoadingSpinner from '../LoadingSpinner';
 
+
 import { fetchVisualizationData } from '../../redux/actions/ui-visualizations';
 import {
   selectUiVisualizationDidInvalidate,
@@ -341,6 +342,7 @@ class Visualization extends Component {
         data,
         isFetching,
         error,
+        openQickview,
       } = this.props;
       const {
         paddingVertical,
@@ -358,7 +360,7 @@ class Visualization extends Component {
       // if (visualization.paddingVertical) {
       //   paddingVertical += visualization.paddingVertical;
       // }
-      // console.log('render');
+      // console.log(data);
       return (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions
         <div
@@ -368,7 +370,19 @@ class Visualization extends Component {
           {isFetching && (<LoadingSpinner />)}
           {error.length > 0 && ErrorBar(error)}
           {/* <StatusBar type="ERROR" text="HELLLOO" /> */}
-          <div className={`${styles.title}`}>{title}</div>
+          <div className={`${styles.title}`}>
+            {title}
+          </div>
+          <button
+            type="button"
+            className={`button is-link ${styles.openQuickviewIcon}`}
+            onClick={openQickview}
+          >
+            <span className="icon">
+              <i className="fas fa-lg fa-cogs is-large" />
+            </span>
+          </button>
+
           {data && (isVegaLite
             ? (
               <VegaLite

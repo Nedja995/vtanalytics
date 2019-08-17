@@ -88,7 +88,7 @@ export const esFetchVisualizationData = async (index, visSpec, filters) => {
         filters,
       );
     }
-
+    // console.debug(query);
     const resp = await esclient.search(query);
     const data = _.get(resp, visSpec.responseDataPath, []);
     return {

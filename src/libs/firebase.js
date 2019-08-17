@@ -26,6 +26,15 @@ const layoutsRef = databaseRef.child('Layouts');
 export const fbLogin = async (email, password) => {
   try {
     const result = await app.auth().signInWithEmailAndPassword(email, password);
+    // console.log(result);
+    const result2 = await app.auth().currentUser.getIdToken();
+    // console.log(result2);
+    // .then(function(idToken) {
+    //   // Send token to your backend via HTTPS
+    //   // ...
+    // }).catch(function(error) {
+    //   // Handle error
+    // });
     return {
       success: true,
       user: {
@@ -77,6 +86,7 @@ export const fbLogout = async () => {
 export const fbFetchProjects = async () => {
   const resp = await projectsRef.once('value');
   const val = resp.val();
+  // console.log(val);
   return val;
 };
 
@@ -93,7 +103,7 @@ export const fbFetchProjectByName = async (name) => {
   //   ...val[id],
   //   id,
   // };
-  console.log(project);
+  // console.log(project);
   return project;
 };
 
@@ -143,6 +153,48 @@ export const fbSaveProjectLayout = async (
     return {
       success: false,
       error: `Saving projet layout failed!\n
+              Code: ${err.code}\n
+              Message: ${err.message}`,
+    };
+  }
+};
+
+export const fbSaveNewProject = async ({
+  name,
+  description,
+  elasticsearch,
+  index_tweets,
+  visualizations,
+  layout,
+  layoutName,
+  progress,
+}) => {
+  try {
+    const id = uuidv4();
+    const obj = {
+      id,
+      name,
+      description,
+      elasticsearch,
+      index_tweets,
+      visualizations,
+      layout,
+      layoutName,
+      progress,
+    };
+    // clean json
+    const obj2 = JSON.parse(JSON.stringify(obj));
+    await projectsRef.child(id).set({
+      ...obj2,
+    });
+    return {
+      success: true,
+      project: obj,
+    };
+  } catch (err) {
+    return {
+      success: false,
+      error: `Saving new project failed!\n
               Code: ${err.code}\n
               Message: ${err.message}`,
     };

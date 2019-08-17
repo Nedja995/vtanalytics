@@ -123,16 +123,16 @@ class EditorVisual extends Component {
           className="columns"
         >
           <div
-            style={{ height: '100vh' }}
+            style={{ height: '100vh', width: '300px' }}
             className="column jsoneditor-react-container"
             ref={this.setEditorRef}
           />
-          <div className="column" style={{ height: '100vh' }}>
+          <div className="column" style={{ height: '100vh', width: '300px' }}>
             asdas
             {json && (
               <Visualization
                 editorMode
-                id={'noid'}
+                id="noid"
                 esIndex="tweets_1od5"
                 specification={json}
               />

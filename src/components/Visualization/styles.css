@@ -13,3 +13,10 @@
 .statusBar {
   width: 100%;
 }
+
+.openQuickviewIcon {
+  right: 5px;
+  top: 5px;
+  position: absolute;
+  background-color: transparent !important;
+}

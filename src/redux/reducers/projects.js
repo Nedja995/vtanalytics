@@ -24,11 +24,13 @@ export const SAVE_PROJECT_LAYOUT_STARTED = 'SAVE_PROJECT_LAYOUT_STARTED';
 export const SAVE_PROJECT_LAYOUT_SUCCEEDED = 'SAVE_PROJECT_LAYOUT_SUCCEEDED';
 export const SAVE_PROJECT_LAYOUT_FAILED = 'SAVE_PROJECT_LAYOUT_FAILED';
 
-const emptyArray = [];
-const emptyObject = {};
+export const NEW_PROJECT = 'NEW_PROJECT';
+export const NEW_PROJECT_STARTED = 'NEW_PROJECT_STARTED';
+export const NEW_PROJECT_SUCCEEDED = 'NEW_PROJECT_SUCCEEDED';
+export const NEW_PROJECT_FAILED = 'NEW_PROJECT_FAILED';
 
 const initialState = {
-  byId: emptyObject,
+  byId: {},
   didInvalidate: true,
   isFetching: false,
   isFetchingStats: false,
@@ -39,11 +41,11 @@ const initialById = {};
 
 const initialProject = {
   id: '',
-  name: 'n1infosa',
+  name: '',
   elasticsearch: '',
   index_tweets: '',
-  visualizations: emptyArray,
-  layouts: emptyObject,
+  visualizations: [],
+  layouts: {},
   layoutName: 'Custom',
   error: '',
 };
@@ -81,9 +83,7 @@ const byId = (state = initialById, action) => {
       });
       return state;
     case FETCH_PROJECTS_STATS_SUCCEEDED:
-      // eslint-disable-next-line array-callback-return
       Object.keys(action.payload).map((id) => {
-        // eslint-disable-next-line no-param-reassign
         state[id] = project(state[id], {
           type: EDIT_PROJECT,
           payload: {
@@ -93,6 +93,11 @@ const byId = (state = initialById, action) => {
         });
       });
       return state;
+    case NEW_PROJECT_SUCCEEDED:
+      return {
+        ...state,
+        [project.id]: project(state[project.id], action),
+      };
     default:
       return state;
   }
@@ -133,6 +138,7 @@ export const reducer = (state = initialState, action) => {
         isFetchingStats: false,
         byId: byId(state.byId, action),
       };
+    case NEW_PROJECT_STARTED:
     case SAVE_PROJECT_LAYOUT_STARTED:
       return {
         ...state,
@@ -142,6 +148,15 @@ export const reducer = (state = initialState, action) => {
       return {
         ...state,
         isSaving: false,
+      };
+    case NEW_PROJECT_SUCCEEDED:
+      return {
+        ...state,
+        isSaving: false,
+        byId: byId(state.byId, {
+          type: ADD_PROJECT,
+          payload: action.project,
+        }),
       };
     default:
       return state;
@@ -218,6 +233,11 @@ export const selectProjectLayoutName = createCachedSelector(
   (state, id) => id,
 );
 
+
+export const selectProjectsIsSaving = createSelector(
+  [selectProjects],
+  projects => projects.isSaving,
+);
 
 export const selectProjectsIsFetching = createSelector(
   [selectProjects],

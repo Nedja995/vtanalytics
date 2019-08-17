@@ -2,8 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Redirect } from 'react-router-dom';
 import { startScrapping } from '../../libs/data/scrapper';
+import Steps from './Steps';
+import styles from './styles.css';
 
-const emptyFunction = () => {};
+const emptyFunction = () => { };
 
 class StartProject extends React.Component {
   onLoginRedirectUrl = '/projects';
@@ -40,6 +42,7 @@ class StartProject extends React.Component {
   // "until": "2019-4-14",
   // "elasticsearch": "localhost:9200",
   // "index_tweets": "tweets_1od52"
+
   render() {
     const {
       error,
@@ -63,88 +66,10 @@ class StartProject extends React.Component {
           onClick={onClose}
           onKeyUp={emptyFunction}
         />
-        <div className="modal-content">
-          <div className="is-fullwidth">
-            <div className="column is-fullwidth">
-              <div className="box">
-                <h1 className="title">Start new project</h1>
-                <form onSubmit={this.handleSubmit}>
-                  <div className="field">
-                    <label className="label" htmlFor="name">
-                    Project name
-                      <div className="control">
-                        <input
-                          defaultValue="projname"
-                          id="name"
-                          name="name"
-                          className={`input ${error === 'name' ? 'is-danger' : ''}`}
-                          type="text"
-                          placeholder="Enter project name"
-                        />
-                      </div>
-                    </label>
-                  </div>
-                  <div className="field">
-                    <label className="label" htmlFor="query">
-                    Query ( #hastag or from:userName )
-                      <div className="control">
-                        <input
-                          defaultValue="demo"
-                          id="query"
-                          name="query"
-                          className={`input ${error === 'query' ? 'is-danger' : ''}`}
-                          type="text"
-                          placeholder="Query input"
-                        />
-                      </div>
-                    </label>
-                  </div>
-                  <div className="field">
-                    <label className="label" htmlFor="since">
-                    Since
-                      <div className="control">
-                        <input
-                          defaultValue="2019-3-1"
-                          id="since"
-                          name="since"
-                          className={`input ${error === 'since' ? 'is-danger' : ''}`}
-                          type="text"
-                          placeholder="Type since date"
-                        />
-                      </div>
-                    </label>
-                  </div>
-                  <div className="field">
-                    <label className="label" htmlFor="until">
-                    Until
-                      <div className="control">
-                        <input
-                          defaultValue="2019-3-5"
-                          id="until"
-                          name="until"
-                          className={`input ${error === 'until' ? 'is-danger' : ''}`}
-                          type="text"
-                          placeholder="Type until date"
-                        />
-                      </div>
-                    </label>
-                  </div>
-                  <div className="field is-grouped">
-                    <div className="control">
-                      <button type="submit" className="button is-link">Start</button>
-                    </div>
-                  </div>
-                  {
-                  error !== '' && (
-                    <p className="help is-danger">
-                      {errorMsg}
-                    </p>
-                  )
-                }
-                </form>
-              </div>
-            </div>
-          </div>
+
+        <div className={`modal-content ${styles.container}`}>
+          <h4 className="title">Create new project</h4>
+          <Steps />
         </div>
         <button
           type="button"
@@ -158,7 +83,7 @@ class StartProject extends React.Component {
 }
 StartProject.defaultProps = {
   isActive: false,
-  onClose: () => {},
+  onClose: () => { },
 };
 StartProject.propTypes = {
   isActive: PropTypes.bool,

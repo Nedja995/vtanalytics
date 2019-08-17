@@ -8,10 +8,15 @@ import {
   SAVE_PROJECT_LAYOUT_STARTED,
   SAVE_PROJECT_LAYOUT_SUCCEEDED,
   SAVE_PROJECT_LAYOUT_FAILED,
+  NEW_PROJECT,
+  NEW_PROJECT_STARTED,
+  NEW_PROJECT_SUCCEEDED,
+  NEW_PROJECT_FAILED,
 } from '../reducers/projects';
 import {
   fbSaveProjectLayout,
   fbFetchProjects,
+  fbSaveNewProject,
 } from '../../libs/firebase';
 import { dbRemoveProject } from '../../libs/server-client';
 import { esFetchProjectStats } from '../../libs/elasticsearch';
@@ -37,13 +42,32 @@ export const fetchProjects = createActionThunk(
 
 export const fetchProjectsStats = createActionThunk(
   FETCH_PROJECTS_STATS,
-  projects => esFetchProjectStats(projects),
+  projects => esFetchProjectStats(Object.assign({}, ...Object.entries(projects).filter(([k, v]) => Boolean(v.elasticsearch)).map(([k, v]) => ({ [k]: v })))),
 );
 
 export const removeProject = createActionThunk(
   REMOVE_PROJECT,
   id => dbRemoveProject(id),
 );
+
+export const saveNewProject = project => async (dispatch) => {
+  dispatch({
+    type: NEW_PROJECT_STARTED,
+    project,
+  });
+  const result = await fbSaveNewProject(project);
+  if (result.success) {
+    dispatch({
+      type: NEW_PROJECT_SUCCEEDED,
+      project: result.project,
+    });
+  } else {
+    dispatch({
+      type: NEW_PROJECT_FAILED,
+      error: result.error,
+    });
+  }
+};
 
 export const saveOpenedProjectLayout = () => async (dispatch, getState) => {
   const state = getState();

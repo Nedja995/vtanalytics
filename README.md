@@ -2,21 +2,40 @@
 # Otwint Dashboard
 Progressive Web Application
 
-### Quick Start
-Install the dependencies:
+### Requirements
+- Elasticsearch
+- Firebase
+
+### Install
+
+1. Install the dependencies:
 ```bash
 npm install
 ```
 
-To start the project run following command in your terminal:
+2. Configure .env (look at `.env.example`) file
+
+### Run
+- Node App
 ```bash
-npm start
+$ npm start
 ```
 
-To build the project run the following command in your terminal:
+- Docker Image
 ```bash
-npm run build
+$ docker run image
 ```
+
+### Build
+1. Build Node App:
+```bash
+$ npm run build
+```
+2. (Optional) Build docker image
+```bash
+$ docker image build
+```
+
 
 ## Troubleshooting
 - Allow Cross-Origin Resource Sharing (CORS)  in `etc/elasticsearch.yml`
@@ -30,6 +49,17 @@ http.cors.allow-headers: X-Requested-With,X-Auth-Token,Content-Type, Content-Len
 ## React-PWA
 Template project
 *[https://github.com/Atyantik/react-pwa](https://github.com/Atyantik/react-pwa)*
+
+### Cheatsheets
+- Run Docker Elasticsearch
+```
+code
+```
+- Run Docker Kibana
+```
+code
+```
+- 
 
 #### License
 This project is licensed under the MIT license, Copyright (c) 2018 [Nedja995](https://github.com/Nedja995/)

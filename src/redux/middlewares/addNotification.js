@@ -7,6 +7,8 @@ import {
   FETCH_PROJECTS_FAILED,
   SAVE_PROJECT_LAYOUT_FAILED,
   FETCH_PROJECTS_STATS_FAILED,
+  NEW_PROJECT_FAILED,
+  NEW_PROJECT_SUCCEEDED,
 } from '../reducers/projects';
 import { SAVE_NEW_LAYOUT_FAILED } from '../reducers/layouts';
 import { USER_LOGIN_SUCCEEDED, USER_LOGOUT_SUCCEEDED } from '../reducers/user';
@@ -28,12 +30,16 @@ export default store => next => (action) => {
     case SAVE_PROJECT_LAYOUT_SUCCEEDED:
       store.dispatch(addNotification(SUCCESS, 'Project layout saved'));
       break;
+    case NEW_PROJECT_SUCCEEDED:
+      store.dispatch(addNotification(SUCCESS, 'Project created successfully'));
+      break;
     case FETCH_PROJECTS_FAILED:
       store.dispatch(addNotification(ERROR, `Database failed.\n
                                              Message: ${action.payload.code}`));
       break;
     case SAVE_NEW_LAYOUT_FAILED:
     case SET_WORKSPACE_FAILED:
+    case NEW_PROJECT_FAILED:
     case SAVE_PROJECT_LAYOUT_FAILED:
     case FETCH_PROJECTS_STATS_FAILED:
       store.dispatch(addNotification(ERROR, action.error));

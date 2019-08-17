@@ -6,7 +6,7 @@ import _ from 'lodash';
 import { connect } from 'react-redux';
 import GuestLayout from '../guest-layout';
 import Card from './Card';
-import StartProject from '../StartProject';
+// import StartProject from '../StartProject';
 import LoadingSpinner from '../LoadingSpinner';
 
 import {
@@ -114,6 +114,11 @@ class Projects extends React.Component {
     dispatch(fetchLayouts());
   }
 
+  gotoNewProject = () => {
+    const { history } = this.props;
+    history.push({ pathname: '/project/new' });
+  };
+
   render() {
     const {
       projects,
@@ -124,10 +129,10 @@ class Projects extends React.Component {
     } = this.props;
     return (
       <GuestLayout history={history}>
-        <StartProject
+        {/* <StartProject
           isActive={isActiveStartProjectModal}
           onClose={this.onCloseStartProjectModal}
-        />
+        /> */}
 
         <section className="m-t-lg">
           <div className="container p-l-md p-r-md">
@@ -150,7 +155,7 @@ class Projects extends React.Component {
                   type="button"
                   title="New Project"
                   className="button has-text-centered"
-                  onClick={this.onOpenStartProjectModal}
+                  onClick={this.gotoNewProject}
                 >
                   <i className="fas fa-folder-plus" />
                 </button>

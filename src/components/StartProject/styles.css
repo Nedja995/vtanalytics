@@ -1,0 +1,9 @@
+.container{
+  background: rgb(255, 255, 255);
+  /* width: 80%;
+  height: 60%; */
+}
+.rows{
+  display: flex;
+  flex-direction: column;
+}
