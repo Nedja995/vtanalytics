@@ -5,8 +5,8 @@ const visualizationType = PropTypes.shape({
   // Curently identifying by this
   type: PropTypes.string.isRequired,
   // Elasticsearch
-  esQueryBody: PropTypes.object.isRequired,
-  responseDataPath: PropTypes.string.isRequired,
+  esQueryBody: PropTypes.object,
+  responseDataPath: PropTypes.string,
   // Vega specifiication
   vegaSpec: PropTypes.object.isRequired,
   isVegaLite: PropTypes.bool,

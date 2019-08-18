@@ -29,6 +29,7 @@ class EditorBar extends PureComponent {
     const { open } = this.state;
     const {
       onSave,
+      onOpenDatasourceModal,
     } = this.props;
     return (
       <div>
@@ -62,6 +63,15 @@ class EditorBar extends PureComponent {
                 Save
               </button>
               )}
+              {onOpenDatasourceModal && (
+              <button
+                type="button"
+                className={`${open ? 'navbar-item' : ''} has-width-150`}
+                onClick={onOpenDatasourceModal}
+              >
+                Datasource
+              </button>
+              )}
             </div>
           </div>
         </nav>
@@ -72,8 +82,10 @@ class EditorBar extends PureComponent {
 
 EditorBar.defaultProps = {
   onSave: undefined,
+  onOpenDatasourceModal: undefined,
 };
 EditorBar.propTypes = {
   onSave: PropTypes.func,
+  onOpenDatasourceModal: PropTypes.func,
 };
 export default EditorBar;

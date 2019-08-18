@@ -7,7 +7,13 @@ export const FETCH_EDITOR_VISUALIZATION_DATA_SUCCEEDED = 'FETCH_EDITOR_VISUALIZA
 export const INVALIDATE_EDITOR_VISUALIZATION_DATA = 'INVALIDATE_EDITOR_VISUALIZATION_DATA';
 export const OPEN_EDITOR_SAVE_MODAL = 'OPEN_EDITOR_SAVE_MODAL';
 export const CLOSE_EDITOR_SAVE_MODAL = 'CLOSE_EDITOR_SAVE_MODAL';
-
+export const OPEN_EDITOR_DATASOURCE_MODAL = 'OPEN_EDITOR_DATASOURCE_MODAL';
+export const CLOSE_EDITOR_DATASOURCE_MODAL = 'CLOSE_EDITOR_DATASOURCE_MODAL';
+export const EDITOR_ENABLE_ELASTICSEARCH = 'EDITOR_ENABLE_ELASTICSEARCH';
+export const EDITOR_DISABLE_ELASTICSEARCH = 'EDITOR_DISABLE_ELASTICSEARCH';
+export const SET_EDITOR_ELASTICSEARCH_DATA = 'SET_EDITOR_ELASTICSEARCH_DATA';
+export const SET_EDITOR_ELASTICSEARCH = 'SET_EDITOR_ELASTICSEARCH';
+export const SET_EDITOR_ELASTICSEARCH_INDEX = 'SET_EDITOR_ELASTICSEARCH_INDEX';
 
 const initialState = {
   // uuid: '',
@@ -16,13 +22,14 @@ const initialState = {
   didInvalidateData: false,
   isFetching: false,
   isActiveSaveModal: false,
+  isActiveDatasourceModal: false,
+  elasticsearchEnabled: false,
   esIndex: '',
   elasticsearch: '',
 };
 
 export const reducer = (state = initialState, action) => {
   switch (action.type) {
-
     case INVALIDATE_EDITOR_VISUALIZATION_DATA:
       return {
         ...state,
@@ -39,6 +46,16 @@ export const reducer = (state = initialState, action) => {
         ...state,
         isActiveSaveModal: false,
       };
+    case OPEN_EDITOR_DATASOURCE_MODAL:
+      return {
+        ...state,
+        isActiveDatasourceModal: true,
+      };
+    case CLOSE_EDITOR_DATASOURCE_MODAL:
+      return {
+        ...state,
+        isActiveDatasourceModal: false,
+      };
     case FETCH_EDITOR_VISUALIZATION_DATA_STARTED:
       return {
         ...state,
@@ -50,6 +67,32 @@ export const reducer = (state = initialState, action) => {
         ...state,
         data: action.payload.data,
         isFetching: false,
+      };
+    case EDITOR_ENABLE_ELASTICSEARCH:
+      return {
+        ...state,
+        elasticsearchEnabled: true,
+      };
+    case EDITOR_DISABLE_ELASTICSEARCH:
+      return {
+        ...state,
+        elasticsearchEnabled: false,
+      };
+    case SET_EDITOR_ELASTICSEARCH:
+      return {
+        ...state,
+        elasticsearch: action.payload,
+      };
+    case SET_EDITOR_ELASTICSEARCH_INDEX:
+      return {
+        ...state,
+        esIndex: action.payload,
+      };
+    case SET_EDITOR_ELASTICSEARCH_DATA:
+      return {
+        ...state,
+        elasticsearch: action.payload.url,
+        esIndex: action.payload.index,
       };
     default:
       return state;
@@ -70,6 +113,17 @@ export const selectEditorVisualIsActiveSaveModal = createSelector(
   [selectEditorVisual],
   editorVisual => editorVisual.isActiveSaveModal,
 );
+
+export const selectEditorVisualIsActiveDatasourceModal = createSelector(
+  [selectEditorVisual],
+  editorVisual => editorVisual.isActiveDatasourceModal,
+);
+
+export const selectEditorEnableElasticsearch = createSelector(
+  [selectEditorVisual],
+  editorVisual => editorVisual.elasticsearchEnabled,
+);
+
 
 export const selectEditorVisualData = createSelector(
   [selectEditorVisual],

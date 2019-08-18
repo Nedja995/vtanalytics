@@ -10,16 +10,20 @@ import Visualization from '../Visualization';
 import TemplateVisualization from './defaultSchema';
 import EditorBar from './EditorBar';
 import SaveConfirmDialog from './SaveConfirmModal';
+import EditorDatasourceModal from './EditorDatasourceModal';
 
 import {
   invalidateEditorVisualizationData,
   openEditorSaveModal,
   closeEditorSaveModal,
+  openEditorDatasourceModal,
+  closeEditorDatasourceModal,
 } from '../../redux/actions/editor-visual';
 import { visualizationType } from '../../types/VisualizationSpec';
 import {
   selectEditorVisualJson,
   selectEditorVisualIsActiveSaveModal,
+  selectEditorVisualIsActiveDatasourceModal,
 } from '../../redux/reducers/editor-visual';
 import { saveVisualization } from '../../redux/actions/visualizations';
 
@@ -28,17 +32,20 @@ import './styles.css';
 export default @connect(state => ({
   json: selectEditorVisualJson(state),
   isActiveSaveModal: selectEditorVisualIsActiveSaveModal(state),
+  isActiveConfigureElasticsearch: selectEditorVisualIsActiveDatasourceModal(state),
 }))
 class EditorVisual extends Component {
   static propTypes = {
     json: visualizationType,
     isActiveSaveModal: PropTypes.bool,
+    isActiveConfigureElasticsearch: PropTypes.bool,
     dispatch: PropTypes.func,
   };
 
   static defaultProps = {
     dispatch: () => { },
     isActiveSaveModal: false,
+    isActiveConfigureElasticsearch: false,
     json: TemplateVisualization,
   }
 
@@ -91,6 +98,17 @@ class EditorVisual extends Component {
     // this.setState({ isActiveSaveModal: false });
   }
 
+  onOpenDatasourceModal = () => {
+    const { dispatch } = this.props;
+    dispatch(openEditorDatasourceModal());
+  }
+
+  onCloseDatasourceModal = () => {
+    const { dispatch } = this.props;
+    dispatch(closeEditorDatasourceModal());
+    // this.setState({ isActiveSaveModal: false });
+  }
+
   onConfirmSave = ({ category }) => {
     const { dispatch, json } = this.props;
     dispatch(saveVisualization(json));
@@ -104,6 +122,7 @@ class EditorVisual extends Component {
     const {
       json,
       isActiveSaveModal,
+      isActiveConfigureElasticsearch,
       history,
     } = this.props;
     // console.log(json);
@@ -112,13 +131,14 @@ class EditorVisual extends Component {
       <GuestLayout history={history}>
         <EditorBar
           onSave={this.onOpenSaveModal}
+          onOpenDatasourceModal={this.onOpenDatasourceModal}
         />
         <SaveConfirmDialog
           isActive={isActiveSaveModal}
           onClose={this.onCloseSaveModal}
           onConfirm={this.onConfirmSave}
         />
-
+        <EditorDatasourceModal />
         <div
           className="columns"
         >

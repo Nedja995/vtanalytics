@@ -38,6 +38,7 @@ import {
   // selectEditorVisualIsActiveSaveModal,
   selectEditorVisualJson,
   selectEditorVisualEsIndex,
+  selectEditorEnableElasticsearch,
 } from '../../redux/reducers/editor-visual';
 import { addFilter, removeFilter } from '../../redux/actions/workspaces';
 import { fetchEditorVisualizationData } from '../../redux/actions/editor-visual';
@@ -58,10 +59,20 @@ const mapStateToProps = (state, ownProps) => {
 
   if (editorMode) {
     // EDITOR MODE PROPS
+    // console.log('editor mode');
+    const enableElasticsearch = selectEditorEnableElasticsearch(state);
+
+    let data;
+    if (enableElasticsearch) {
+      data = selectEditorVisualData(state).data;
+    }
+    // console.log(data);
     return ({
+      editorMode,
       id,
       isFetching: selectEditorVisualIsFetching(state),
-      data: selectEditorVisualData(state),
+      data,
+      enableElasticsearch,
       esIndex: selectEditorVisualEsIndex(state),
       visualization: selectEditorVisualJson(state),
       didInvalidate: selectEditorVisualDidInvalidateData(state),
@@ -94,6 +105,7 @@ class Visualization extends Component {
 
     title: PropTypes.string,
     elasticsearch: PropTypes.string,
+    enableElasticsearch: PropTypes.bool,
     esIndex: PropTypes.string,
     isFetching: PropTypes.bool,
     editorMode: PropTypes.bool,
@@ -123,6 +135,7 @@ class Visualization extends Component {
       didInvalidate: false,
       editorMode: false,
       specification: {},
+      enableElasticsearch: true,
       elasticsearch: '',
       esIndex: '',
       error: '',
@@ -131,8 +144,8 @@ class Visualization extends Component {
       // filters: [],
       // eslint-disable-next-line no-unused-vars
       addFilter: (filter) => {},
-      paddingVertical: 0,
-      paddingHorizontal: 5,
+      paddingVertical: 80,
+      paddingHorizontal: 40,
       isFetching: false,
       data: [],
     }
@@ -343,6 +356,7 @@ class Visualization extends Component {
         isFetching,
         error,
         openQickview,
+        enableElasticsearch,
       } = this.props;
       const {
         paddingVertical,
@@ -389,7 +403,7 @@ class Visualization extends Component {
                 spec={visualization.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
-                data={{ values: data }}
+                data={enableElasticsearch && { values: data }}
                 onSignalClick={this.onSignalClick}
               />
             )
@@ -398,7 +412,7 @@ class Visualization extends Component {
                 spec={visualization.vegaSpec}
                 width={width - paddingVertical}
                 height={height - paddingHorizontal}
-                data={{ table: data }}
+                data={enableElasticsearch && { table: data }}
                 tooltip={new Handler(tooltipOptions).call}
                 onSignalClick={this.onSignalClick}
               />

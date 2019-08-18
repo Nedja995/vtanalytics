@@ -1,7 +1,6 @@
-import { ADD_NOTIFICATION } from '../reducers/ui-notifications';
-import { addNotification } from '../actions/ui-notifications';
-// import { FETCH_VISUALIZATION_DATA_FAILED } from '../reducers/ui-visualizations';
-
+import {
+  addNotification,
+} from '../actions/ui-notifications';
 import {
   SAVE_PROJECT_LAYOUT_SUCCEEDED,
   FETCH_PROJECTS_FAILED,
@@ -10,9 +9,16 @@ import {
   NEW_PROJECT_FAILED,
   NEW_PROJECT_SUCCEEDED,
 } from '../reducers/projects';
-import { SAVE_NEW_LAYOUT_FAILED } from '../reducers/layouts';
-import { USER_LOGIN_SUCCEEDED, USER_LOGOUT_SUCCEEDED } from '../reducers/user';
-import { SET_WORKSPACE_FAILED } from '../reducers/workspaces';
+import {
+  SAVE_NEW_LAYOUT_FAILED,
+} from '../reducers/layouts';
+import {
+  USER_LOGIN_SUCCEEDED,
+  USER_LOGOUT_SUCCEEDED,
+} from '../reducers/user';
+import {
+  SET_WORKSPACE_FAILED,
+} from '../reducers/workspaces';
 
 const INFO = 'INFO';
 const SUCCESS = 'SUCCESS';

@@ -21,7 +21,7 @@ export default class QuickView extends React.PureComponent {
 
   componentDidMount() {
     this.quickview = bulmaQuickview.attach();
-    console.log(this.quickview);
+    // console.log(this.quickview);
   }
 
   render() {
