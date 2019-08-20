@@ -3,7 +3,16 @@
 
 const server_url = process.env.SERVER_URL;
 
-export async function startScrapping(name, query, since, until, elasticsearch, esindex) {
+export async function startScrapping(
+  name,
+  query,
+  isUser,
+  since,
+  until,
+  elasticsearch,
+  esindex,
+  jwt,
+) {
   const payload = {
     Name: name,
     Search: query,
@@ -13,16 +22,17 @@ export async function startScrapping(name, query, since, until, elasticsearch, e
     Index_tweets: esindex,
     Custom_index_tweets: true,
   };
-  console.log('start');
+  console.log('start twint scrapping.');
 
-  console.log(server_url + '/fetch');
+  const url = `${server_url}/fetch/${jwt}`;
   try {
-    const rawResponse = await fetch(server_url + '/fetch', {
+    const rawResponse = await fetch(url, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
         'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json',
+        'Access-Control-Allow-Headers': 'Origin, Content-Type, X-Auth-Token',
       },
       body: JSON.stringify(payload),
     });

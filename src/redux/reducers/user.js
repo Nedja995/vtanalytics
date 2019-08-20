@@ -21,6 +21,7 @@ const initialState = {
   email: '',
   isVerified: false,
   refreshToken: '',
+  jwt: '',
   error: '',
   errorEmail: '',
   errorPassword: '',
@@ -42,6 +43,7 @@ export const reducer = (state = initialState, action) => {
         email: action.user.email,
         isVerified: action.user.isVerified,
         refreshToken: action.user.refreshToken,
+        jwt: action.user.jwt,
         error: '',
         errorEmail: '',
         errorPassword: '',
@@ -116,4 +118,8 @@ export const selectUserErrorEmail = createSelector(
 export const selectUserErrorPassword = createSelector(
   [selectUser],
   user => user.errorPassword,
+);
+export const selectUserJWT = createSelector(
+  [selectUser],
+  user => user.jwt,
 );

@@ -27,7 +27,7 @@ export const fbLogin = async (email, password) => {
   try {
     const result = await app.auth().signInWithEmailAndPassword(email, password);
     // console.log(result);
-    const result2 = await app.auth().currentUser.getIdToken();
+    const jwt = await app.auth().currentUser.getIdToken();
     // console.log(result2);
     // .then(function(idToken) {
     //   // Send token to your backend via HTTPS
@@ -42,6 +42,7 @@ export const fbLogin = async (email, password) => {
         isVerified: result.user.emailVerified,
         displayName: result.user.displayName,
         refreshToken: result.user.refreshToken,
+        jwt,
       },
     };
   } catch (err) {

@@ -10,7 +10,7 @@ import {
 } from '../../redux/actions/visualizations';
 import {
   removeProject,
-} from '../../redux/actions/projects';
+} from '../../redux/actions/server';
 import {
   setActiveWorkspace,
 } from '../../redux/actions/ui-workspace';
@@ -107,7 +107,7 @@ const Card = (props) => {
 Card.defaultProps = {
   // eslint-disable-next-line no-unused-vars
   // onRemoveFunc: (item) => {},
-  history: { push: item => { } },
+  history: { push: (item) => { } },
   dispatch: () => { },
 };
 Card.propTypes = {

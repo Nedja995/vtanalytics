@@ -18,7 +18,7 @@ import {
   fbFetchProjects,
   fbSaveNewProject,
 } from '../../libs/firebase';
-import { dbRemoveProject } from '../../libs/server-client';
+// import { serverRemoveProject } from '../../libs/server-client';
 import { esFetchProjectStats } from '../../libs/elasticsearch';
 import { selectActiveWorkspaceId } from '../reducers/ui-workspace';
 import {
@@ -45,10 +45,10 @@ export const fetchProjectsStats = createActionThunk(
   projects => esFetchProjectStats(Object.assign({}, ...Object.entries(projects).filter(([k, v]) => Boolean(v.elasticsearch)).map(([k, v]) => ({ [k]: v })))),
 );
 
-export const removeProject = createActionThunk(
-  REMOVE_PROJECT,
-  id => dbRemoveProject(id),
-);
+// export const removeProject = createActionThunk(
+//   REMOVE_PROJECT,
+//   id => dbRemoveProject(id),
+// );
 
 export const saveNewProject = project => async (dispatch) => {
   dispatch({

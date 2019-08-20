@@ -7,8 +7,8 @@ import Base from './base';
 import Dataset from './dataset';
 import Layout from './layout';
 import Finish from './finish';
-import { startScrapping } from '../../libs/data/scrapper';
 import { saveNewProject } from '../../redux/actions/projects';
+import { serverCreateTwitterProject } from '../../redux/actions/server';
 import styles from './styles.css';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
@@ -50,6 +50,7 @@ class extends React.PureComponent {
     super(props);
     this.state = {
       name: '',
+      query: '',
       nameError: '',
       description: '',
       descriptionError: '',
@@ -59,9 +60,9 @@ class extends React.PureComponent {
       isTypeCustom: false,
       isTypeTwitterKeyword: true,
       isTypeTwitterUser: false,
-      isDsTypeEmpty: true,
-      isDsTypeExists: false,
-      isDsTypeCreate: false,
+      esIndex: '',
+      since: '2019-07-01',
+      until: '2019-07-06',
     };
   }
 
@@ -86,23 +87,6 @@ class extends React.PureComponent {
     }
     if (isTypeTwitterUser) {
       return TYPE_TWITTER_USER;
-    }
-  };
-
-  getDatasetType = () => {
-    const {
-      isDsTypeEmpty,
-      isDsTypeExists,
-      isDsTypeCreate,
-    } = this.state;
-    if (isDsTypeEmpty) {
-      return DS_TYPE_EMPTY;
-    }
-    if (isDsTypeExists) {
-      return DS_TYPE_EXISTS;
-    }
-    if (isDsTypeCreate) {
-      return DS_TYPE_CREATE;
     }
   };
 
@@ -154,9 +138,8 @@ class extends React.PureComponent {
       description,
     } = this.state;
     const type = this.getProjectType();
-    const datasetType = this.getDatasetType();
-    console.log(`Make new Project. Project: ${type}, dataset: ${datasetType}.`);
-    if (datasetType === DS_TYPE_EMPTY) {
+    console.log(`Make new Project. Project: ${type}`);
+    if (type === TYPE_CUSTOM) {
       // CREATE ONLY IN FIREBASE (or local)
       dispatch(saveNewProject({
         name,
@@ -165,13 +148,28 @@ class extends React.PureComponent {
     } else if (type === TYPE_TWITTER_KEYWORD
               || type === TYPE_TWITTER_USER) {
       // QUERY SCRAPER SERVER TO CREATE PROJECT AND PROCESSES
-      //   await startScrapping(name, query, since, until, process.env.ELASTICSEARCH_URL, esindex);
-
+      const {
+        query,
+        since,
+        until,
+        esIndex,
+      } = this.state;
+      dispatch(serverCreateTwitterProject(
+        name,
+        query,
+        TYPE_TWITTER_USER,
+        since,
+        until,
+        process.env.ELASTICSEARCH_URL,
+        esIndex,
+      ));
+      // await startScrapping(name, name, '2018-05-20', '2018-05-26', 'localhost:9200', )
     }
   };
 
   updateName = (e) => {
-    this.setState({ name: e.target.value });
+    const { value } = e.target;
+    this.setState({ name: value, query: value });
   };
 
   updateDescription = (e) => {
@@ -223,40 +221,13 @@ class extends React.PureComponent {
     }
   };
 
-  updateIsDsTypeEmpty = (e) => {
-    if (e.target.value === 'on') {
-      this.setState({
-        isDsTypeEmpty: true,
-        isDsTypeCreate: false,
-        isDsTypeExists: false,
-      });
-    } else {
-      this.setState({ isDsTypeEmpty: false });
-    }
-  };
+  updateSince = since => this.setState({ since });
 
-  updateIsDsTypeExists = (e) => {
-    if (e.target.value === 'on') {
-      this.setState({
-        isDsTypeExists: true,
-        isDsTypeCreate: false,
-        isDsTypeEmpty: false,
-      });
-    } else {
-      this.setState({ isDsTypeExists: false });
-    }
-  };
+  updateUntil = until => this.setState({ until });
 
-  updateIsDsTypeCreate = (e) => {
-    if (e.target.value === 'on') {
-      this.setState({
-        isDsTypeExists: false,
-        isDsTypeCreate: true,
-        isDsTypeEmpty: false,
-      });
-    } else {
-      this.setState({ isDsTypeCreate: false });
-    }
+  updateQuery = (query) => {
+    console.log(query);
+    this.setState({ query });
   };
 
   render() {
@@ -271,10 +242,10 @@ class extends React.PureComponent {
       isTypeCustom,
       isTypeTwitterKeyword,
       isTypeTwitterUser,
-      isDsTypeEmpty,
-      isDsTypeExists,
-      isDsTypeCreate,
       isSaving,
+      since,
+      until,
+      query,
     } = this.state;
     // console.log(name);
     return (
@@ -317,6 +288,18 @@ class extends React.PureComponent {
                 description={description}
                 updateDescription={this.updateDescription}
                 descriptionError={descriptionError}
+                // type={type}
+                // updateType={this.updateType}
+                // typeError={typeError}
+                // isTypeCustom={isTypeCustom}
+                // isTypeTwitterKeyword={isTypeTwitterKeyword}
+                // isTypeTwitterUser={isTypeTwitterUser}
+                // updateIsTypeCustom={this.updateIsTypeCustom}
+                // updateIsTypeTwitterKeyword={this.updateIsTypeTwitterKeyword}
+                // updateIsTypeTwitterUser={this.updateIsTypeTwitterUser}
+              />
+              <Dataset
+                name={name}
                 type={type}
                 updateType={this.updateType}
                 typeError={typeError}
@@ -326,14 +309,12 @@ class extends React.PureComponent {
                 updateIsTypeCustom={this.updateIsTypeCustom}
                 updateIsTypeTwitterKeyword={this.updateIsTypeTwitterKeyword}
                 updateIsTypeTwitterUser={this.updateIsTypeTwitterUser}
-              />
-              <Dataset
-                isDsTypeEmpty={isDsTypeEmpty}
-                isDsTypeExist={isDsTypeExists}
-                isDsTypeCreate={isDsTypeCreate}
-                updateIsDsTypeEmpty={this.updateIsDsTypeEmpty}
-                updateIsDsTypeCreate={this.updateIsDsTypeCreate}
-                updateIsDsTypeExist={this.updateIsDsTypeExists}
+                query={query}
+                since={since}
+                until={until}
+                updateSince={this.updateSince}
+                updateUntil={this.updateUntil}
+                updateQuery={this.updateQuery}
               />
               <Layout />
               <Finish onFinish={this.onFinish} />

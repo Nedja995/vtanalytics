@@ -74,7 +74,7 @@ export default ({
         </div>
       </div>
     </div>
-    <div className="field is-horizontal">
+    {/* <div className="field is-horizontal">
       <div className="field-label is-normal">
         <label className="label">Type</label>
       </div>
@@ -124,6 +124,6 @@ export default ({
           {typeError && (<p className="help is-danger">{typeError}</p>)}
         </div>
       </div>
-    </div>
+    </div> */}
   </div>
 );
