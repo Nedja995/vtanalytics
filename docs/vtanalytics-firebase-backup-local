@@ -1,0 +1,2627 @@
+{
+  "DBRoles" : {
+    "Administrator" : 100,
+    "Enterpiese" : 40,
+    "Guest" : 0,
+    "Moderator" : 60,
+    "User" : 20
+  },
+  "Layouts" : {
+    "39c14a40-7556-4fe8-9829-88be53ff60e2" : {
+      "layouts" : {
+        "lg" : [ {
+          "h" : 4,
+          "i" : "1f29e00f-70b8-471a-a1f5-11cb3aa0d0e0",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "87b3a07d-2711-43a5-9314-4bec76bf33cb",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 2
+        }, {
+          "h" : 2,
+          "i" : "2688a807-638e-4742-a70b-dc8304498e6b",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "8a9d300a-8ae2-4600-92f0-f1129fecb88a",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 6,
+          "i" : "f793c28f-04a2-495b-8275-5ef07eae06a9",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 6
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "1f29e00f-70b8-471a-a1f5-11cb3aa0d0e0",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "87b3a07d-2711-43a5-9314-4bec76bf33cb",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 2
+        }, {
+          "h" : 2,
+          "i" : "2688a807-638e-4742-a70b-dc8304498e6b",
+          "moved" : false,
+          "static" : false,
+          "w" : 10,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "8a9d300a-8ae2-4600-92f0-f1129fecb88a",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 6,
+          "i" : "f793c28f-04a2-495b-8275-5ef07eae06a9",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 6
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "1f29e00f-70b8-471a-a1f5-11cb3aa0d0e0",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "87b3a07d-2711-43a5-9314-4bec76bf33cb",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 2,
+          "i" : "2688a807-638e-4742-a70b-dc8304498e6b",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 7,
+          "i" : "8a9d300a-8ae2-4600-92f0-f1129fecb88a",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 6,
+          "i" : "f793c28f-04a2-495b-8275-5ef07eae06a9",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 17
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "1f29e00f-70b8-471a-a1f5-11cb3aa0d0e0",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "87b3a07d-2711-43a5-9314-4bec76bf33cb",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 2,
+          "i" : "2688a807-638e-4742-a70b-dc8304498e6b",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "8a9d300a-8ae2-4600-92f0-f1129fecb88a",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 6,
+          "i" : "f793c28f-04a2-495b-8275-5ef07eae06a9",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 16
+        } ]
+      },
+      "name" : "Twitter Media",
+      "visualizations" : [ "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "f3094f0b-4754-448c-8955-e8635e9e51c3", "0078ef95-08d1-4296-b772-40e26c472b8e", "cf8a613c-9552-49a2-8473-606ad7d5a0b6" ]
+    },
+    "610d4ef4-7731-425e-ad77-5f1721bc6eb3" : {
+      "layouts" : {
+        "lg" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : true,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 6,
+          "y" : 2
+        }, {
+          "h" : 5,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 5,
+          "y" : 6
+        } ],
+        "md" : [ {
+          "h" : 2,
+          "i" : "0",
+          "moved" : false,
+          "static" : false,
+          "w" : 10,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "1",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "2",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "3",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 4,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "4",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 10
+        } ],
+        "sm" : [ {
+          "h" : 2,
+          "i" : "ae8aa838-ef0e-4822-8fb9-2641df77af49",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "a9305ec7-ac2b-40f0-860f-d05d7680bdfd",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "bf6d8f21-fb5a-4d5d-9c2e-6d8740ff03a8",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "a2c45ef7-23a8-458a-b022-b76f11162465",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "fb71563e-befe-4e85-80a3-2a7d392f8fa4",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 1,
+          "y" : 15
+        } ],
+        "xs" : [ {
+          "h" : 2,
+          "i" : "ae8aa838-ef0e-4822-8fb9-2641df77af49",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "a9305ec7-ac2b-40f0-860f-d05d7680bdfd",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 15
+        }, {
+          "h" : 4,
+          "i" : "bf6d8f21-fb5a-4d5d-9c2e-6d8740ff03a8",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "a2c45ef7-23a8-458a-b022-b76f11162465",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "fb71563e-befe-4e85-80a3-2a7d392f8fa4",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        } ]
+      },
+      "name" : "Twitter User",
+      "visualizations" : [ "f3094f0b-4754-448c-8955-e8635e9e51c3", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "0078ef95-08d1-4296-b772-40e26c472b8e" ]
+    }
+  },
+  "Projects" : {
+    "0005279c-cbfb-429a-a4a0-0c861cdaba1d" : {
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "0005279c-cbfb-429a-a4a0-0c861cdaba1d",
+      "index_tweets" : "tweets_rs_sputnik",
+      "name" : "rs_sputnik",
+      "progress" : 100.0
+    },
+    "1053afe3-4b23-4b11-9cbc-7e0a2de16ddc" : {
+      "description" : "resultresultresult",
+      "id" : "1053afe3-4b23-4b11-9cbc-7e0a2de16ddc",
+      "layoutName" : "Custom",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 6,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 6,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "resultresult",
+      "visualizations" : [ "16b87061-14e7-42e2-937e-cfb274f64501", "9055df0b-f205-4260-bbee-5a801f14bda9" ]
+    },
+    "2229157c-0034-45d5-9884-e5e40925907f" : {
+      "description" : "Look at N1 Sarajevo publishing content",
+      "elasticsearch" : "192.168.0.16:9200",
+      "id" : "2229157c-0034-45d5-9884-e5e40925907f",
+      "index_tweets" : "tweets_n1infosa",
+      "layoutName" : "Twitter User",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : true,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 7
+        }, {
+          "h" : 5,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 5,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 2
+        }, {
+          "h" : 6,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 7
+        } ],
+        "md" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 10,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 4,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 5,
+          "y" : 10
+        } ],
+        "sm" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 1,
+          "y" : 15
+        } ],
+        "xs" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 5,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 15
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 6
+        }, {
+          "h" : 5,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        } ]
+      },
+      "name" : "n1infosa",
+      "progress" : 100.0,
+      "visualizations" : [ "f3094f0b-4754-448c-8955-e8635e9e51c3", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "0078ef95-08d1-4296-b772-40e26c472b8e" ]
+    },
+    "2b44eb0b-8774-4403-af3b-357b79a37fff" : {
+      "description" : "Vega Showcase visualizations to test this app.\nFirebase only project without elasticsearch server.",
+      "id" : "2b44eb0b-8774-4403-af3b-357b79a37fff",
+      "layoutName" : "Custom",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "Vega Showcase",
+      "visualizations" : [ "16b87061-14e7-42e2-937e-cfb274f64501", "9055df0b-f205-4260-bbee-5a801f14bda9" ]
+    },
+    "a84591f4-560c-4519-9e17-0eeca66c5662" : {
+      "elasticsearch" : "192.168.0.16:9200",
+      "id" : "a84591f4-560c-4519-9e17-0eeca66c5662",
+      "index_tweets" : "tweets_n1infobg",
+      "layoutName" : "Custom",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 5,
+          "x" : 6,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "n1infobg",
+      "progress" : 100.0,
+      "visualizations" : [ "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "a4ae03f1-290a-4817-bbaa-657ed4df6087" ]
+    }
+  },
+  "Visualizations" : {
+    "Twitter" : {
+      "0078ef95-08d1-4296-b772-40e26c472b8e" : {
+        "description" : "Represents most shared medias url",
+        "esFilterQuery" : {
+          "script" : {
+            "script" : {
+              "lang" : "painless",
+              "params" : {
+                "value" : "value"
+              },
+              "source" : "boolean compare(Supplier s, def v) {return s.get() == v;}compare(() -> { def st = doc['tweet.raw'].value;\ndef ret = '';\n\nint start = st.indexOf('http');\nif(start > -1) {\nret = st.substring(start);\n}\nelse {\nstart = st.indexOf('www');\nif(start > -1) {ret = st.substring(start);}\nelse {start = st.indexOf('://');if(start > -1) {ret = st.substring(start);}}\n}\n\nint end = ret.indexOf(' ');\nif(end > -1){ret = ret.substring(0, end - 2);}\n\ndef dStart = ret.indexOf('://');\nif(dStart > -1){ret = ret.substring(dStart + 3);}\n\ndStart = ret.indexOf('www.');\nif(dStart > -1){ret = ret.substring(dStart + 4);}\n\n\ndef dEnd = ret.indexOf('/');\nif(dEnd > -1){ret = ret.substring(0, dEnd);}\n\nreturn ret; }, params.value);"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "medias" : {
+              "terms" : {
+                "exclude" : "\"\"|\"twitter.com\"",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "script" : {
+                  "lang" : "painless",
+                  "source" : "def st = doc['tweet.raw'].value;\ndef ret = '';\n\nint start = st.indexOf('http');\nif(start > -1) {\nret = st.substring(start);\n}\nelse {\nstart = st.indexOf('www');\nif(start > -1) {ret = st.substring(start);}\nelse {start = st.indexOf('://');if(start > -1) {ret = st.substring(start);}}\n}\n\nint end = ret.indexOf(' ');\nif(end > -1){ret = ret.substring(0, end - 2);}\n\ndef dStart = ret.indexOf('://');\nif(dStart > -1){ret = ret.substring(dStart + 3);}\n\ndStart = ret.indexOf('www.');\nif(dStart > -1){ret = ret.substring(dStart + 4);}\n\n\ndef dEnd = ret.indexOf('/');\nif(dEnd > -1){ret = ret.substring(0, dEnd);}\n\nreturn ret;"
+                },
+                "size" : 30,
+                "valueType" : "string"
+              }
+            }
+          }
+        },
+        "filterName" : "media",
+        "filterValuesPath" : [ "script.script.params.value" ],
+        "id" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+        "name" : "Most shared Medias",
+        "responseDataPath" : "aggregations.medias.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/pie.png?alt=media&token=de5652cf-52cb-476d-916c-bf0e4e8c5b84",
+        "type" : "PieChartMedias",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "field" : "doc_count",
+              "sort" : true,
+              "type" : "pie"
+            }, {
+              "as" : "tooltip",
+              "expr" : "datum.key + ' ' + datum.doc_count",
+              "type" : "formula"
+            } ]
+          } ],
+          "height" : 350,
+          "legends" : [ {
+            "encode" : {
+              "symbols" : {
+                "update" : {
+                  "shape" : {
+                    "value" : "square"
+                  }
+                }
+              }
+            },
+            "fill" : "color",
+            "labelFontSize" : 16,
+            "title" : "Legend"
+          } ],
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "stroke" : {
+                  "value" : "#f00"
+                },
+                "tooltip" : {
+                  "signal" : "datum.tooltip"
+                }
+              },
+              "hover" : {
+                "fillOpacity" : [ {
+                  "value" : 0.8
+                } ],
+                "outerRadius" : {
+                  "signal" : "width / 1.9"
+                },
+                "strokeWidth" : {
+                  "value" : 1
+                }
+              },
+              "update" : {
+                "endAngle" : {
+                  "field" : "endAngle"
+                },
+                "fillOpacity" : [ {
+                  "value" : 1
+                } ],
+                "outerRadius" : {
+                  "signal" : "width / 2"
+                },
+                "startAngle" : {
+                  "field" : "startAngle"
+                },
+                "strokeWidth" : {
+                  "value" : 0
+                },
+                "x" : {
+                  "signal" : "width / 2"
+                },
+                "y" : {
+                  "signal" : "height / 2"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "arc"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : {
+              "scheme" : "category20"
+            },
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "arc:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 350
+        }
+      },
+      "16b87061-14e7-42e2-937e-cfb274f64501" : {
+        "description" : "Show basic Vega World Map example.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "users" : {
+              "terms" : {
+                "field" : "username",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "16b87061-14e7-42e2-937e-cfb274f64501",
+        "name" : "Vega World Map example",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.users.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/worldmap.png?alt=media&token=4b130f8c-ff1a-4fee-9157-481345a568c4",
+        "type" : "WorldMap",
+        "vegaSpec" : {
+          "autosize" : "none",
+          "data" : [ {
+            "format" : {
+              "feature" : "countries",
+              "type" : "topojson"
+            },
+            "name" : "world",
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/world-110m.json"
+          }, {
+            "name" : "graticule",
+            "transform" : [ {
+              "step" : [ 15, 15 ],
+              "type" : "graticule"
+            } ]
+          } ],
+          "height" : 500,
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "stroke" : {
+                  "value" : "#ddd"
+                },
+                "strokeWidth" : {
+                  "value" : 1
+                }
+              }
+            },
+            "from" : {
+              "data" : "graticule"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#e5e8d3"
+                },
+                "stroke" : {
+                  "value" : "#bbb"
+                },
+                "strokeWidth" : {
+                  "value" : 0.5
+                }
+              }
+            },
+            "from" : {
+              "data" : "world"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          } ],
+          "projections" : [ {
+            "center" : [ 0, {
+              "signal" : "centerY"
+            } ],
+            "name" : "projection",
+            "rotate" : [ {
+              "signal" : "rotateX"
+            }, 0, 0 ],
+            "scale" : {
+              "signal" : "scale"
+            },
+            "translate" : [ {
+              "signal" : "tx"
+            }, {
+              "signal" : "ty"
+            } ],
+            "type" : "mercator"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "tx",
+            "update" : "width / 2"
+          }, {
+            "name" : "ty",
+            "update" : "height / 2"
+          }, {
+            "name" : "scale",
+            "on" : [ {
+              "events" : {
+                "consume" : true,
+                "type" : "wheel"
+              },
+              "update" : "clamp(scale * pow(1.0005, -event.deltaY * pow(16, event.deltaMode)), 150, 3000)"
+            } ],
+            "value" : 150
+          }, {
+            "name" : "angles",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "[rotateX, centerY]"
+            } ],
+            "value" : [ 0, 0 ]
+          }, {
+            "name" : "cloned",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "copy('projection')"
+            } ]
+          }, {
+            "name" : "start",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "invert(cloned, xy())"
+            } ]
+          }, {
+            "name" : "drag",
+            "on" : [ {
+              "events" : "[mousedown, window:mouseup] > window:mousemove",
+              "update" : "invert(cloned, xy())"
+            } ]
+          }, {
+            "name" : "delta",
+            "on" : [ {
+              "events" : {
+                "signal" : "drag"
+              },
+              "update" : "[drag[0] - start[0], start[1] - drag[1]]"
+            } ]
+          }, {
+            "name" : "rotateX",
+            "on" : [ {
+              "events" : {
+                "signal" : "delta"
+              },
+              "update" : "angles[0] + delta[0]"
+            } ],
+            "value" : 0
+          }, {
+            "name" : "centerY",
+            "on" : [ {
+              "events" : {
+                "signal" : "delta"
+              },
+              "update" : "clamp(angles[1] + delta[1], -60, 60)"
+            } ],
+            "value" : 0
+          } ],
+          "width" : 900
+        }
+      },
+      "32831494-27a8-4d89-b659-bc27dc6496ae" : {
+        "description" : "Vega Showcase. Nested data.",
+        "id" : "32831494-27a8-4d89-b659-bc27dc6496ae",
+        "name" : "Vega Bar-Chart 2",
+        "paddingHorizontal" : 60,
+        "type" : "VegaBarChart",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "axes" : [ {
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "values" : [ {
+              "amount" : 28,
+              "category" : "A"
+            }, {
+              "amount" : 55,
+              "category" : "B"
+            }, {
+              "amount" : 43,
+              "category" : "C"
+            }, {
+              "amount" : 91,
+              "category" : "D"
+            }, {
+              "amount" : 81,
+              "category" : "E"
+            }, {
+              "amount" : 53,
+              "category" : "F"
+            }, {
+              "amount" : 19,
+              "category" : "G"
+            }, {
+              "amount" : 87,
+              "category" : "H"
+            } ]
+          } ],
+          "height" : 200,
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "width" : {
+                  "band" : 1,
+                  "scale" : "xscale"
+                },
+                "x" : {
+                  "field" : "category",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "amount",
+                  "scale" : "yscale"
+                },
+                "y2" : {
+                  "scale" : "yscale",
+                  "value" : 0
+                }
+              },
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "bottom"
+                },
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0
+                }, {
+                  "value" : 1
+                } ],
+                "text" : {
+                  "signal" : "tooltip.amount"
+                },
+                "x" : {
+                  "band" : 0.5,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.category"
+                },
+                "y" : {
+                  "offset" : -2,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.amount"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : 5,
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "category"
+            },
+            "name" : "xscale",
+            "padding" : 0.05,
+            "range" : "width",
+            "round" : true,
+            "type" : "band"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "amount"
+            },
+            "name" : "yscale",
+            "nice" : true,
+            "range" : "height"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "3c875e94-256a-4105-b2fd-22b06cb1938a" : {
+        "description" : "ttttttttttttttttttttttt",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "users" : {
+              "terms" : {
+                "field" : "username",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "3c875e94-256a-4105-b2fd-22b06cb1938a",
+        "name" : "Testgt",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.users.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
+        "type" : "BarChartUsers",
+        "vegaSpec" : {
+          "axes" : [ {
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "values" : [ {
+              "amount" : 28,
+              "category" : "A"
+            }, {
+              "amount" : 55,
+              "category" : "B"
+            }, {
+              "amount" : 43,
+              "category" : "C"
+            }, {
+              "amount" : 91,
+              "category" : "D"
+            }, {
+              "amount" : 81,
+              "category" : "E"
+            }, {
+              "amount" : 53,
+              "category" : "F"
+            }, {
+              "amount" : 19,
+              "category" : "G"
+            }, {
+              "amount" : 87,
+              "category" : "H"
+            } ]
+          } ],
+          "height" : 200,
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "width" : {
+                  "band" : 1,
+                  "scale" : "xscale"
+                },
+                "x" : {
+                  "field" : "category",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "amount",
+                  "scale" : "yscale"
+                },
+                "y2" : {
+                  "scale" : "yscale",
+                  "value" : 0
+                }
+              },
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "bottom"
+                },
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0
+                }, {
+                  "value" : 1
+                } ],
+                "text" : {
+                  "signal" : "tooltip.amount"
+                },
+                "x" : {
+                  "band" : 0.5,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.category"
+                },
+                "y" : {
+                  "offset" : -2,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.amount"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : 5,
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "category"
+            },
+            "name" : "xscale",
+            "padding" : 0.05,
+            "range" : "width",
+            "round" : true,
+            "type" : "band"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "amount"
+            },
+            "name" : "yscale",
+            "nice" : true,
+            "range" : "height"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0" : {
+        "description" : "Represents 30 most frequent words in the tweets.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "tweet" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "words" : {
+              "terms" : {
+                "field" : "tweet",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "size" : 30
+              }
+            }
+          }
+        },
+        "field" : "hashtags",
+        "filterName" : "word",
+        "filterValuesPath" : [ "match_phrase.tweet.query" ],
+        "id" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+        "name" : "Wordcloud of common Words",
+        "responseDataPath" : "aggregations.words.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/wordcloud.png?alt=media&token=37c431a2-4771-45b6-86ff-199b8797f4f4",
+        "type" : "Tweets WordCloud",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : true,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "fontSize" : {
+                "field" : "doc_count"
+              },
+              "fontSizeRange" : [ 16, 56 ],
+              "padding" : 4,
+              "size" : [ 600, 350 ],
+              "text" : {
+                "field" : "key"
+              },
+              "type" : "wordcloud"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fontWeight" : {
+                  "value" : "bold"
+                }
+              },
+              "update" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "alphabetic"
+                },
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "fontSize" : {
+                  "field" : "fontSize"
+                },
+                "fontWeight" : {
+                  "value" : "normal"
+                },
+                "text" : {
+                  "field" : "key"
+                },
+                "x" : {
+                  "field" : "x"
+                },
+                "y" : {
+                  "field" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : [ "#d5a928", "#652c90", "#939597" ],
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "text:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "text:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "text:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 600
+        }
+      },
+      "6b48bc81-5ea0-4b73-bcf3-08d49990092c" : {
+        "description" : "Vega Showcase. Extern Url Vega Source",
+        "id" : "6b48bc81-5ea0-4b73-bcf3-08d49990092c",
+        "name" : "Vega Top-K Plot",
+        "paddingHorizontal" : 60,
+        "type" : "Vega Top-K Plot",
+        "vegaSpec" : {
+          "autosize" : "fit",
+          "axes" : [ {
+            "format" : "$,d",
+            "orient" : "bottom",
+            "scale" : "x",
+            "tickCount" : 5
+          }, {
+            "orient" : "left",
+            "scale" : "y"
+          } ],
+          "data" : [ {
+            "name" : "directors",
+            "transform" : [ {
+              "expr" : "datum.Director != null && datum.Worldwide_Gross != null",
+              "type" : "filter"
+            }, {
+              "as" : [ "Gross" ],
+              "fields" : [ "Worldwide_Gross" ],
+              "groupby" : [ "Director" ],
+              "ops" : [ {
+                "signal" : "op"
+              } ],
+              "type" : "aggregate"
+            }, {
+              "as" : [ "rank" ],
+              "ops" : [ "row_number" ],
+              "sort" : {
+                "field" : "Gross",
+                "order" : "descending"
+              },
+              "type" : "window"
+            }, {
+              "expr" : "datum.rank <= k",
+              "type" : "filter"
+            } ],
+            "url" : "https://raw.githubusercontent.com/vega/vega/master/packages/vega/test/data/movies.json"
+          } ],
+          "height" : 410,
+          "marks" : [ {
+            "encode" : {
+              "update" : {
+                "height" : {
+                  "band" : 1,
+                  "scale" : "y"
+                },
+                "x" : {
+                  "scale" : "x",
+                  "value" : 0
+                },
+                "x2" : {
+                  "field" : "Gross",
+                  "scale" : "x"
+                },
+                "y" : {
+                  "field" : "Director",
+                  "scale" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "directors"
+            },
+            "type" : "rect"
+          } ],
+          "padding" : 5,
+          "scales" : [ {
+            "domain" : {
+              "data" : "directors",
+              "field" : "Gross"
+            },
+            "name" : "x",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "directors",
+              "field" : "Director",
+              "sort" : {
+                "field" : "Gross",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "y",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 30,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "bind" : {
+              "input" : "select",
+              "options" : [ "average", "median", "sum" ]
+            },
+            "name" : "op",
+            "value" : "average"
+          }, {
+            "name" : "label",
+            "value" : {
+              "average" : "Average",
+              "median" : "Median",
+              "sum" : "Total"
+            }
+          } ],
+          "title" : {
+            "anchor" : "start",
+            "frame" : "group",
+            "text" : {
+              "signal" : "'Top Directors by ' + label[op] + ' Worldwide Gross'"
+            }
+          },
+          "width" : 500
+        }
+      },
+      "9055df0b-f205-4260-bbee-5a801f14bda9" : {
+        "description" : "Show basic Vega US Unemployment Map example.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "users" : {
+              "terms" : {
+                "field" : "username",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+        "name" : "Vega US Unemployment Map example",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.users.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/usmap.png?alt=media&token=0f2df041-171d-4aca-8112-f2520c4eaa53",
+        "type" : "Map-US",
+        "vegaSpec" : {
+          "autosize" : "none",
+          "data" : [ {
+            "format" : {
+              "delimiter" : "\t",
+              "parse" : "auto",
+              "type" : "tsv"
+            },
+            "name" : "unemp",
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/unemployment.tsv"
+          }, {
+            "format" : {
+              "feature" : "counties",
+              "type" : "topojson"
+            },
+            "name" : "counties",
+            "transform" : [ {
+              "fields" : [ "id" ],
+              "from" : "unemp",
+              "key" : "id",
+              "type" : "lookup",
+              "values" : [ "rate" ]
+            }, {
+              "expr" : "datum.rate != null",
+              "type" : "filter"
+            } ],
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/us-10m.json"
+          } ],
+          "height" : 500,
+          "legends" : [ {
+            "fill" : "color",
+            "format" : "0.1%",
+            "orient" : "bottom-right",
+            "title" : "Unemployment"
+          } ],
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "tooltip" : {
+                  "signal" : "format(datum.rate, '0.1%')"
+                }
+              },
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "field" : "rate",
+                  "scale" : "color"
+                }
+              }
+            },
+            "from" : {
+              "data" : "counties"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          } ],
+          "projections" : [ {
+            "name" : "projection",
+            "type" : "albersUsa"
+          } ],
+          "scales" : [ {
+            "domain" : [ 0, 0.15 ],
+            "name" : "color",
+            "range" : {
+              "count" : 7,
+              "scheme" : "blues"
+            },
+            "type" : "quantize"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "width" : 960
+        }
+      },
+      "a4ae03f1-290a-4817-bbaa-657ed4df6087" : {
+        "description" : "Represents 30 most frequent hashtags.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "hashtags" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "words" : {
+              "terms" : {
+                "field" : "hashtags",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "size" : 30
+              }
+            }
+          }
+        },
+        "filterName" : "hashtag",
+        "filterValuesPath" : [ "match_phrase.hashtags.query" ],
+        "id" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+        "name" : "Wordcloud of Hashtags",
+        "responseDataPath" : "aggregations.words.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/wordcloud.png?alt=media&token=37c431a2-4771-45b6-86ff-199b8797f4f4",
+        "type" : "Hashtags WordCloud",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : true,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "fontSize" : {
+                "field" : "doc_count"
+              },
+              "fontSizeRange" : [ 16, 56 ],
+              "padding" : 4,
+              "size" : [ 600, 350 ],
+              "text" : {
+                "field" : "key"
+              },
+              "type" : "wordcloud"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fontWeight" : {
+                  "value" : "bold"
+                }
+              },
+              "update" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "alphabetic"
+                },
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "fontSize" : {
+                  "field" : "fontSize"
+                },
+                "fontWeight" : {
+                  "value" : "normal"
+                },
+                "text" : {
+                  "field" : "key"
+                },
+                "x" : {
+                  "field" : "x"
+                },
+                "y" : {
+                  "field" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : [ "#d5a928", "#652c90", "#939597" ],
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "text:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "text:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "text:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 600
+        }
+      },
+      "c5ca9be4-827b-42bf-a8c4-71304aaacbb4" : {
+        "description" : "Show frequent phrases between 2-3 words in tweets content",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "analyzer_shingle" : {
+              "terms" : {
+                "field" : "tweet",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+        "name" : "Frequent phrases in tweets",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.analyzer_shingle.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
+        "type" : "BarChart",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "axes" : [ {
+            "labelFontSize" : 12,
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "labelFontSize" : 12,
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "values" : [ {
+              "doc_count" : 28,
+              "key" : "A"
+            }, {
+              "doc_count" : 55,
+              "key" : "B"
+            }, {
+              "doc_count" : 43,
+              "key" : "C"
+            }, {
+              "doc_count" : 91,
+              "key" : "D"
+            }, {
+              "doc_count" : 81,
+              "key" : "E"
+            }, {
+              "doc_count" : 53,
+              "key" : "F"
+            }, {
+              "doc_count" : 19,
+              "key" : "G"
+            }, {
+              "doc_count" : 87,
+              "key" : "H"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                },
+                "height" : {
+                  "band" : 1,
+                  "scale" : "yscale"
+                },
+                "tooltip" : {
+                  "signal" : "{\"User\": datum.key, \"Tweets\": datum.doc_count}"
+                },
+                "x" : {
+                  "scale" : "xscale",
+                  "value" : 0
+                },
+                "x2" : {
+                  "field" : "doc_count",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "key",
+                  "scale" : "yscale"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "baseline" : {
+                  "value" : "middle"
+                },
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0
+                }, {
+                  "value" : 1
+                } ],
+                "fontSize" : {
+                  "value" : 16
+                },
+                "fontWeight" : {
+                  "value" : "bold"
+                },
+                "text" : {
+                  "signal" : "tooltip.doc_count"
+                },
+                "x" : {
+                  "band" : 1,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.doc_count"
+                },
+                "y" : {
+                  "offset" : 8,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.key"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 2,
+            "left" : 20,
+            "right" : 10,
+            "top" : 5
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "doc_count"
+            },
+            "name" : "xscale",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "key",
+              "sort" : {
+                "field" : "doc_count",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "yscale",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 50,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "click",
+            "on" : [ {
+              "events" : "rect:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "cf8a613c-9552-49a2-8473-606ad7d5a0b6" : {
+        "description" : "Show most active profiles by tweets count",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "users" : {
+              "terms" : {
+                "field" : "username",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+        "name" : "Most Involved Profiles",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.users.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
+        "type" : "BarChartUsers",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "axes" : [ {
+            "labelFontSize" : 12,
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "labelFontSize" : 12,
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "as" : [ "rank" ],
+              "ops" : [ "row_number" ],
+              "sort" : {
+                "field" : "doc_count",
+                "order" : "descending"
+              },
+              "type" : "window"
+            }, {
+              "expr" : "datum.rank <= k",
+              "type" : "filter"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                },
+                "height" : {
+                  "band" : 1,
+                  "scale" : "yscale"
+                },
+                "tooltip" : {
+                  "signal" : "{\"User\": datum.key, \"Tweets\": datum.doc_count}"
+                },
+                "x" : {
+                  "scale" : "xscale",
+                  "value" : 0.1
+                },
+                "x2" : {
+                  "field" : "doc_count",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "key",
+                  "scale" : "yscale"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "baseline" : {
+                  "value" : "middle"
+                },
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0.1
+                }, {
+                  "value" : 1
+                } ],
+                "fontSize" : {
+                  "value" : 16
+                },
+                "fontWeight" : {
+                  "value" : "bold"
+                },
+                "text" : {
+                  "signal" : "tooltip.doc_count"
+                },
+                "x" : {
+                  "band" : 1,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.doc_count"
+                },
+                "y" : {
+                  "offset" : 8,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.key"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 2,
+            "left" : 20,
+            "right" : 10,
+            "top" : 5
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "doc_count"
+            },
+            "name" : "xscale",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "key",
+              "sort" : {
+                "field" : "doc_count",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "yscale",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 50,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "click",
+            "on" : [ {
+              "events" : "rect:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "f0bc3dd7-74c0-4089-b80a-4b2e8b56276c" : {
+        "description" : "Show most active profiles by tweets count",
+        "id" : "f0bc3dd7-74c0-4089-b80a-4b2e8b56276c",
+        "name" : "Vega Bar-Chart",
+        "paddingHorizontal" : 60,
+        "type" : "BarChartUsers",
+        "vegaSpec" : {
+          "axes" : [ {
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "values" : [ {
+              "amount" : 28,
+              "category" : "A"
+            }, {
+              "amount" : 55,
+              "category" : "B"
+            }, {
+              "amount" : 43,
+              "category" : "C"
+            }, {
+              "amount" : 91,
+              "category" : "D"
+            }, {
+              "amount" : 81,
+              "category" : "E"
+            }, {
+              "amount" : 53,
+              "category" : "F"
+            }, {
+              "amount" : 19,
+              "category" : "G"
+            }, {
+              "amount" : 87,
+              "category" : "H"
+            } ]
+          } ],
+          "height" : 200,
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "width" : {
+                  "band" : 1,
+                  "scale" : "xscale"
+                },
+                "x" : {
+                  "field" : "category",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "amount",
+                  "scale" : "yscale"
+                },
+                "y2" : {
+                  "scale" : "yscale",
+                  "value" : 0
+                }
+              },
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "bottom"
+                },
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0
+                }, {
+                  "value" : 1
+                } ],
+                "text" : {
+                  "signal" : "tooltip.amount"
+                },
+                "x" : {
+                  "band" : 0.5,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.category"
+                },
+                "y" : {
+                  "offset" : -2,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.amount"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : 5,
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "category"
+            },
+            "name" : "xscale",
+            "padding" : 0.05,
+            "range" : "width",
+            "round" : true,
+            "type" : "band"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "amount"
+            },
+            "name" : "yscale",
+            "nice" : true,
+            "range" : "height"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "f3094f0b-4754-448c-8955-e8635e9e51c3" : {
+        "description" : "Use this chart for filtering date. It will not respond to filters. Should be static item in layout to prevend drop&drag.",
+        "esFilterQuery" : {
+          "range" : {
+            "date" : {
+              "format" : "epoch_millis",
+              "gte" : "fromvalue",
+              "lt" : "tovalue"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "tweets" : {
+              "date_histogram" : {
+                "field" : "date",
+                "interval" : "1d",
+                "min_doc_count" : 1,
+                "time_zone" : "Europe/Berlin"
+              }
+            }
+          }
+        },
+        "filterName" : "daterange",
+        "filterValuesPath" : [ "range.date.gte", "range.date.lt" ],
+        "id" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+        "ignoreFilters" : true,
+        "isVegaLite" : true,
+        "name" : "Filter for date",
+        "responseDataPath" : "aggregations.tweets.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/datefilter.png?alt=media&token=45851d45-ed95-4f44-ba8d-4402877b4545",
+        "type" : "DatetimeChart",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "type" : "fit"
+          },
+          "data" : {
+            "name" : "table",
+            "values" : [ {
+              "doc_count" : 123,
+              "key_as_string" : "2019-01-01"
+            }, {
+              "doc_count" : 50,
+              "key_as_string" : "2019-01-02"
+            }, {
+              "doc_count" : 89,
+              "key_as_string" : "2019-01-03"
+            } ]
+          },
+          "encoding" : {
+            "x" : {
+              "field" : "key_as_string",
+              "timeUnit" : "yearmonthdate",
+              "type" : "temporal"
+            },
+            "y" : {
+              "axis" : {
+                "grid" : true,
+                "tickCount" : 3
+              },
+              "field" : "doc_count",
+              "type" : "quantitative"
+            }
+          },
+          "height" : 300,
+          "mark" : "area",
+          "padding" : 20,
+          "schema" : "https://vega.github.io/schema/vega-lite/v3.json",
+          "selection" : {
+            "click" : {
+              "encodings" : [ "x" ],
+              "type" : "interval"
+            }
+          },
+          "width" : 500
+        }
+      }
+    }
+  }
+}

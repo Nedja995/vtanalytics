@@ -143,7 +143,7 @@ class EditorDatasourceModal extends Component {
                     URL
                   <div className="control">
                     <input
-                      defaultValue="192.168.0.13:9200"
+                      defaultValue="https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com"
                       id="elasticsearchUrl"
                       name="elasticsearchUrl"
                       className={`input ${error === 'elasticsearchUrl' ? 'is-danger' : ''}`}
@@ -161,7 +161,7 @@ class EditorDatasourceModal extends Component {
                   Index
                   <div className="control">
                     <input
-                      defaultValue="tweets_n1infosa"
+                      defaultValue="tweets_cnn"
                       id="elasticsearchIndex"
                       name="elasticsearchIndex"
                       className={`input ${error === 'elasticsearchIndex' ? 'is-danger' : ''}`}

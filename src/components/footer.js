@@ -4,7 +4,7 @@ export default () => (
   <footer className="footer">
     <div className="content has-text-centered">
       <p>
-        <strong>VTAnalytics</strong>
+        <strong>VEDashboard</strong>
         . The source code is licensed
         {' '}
         <a href="http://opensource.org/licenses/mit-license.php">MIT</a>
@@ -12,7 +12,7 @@ export default () => (
         <br />
         Visit the site&quot;s Github Repo
         {' '}
-        <a href="https://www.github.com/Nedja995/vtanalytics">https://www.github.com/Nedja995/vtanalytics</a>
+        <a href="https://www.github.com/Nedja995/vedashboard">https://www.github.com/Nedja995/vedashboard</a>
         .
       </p>
     </div>

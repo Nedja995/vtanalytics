@@ -6,7 +6,7 @@ export default [
     exact: true,
     component: () => import('../components/User/Login'),
     seo: {
-      title: 'Login | VTAnalytics',
+      title: 'Login | VEDashboard',
       description: 'Login to access more features like making new projects and edit existing',
       image: LoginImage,
     },
@@ -16,7 +16,7 @@ export default [
     exact: true,
     component: () => import('../components/User/Register'),
     seo: {
-      title: 'Register | VTAnalytics',
+      title: 'Register | VEDashboard',
       description: 'Register but currently not supported',
       image: LoginImage,
     },

@@ -72,7 +72,7 @@ class Header extends PureComponent {
       <div>
         <nav className="navbar" role="navigation" aria-label="main navigation">
           <div className="navbar-brand">
-            {/* <Link to="/" className=" navbar-item"><strong>VTAnalytics</strong></Link> */}
+            {/* <Link to="/" className=" navbar-item"><strong>VEDashboard</strong></Link> */}
             <button
               type="button"
               onClick={this.toggleMenuBar}

@@ -118,7 +118,7 @@ class Login extends React.Component {
                     email
                     <div className="control">
                       <input
-                        defaultValue="demo"
+                        defaultValue=""
                         id="email"
                         name="email"
                         className={`input ${errorEmail === 'email' ? 'is-danger' : ''}`}
@@ -134,7 +134,7 @@ class Login extends React.Component {
                     Password
                     <div className="control">
                       <input
-                        defaultValue="demo"
+                        defaultValue=""
                         id="password"
                         name="password"
                         className={`input ${errorPassword === 'password' ? 'is-danger' : ''}`}
@@ -149,9 +149,9 @@ class Login extends React.Component {
                   <div className="control">
                     <button type="submit" className="button is-link">Login</button>
                   </div>
-                  <div className="control">
+                  {/* <div className="control">
                     <button type="button" className="button is-link" onClick={() => { console.log('register'); }}>Register</button>
-                  </div>
+                  </div> */}
                 </div>
                 {
                   error !== '' && (

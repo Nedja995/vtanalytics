@@ -46,10 +46,10 @@ export default (props) => {
         <div className="hero-body">
           <div className="container">
             <h1 className="title">
-              VT Analytics
+              VEDashboard
             </h1>
             <h2 className="subtitle">
-              OpenSource Vega-ElasticSearch Dashboard
+              Vega-Elasticsearch Dashboard
             </h2>
           </div>
         </div>
@@ -58,13 +58,13 @@ export default (props) => {
       <section className="m-t-lg">
         <div className="container p-l-md p-r-md">
           <h5 className="title is-5">
-          Inspired by Kibana. Currently can be consider as twint dashboard.
+          Inspired by Kibana. Started as experimental project so should be refractored.
           </h5>
           <div className="columns">
             <Column
               title="Progressive Web Application"
-              description="Works on mobile devices without installing and offline when you already download data."
-              link="/dashboards"
+              description="Based on ReactPWA(PawJS) boilerplate"
+              link="https://github.com/Atyantik/react-pwa"
             />
             {/* <Column
               title="Projects"
@@ -73,88 +73,34 @@ export default (props) => {
             /> */}
             <Column
               title="Easy extensible"
-              description="Define new visualization in JSON specification, embeding Kibana spec and ElasticSearch queries."
-              link="/howto/visualization"
+              description="Define new Visualization as JSON specification
+              containing Vega specification and Elasticsearch queries. Editor provided"
+              link="/editorVisual"
             />
             <Column
-              title="Hosting public"
-              description="This is maked for public host and use, not like Kibana which is more for in-house."
-              link="/howto/host"
+              title="Data gathering"
+              description="VEDServer using Twint to gather Twitter data"
+              link="https://github.com/twintproject/twint"
             />
-
           </div>
           <div className="columns">
             <Column
-              title="Overview - Requirements"
-              description="ElasticSearch.
-              Firebase Realtime for storing projects metadata.
-              VTAnalytics_server(flask,celery) for making new projects."
-              link="/howto/overview"
+              title="Stack overview"
+              description="Elasticsearch, Firebase Realtime,
+              VEDashboard(React PWA), VEDServer(flask,celery)"
+              link=""
             />
             <Column
               title="Project View"
-              description="Dynamically add/remove visualizations or make new layout
-              with simple drag&drop in the flexible grid layout."
-              link="/howto/projects"
+              description="Dynamically add visualizations and make new layout
+              with simple drag&drop in the flexible grid layout"
+              link=""
             />
             <Column
               title="User Roles"
               description="Only loged users can edit or start new projects.
-              Currently no roles so only admin are allowed to register new users (they all will have full control)."
-              link="/howto/overview"
-            />
-          </div>
-          <h4 className="title is-4">
-            Features - Twitter
-          </h4>
-          <div className="columns">
-            <Column
-              title="Twint"
-              description="Currently may be consider as dashboard only for twint."
-              link="https://github.com/twintproject/twint"
-            />
-            <Column
-              title="Easy twitter scrapping"
-              description="Make new project with simple dialog and start scrapping."
-              link="/startProject"
-            />
-            <Column
-              title="Project types"
-              description="Can do different analysis. eg. User, Hashtags/keywords."
-              link="/howto/projecttypes"
-            />
-          </div>
-          <div className="columns">
-            <Column
-              title="Detect Comunities and Micro-Comunities"
-              description="Detect Target Comunity on Node Graph and export for further use."
-              link="/howto/twitter/community"
-            />
-            <Column
-              title="Detect automated profiles"
-              description="There is visualization for showing automated profiles."
-              link="/howto/twitter/automated"
-            />
-            <Column
-              title="Brand metrics"
-              description="Watch at trend impacts with usual visualizations."
-              link="/howto/twitter/brand"
-            />
-          </div>
-          <h4 className="title is-4">
-            Features - Media Monitoring
-          </h4>
-          <div className="columns">
-            <Column
-              title="Data scrapping"
-              description="Again twiter because every media have profiles there
-              and publishing all their news so it is easy to scrap headlines and urls."
-              link="/howto/media/scrapping"
-            />
-            <Column
-              title="Headlines"
-              description="Analyze most used words or phrases."
-              link="/howto/media/headlines"
+              Currently no roles so only admin are allowed to register new users (they all will have full control)"
+              link=""
             />
           </div>
           <h4 className="title is-4">
@@ -162,11 +108,15 @@ export default (props) => {
           </h4>
           <div className="columns">
             <Column
-              title="ReactPWA & PawJS"
-              description="Used ReactPWA boilerplate which is based on PawJS. Great things!"
-              link="https://github.com/Atyantik/react-pwa"
+              title="VEDashbaord technical overview"
+              description="Dockerized. React, PawJS, Redux, Bulma, Vega."
+              link=""
             />
-
+            <Column
+              title="VEDServer technical overview"
+              description="Dockerized. Flask App, Celery, RabitMQ, Twint, Firebase and Firebase-Admin"
+              link=""
+            />
           </div>
         </div>
       </section>
