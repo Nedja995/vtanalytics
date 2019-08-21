@@ -58,7 +58,7 @@ export default (props) => {
       <section className="m-t-lg">
         <div className="container p-l-md p-r-md">
           <h5 className="title is-5">
-          Inspired by Kibana. Started as experimental project so should be refractored.
+          Inspired by Kibana.
           </h5>
           <div className="columns">
             <Column
