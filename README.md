@@ -31,11 +31,19 @@ $ docker run image
 ```bash
 $ npm run build
 ```
-2. (Optional) Build docker image
-```bash
-$ docker image build
+
+### Docker image
+- Build Node App
+
+- Build
+```
+$ docker build --rm -f "Dockerfile" -t vtanalytics:latest .
 ```
 
+- Run
+```
+docker run --rm -d -p 80:80/tcp vtanalytics:latest
+```
 
 ## Troubleshooting
 - Allow Cross-Origin Resource Sharing (CORS)  in `etc/elasticsearch.yml`

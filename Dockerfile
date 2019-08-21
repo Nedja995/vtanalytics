@@ -2,7 +2,7 @@ FROM node:latest
 WORKDIR /app
 COPY ./dist .
 VOLUME ["/app"]
-EXPOSE 3003
+EXPOSE 80
 CMD [ "nodejs", "server.js" ]
 
 # FROM node:10.13-alpine
