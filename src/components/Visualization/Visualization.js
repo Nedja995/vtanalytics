@@ -83,12 +83,14 @@ const mapStateToProps = (state, ownProps) => {
   const workspaceId = selectUiVisualizationWorkspacesId(state, id);
   // console.log(workspaceId);
   // const visualizations = selectUiVisualizationsByIds(state, id);
+  const visualization = selectVisualizationById(state, visId);
   return ({
     id,
     workspaceId,
     isFetching: selectUiVisualizationIsFetching(state, id),
     data: selectUiVisualizationData(state, id),
-    visualization: selectVisualizationById(state, visId),
+    visualization,
+    title: visualization.name,
     filters: selectWorkspaceFilters(state, workspaceId),
     didInvalidate: selectUiVisualizationDidInvalidate(state, id),
     esIndex: selectWorkspaceESIndex(state, workspaceId),
@@ -385,7 +387,7 @@ class Visualization extends Component {
           {error.length > 0 && ErrorBar(error)}
           {/* <StatusBar type="ERROR" text="HELLLOO" /> */}
           <div className={`${styles.title}`}>
-            {title}
+           {title}
           </div>
           <button
             type="button"

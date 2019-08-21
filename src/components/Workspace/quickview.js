@@ -6,10 +6,12 @@ import bulmaQuickview from 'bulma-quickview/dist/js/bulma-quickview';
 export default class QuickView extends React.PureComponent {
   static propTypes = {
     isActive: PropTypes.bool,
+    onClose: PropTypes.func,
   };
 
   static defaultProps = {
     isActive: false,
+    onClose: () => {},
   };
 
 
@@ -25,12 +27,12 @@ export default class QuickView extends React.PureComponent {
   }
 
   render() {
-    const { isActive } = this.props;
+    const { isActive, onClose } = this.props;
     return (
       <div id="quickviewDefault" className={`quickview ${isActive && 'is-active'}`}>
         <header className="quickview-header">
           <p className="title">Quickview title</p>
-          <span className="delete" data-dismiss="quickview" />
+          <span className="delete" data-dismiss="quickview" onClick={onClose} />
         </header>
 
         <div className="quickview-body">

@@ -1,0 +1,4588 @@
+{
+  "DBRoles" : {
+    "Administrator" : 100,
+    "Enterpiese" : 40,
+    "Guest" : 0,
+    "Moderator" : 60,
+    "User" : 20
+  },
+  "Layouts" : {
+    "5c310c83-6ffb-4cd7-89fb-554253afba84" : {
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "cbcad29e-05c3-4b9b-a72f-2d3a4b3bd0be",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "e96ceb7d-274f-4442-9a6c-e6cd4750ee01",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "bedca5be-4a0a-452c-a018-00a136e22fe2",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 6
+        }, {
+          "h" : 9,
+          "i" : "6d0c7043-b80d-42b1-9f77-9eab0acacafa",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 8,
+          "i" : "f4b9d015-7cef-45dd-b1e3-9672b854605c",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 2
+        }, {
+          "h" : 2,
+          "i" : "1e690ef1-7198-41fe-b233-a96dbb79608a",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "cbcad29e-05c3-4b9b-a72f-2d3a4b3bd0be",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "e96ceb7d-274f-4442-9a6c-e6cd4750ee01",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "bedca5be-4a0a-452c-a018-00a136e22fe2",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "6d0c7043-b80d-42b1-9f77-9eab0acacafa",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f4b9d015-7cef-45dd-b1e3-9672b854605c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "1e690ef1-7198-41fe-b233-a96dbb79608a",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "cbcad29e-05c3-4b9b-a72f-2d3a4b3bd0be",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "e96ceb7d-274f-4442-9a6c-e6cd4750ee01",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "bedca5be-4a0a-452c-a018-00a136e22fe2",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "6d0c7043-b80d-42b1-9f77-9eab0acacafa",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f4b9d015-7cef-45dd-b1e3-9672b854605c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "1e690ef1-7198-41fe-b233-a96dbb79608a",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "cbcad29e-05c3-4b9b-a72f-2d3a4b3bd0be",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "e96ceb7d-274f-4442-9a6c-e6cd4750ee01",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "bedca5be-4a0a-452c-a018-00a136e22fe2",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "6d0c7043-b80d-42b1-9f77-9eab0acacafa",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f4b9d015-7cef-45dd-b1e3-9672b854605c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "1e690ef1-7198-41fe-b233-a96dbb79608a",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "Twitter Trend",
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    },
+    "84701281-a07b-4f6a-a691-022b6ed3e5f3" : {
+      "layouts" : {
+        "lg" : [ {
+          "h" : 2,
+          "i" : "6ad21782-c564-4637-87bb-11daf6b3dbb7",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 8
+        }, {
+          "h" : 8,
+          "i" : "73fd8d4f-a761-44bb-a7d0-73323eca9855",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5c192e5e-0c3c-4624-b212-97e01cd8e135",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "728562ad-f49d-427d-80e5-16a06c6c6e41",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 4
+        }, {
+          "h" : 8,
+          "i" : "15073ecf-0dfe-4e2a-80ec-157fa5b50a4c",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "6ad21782-c564-4637-87bb-11daf6b3dbb7",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "73fd8d4f-a761-44bb-a7d0-73323eca9855",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5c192e5e-0c3c-4624-b212-97e01cd8e135",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "728562ad-f49d-427d-80e5-16a06c6c6e41",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "15073ecf-0dfe-4e2a-80ec-157fa5b50a4c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "6ad21782-c564-4637-87bb-11daf6b3dbb7",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "73fd8d4f-a761-44bb-a7d0-73323eca9855",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5c192e5e-0c3c-4624-b212-97e01cd8e135",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "728562ad-f49d-427d-80e5-16a06c6c6e41",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "15073ecf-0dfe-4e2a-80ec-157fa5b50a4c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "6ad21782-c564-4637-87bb-11daf6b3dbb7",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "73fd8d4f-a761-44bb-a7d0-73323eca9855",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5c192e5e-0c3c-4624-b212-97e01cd8e135",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "728562ad-f49d-427d-80e5-16a06c6c6e41",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "15073ecf-0dfe-4e2a-80ec-157fa5b50a4c",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "Twitter User",
+      "visualizations" : [ "f3094f0b-4754-448c-8955-e8635e9e51c3", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "0078ef95-08d1-4296-b772-40e26c472b8e" ]
+    },
+    "b0ca492b-0617-4bc4-a5ed-e383262aa86b" : {
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 4
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "moved" : false,
+          "static" : false,
+          "w" : 8,
+          "x" : 4,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 10
+        }, {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 8
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "Twitter Media",
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    }
+  },
+  "Processes" : {
+    "4f5691ea-6130-454d-a257-511a307d6c39" : {
+      "id" : "4f5691ea-6130-454d-a257-511a307d6c39",
+      "ids" : [ {
+        "id" : "148401d0-2d10-46bc-98ee-64d20adc1e9f",
+        "status" : "PENDING"
+      }, {
+        "id" : "9a677fed-d626-422c-b6c7-40e0988c892f",
+        "status" : "PENDING"
+      }, {
+        "id" : "60c12418-8ea9-4b3c-b8ef-43a55e64fc92",
+        "status" : "PENDING"
+      }, {
+        "id" : "d4fa2934-af10-4850-a1c4-ca9be3c804ba",
+        "status" : "PENDING"
+      }, {
+        "id" : "67c6a135-8ee8-4f73-8927-ee60c7e5f3f4",
+        "status" : "PENDING"
+      }, {
+        "id" : "f31d1f6f-7dac-4c31-a73b-200fdbb110ae",
+        "status" : "PENDING"
+      }, {
+        "id" : "efed05ce-a36d-4748-a51a-e80287e20f17",
+        "status" : "PENDING"
+      }, {
+        "id" : "e40765ff-6cec-4a96-b865-9c806cb70460",
+        "status" : "PENDING"
+      }, {
+        "id" : "f86dd23e-3d70-4662-85c8-c9bedbfda238",
+        "status" : "PENDING"
+      }, {
+        "id" : "c08c35de-16d4-4e73-9143-8ea7fa5684e4",
+        "status" : "PENDING"
+      }, {
+        "id" : "bcf14a89-e39b-4609-9c0d-aa17fe31a62e",
+        "status" : "PENDING"
+      }, {
+        "id" : "0c090723-3375-42d8-a114-cec8d14984db",
+        "status" : "PENDING"
+      }, {
+        "id" : "18228bf8-9555-46c5-9f9f-440688a9ae14",
+        "status" : "PENDING"
+      }, {
+        "id" : "0e2a41d7-9874-4fbe-8189-0d4867c9d660",
+        "status" : "PENDING"
+      }, {
+        "id" : "d3cbf4f4-fb6a-4286-ac13-237e4bdd0c9c",
+        "status" : "PENDING"
+      }, {
+        "id" : "56653812-19cf-4c79-8daf-abbd65343963",
+        "status" : "PENDING"
+      }, {
+        "id" : "30886dce-3d98-4b5e-b942-9e6fdc075b92",
+        "status" : "PENDING"
+      }, {
+        "id" : "8f89ed68-15c4-4ce3-bf1f-0efb698ff1f0",
+        "status" : "PENDING"
+      }, {
+        "id" : "2eabeaa6-05b1-414f-b3db-c377fa593e51",
+        "status" : "PENDING"
+      }, {
+        "id" : "4f4e7e50-567b-4d82-8a42-077569470753",
+        "status" : "PENDING"
+      }, {
+        "id" : "5101a7ec-97c4-428b-a3ff-09912b7de2de",
+        "status" : "PENDING"
+      }, {
+        "id" : "dfa245f2-828e-4436-95c6-70f709c867e9",
+        "status" : "PENDING"
+      }, {
+        "id" : "037932d9-71d4-40ff-8d19-420c6f0cbfd1",
+        "status" : "PENDING"
+      }, {
+        "id" : "e1deaad0-ac24-4aea-86bf-193c68e36c08",
+        "status" : "PENDING"
+      }, {
+        "id" : "5a427002-d4f7-4338-ab79-4df343283173",
+        "status" : "PENDING"
+      }, {
+        "id" : "5943cd64-ff5c-4396-9d75-173a6ee25673",
+        "status" : "PENDING"
+      }, {
+        "id" : "ea6e869d-bacb-4c6f-b19d-a029e1c7c367",
+        "status" : "PENDING"
+      }, {
+        "id" : "72f23e94-b600-4811-8fee-38b5f90321c1",
+        "status" : "PENDING"
+      }, {
+        "id" : "95fab58c-0198-41ff-a1bf-e669037d70ed",
+        "status" : "PENDING"
+      }, {
+        "id" : "ab568d76-f2a3-467c-ba3e-35bde239628b",
+        "status" : "PENDING"
+      }, {
+        "id" : "c1236f89-14e6-441e-8ee2-4af53a210950",
+        "status" : "PENDING"
+      }, {
+        "id" : "975e9142-c71d-4090-ac54-b59c7937470f",
+        "status" : "PENDING"
+      }, {
+        "id" : "4b180f03-3d42-4981-95ff-9d87f627676a",
+        "status" : "PENDING"
+      }, {
+        "id" : "feb80176-25d8-4fe0-812d-6a805c412093",
+        "status" : "PENDING"
+      }, {
+        "id" : "5c5e9485-9533-4548-8483-b5d087de89db",
+        "status" : "PENDING"
+      }, {
+        "id" : "6e0ebf7a-dc98-4c1b-b11e-d905720161ef",
+        "status" : "PENDING"
+      }, {
+        "id" : "92cda0b3-dc02-468c-9a60-9784179fe568",
+        "status" : "PENDING"
+      }, {
+        "id" : "80ac1db2-024d-4cde-97bf-18ed93ff8fba",
+        "status" : "PENDING"
+      }, {
+        "id" : "9d6227fb-4caf-4fbf-b070-1e2f67a75323",
+        "status" : "PENDING"
+      }, {
+        "id" : "bfa2b3e1-e8ff-4edd-8b68-a800c8b630a4",
+        "status" : "PENDING"
+      }, {
+        "id" : "1e7ade91-0336-4b54-b051-4db35998ce51",
+        "status" : "PENDING"
+      }, {
+        "id" : "6f0e17fe-d72a-4938-bf86-14ebbfb74780",
+        "status" : "PENDING"
+      }, {
+        "id" : "ece53522-2791-4b1b-90cb-a5bdcc0af2e9",
+        "status" : "PENDING"
+      }, {
+        "id" : "bbb6b709-c31d-43a2-880e-c5eb088a0bed",
+        "status" : "PENDING"
+      }, {
+        "id" : "d2b88b95-fc55-4a5e-a7f3-16d77b9d722b",
+        "status" : "PENDING"
+      }, {
+        "id" : "51bb592d-1053-4cde-b35e-b3e0ee032677",
+        "status" : "PENDING"
+      }, {
+        "id" : "ccc846e4-47dc-49b9-8e71-f7cc3a849efe",
+        "status" : "PENDING"
+      }, {
+        "id" : "03880c70-eb5b-4fe8-96ac-cb29a52492b0",
+        "status" : "PENDING"
+      }, {
+        "id" : "a9369303-aed0-4974-8117-178fcef99467",
+        "status" : "PENDING"
+      }, {
+        "id" : "da5f7b3f-f68e-418f-bc1e-118edbf6f979",
+        "status" : "PENDING"
+      }, {
+        "id" : "e71c6770-313e-44b3-add6-4b183b28c918",
+        "status" : "PENDING"
+      }, {
+        "id" : "553ad3ad-95c8-4845-9d31-5781d3b5b5c9",
+        "status" : "PENDING"
+      }, {
+        "id" : "86f35939-affd-4be2-a589-692f484e751c",
+        "status" : "PENDING"
+      }, {
+        "id" : "1cb8c475-3898-4e86-b35e-cc30e47d0d75",
+        "status" : "PENDING"
+      }, {
+        "id" : "059cccc6-6271-4b29-aa64-ecc03da1cdc1",
+        "status" : "PENDING"
+      }, {
+        "id" : "1e9528f0-4ca7-4d29-8e2c-e9bd819a1f9d",
+        "status" : "PENDING"
+      }, {
+        "id" : "7f1fc0e4-4d75-4624-b42e-a131b3cfbca1",
+        "status" : "PENDING"
+      }, {
+        "id" : "fa45dbc4-abb3-488e-9742-50ac4a622e4d",
+        "status" : "PENDING"
+      }, {
+        "id" : "258836ec-aca5-4112-87d5-90b2d4118db7",
+        "status" : "PENDING"
+      }, {
+        "id" : "89fa0812-7415-48b7-81d8-5390c983622e",
+        "status" : "PENDING"
+      }, {
+        "id" : "f5f5a264-d553-4e48-bf9b-f95fdaff98be",
+        "status" : "PENDING"
+      }, {
+        "id" : "4c434b75-f4d0-4811-a712-1fba273eb41f",
+        "status" : "PENDING"
+      }, {
+        "id" : "42befeab-e5a4-43c2-ac37-1826cff5a7e8",
+        "status" : "PENDING"
+      }, {
+        "id" : "851cc67f-ef19-490c-b9e0-dceb82b5872e",
+        "status" : "PENDING"
+      }, {
+        "id" : "a9921e50-8d59-4438-afb5-d52f07aa32e6",
+        "status" : "PENDING"
+      }, {
+        "id" : "7e04cdf4-b3fa-43c2-905e-32609b1a02b9",
+        "status" : "PENDING"
+      }, {
+        "id" : "7e2f7626-6d18-4bc1-9123-acf028f9f75b",
+        "status" : "PENDING"
+      }, {
+        "id" : "9bdf4e3d-6c55-43a5-9f25-7bd46e4d9364",
+        "status" : "PENDING"
+      }, {
+        "id" : "72bbae7d-93f1-490c-9698-4bffacba2928",
+        "status" : "PENDING"
+      }, {
+        "id" : "a57326e7-c76a-49bf-ae61-3729f77334f9",
+        "status" : "PENDING"
+      }, {
+        "id" : "7a8d65cf-3f15-4f58-89ce-6042adac492d",
+        "status" : "PENDING"
+      }, {
+        "id" : "ace8b368-6c54-4e1b-9a5c-d64c81a8785f",
+        "status" : "PENDING"
+      }, {
+        "id" : "76fa7bfb-e5e1-481e-98aa-782ba4d52c84",
+        "status" : "PENDING"
+      }, {
+        "id" : "cb965984-149b-4bba-a59c-8038669089a2",
+        "status" : "PENDING"
+      }, {
+        "id" : "02a5ce20-dac9-4408-9cc6-2347295c990d",
+        "status" : "PENDING"
+      }, {
+        "id" : "b9abed07-453f-4838-90e6-3b7e80d7eee2",
+        "status" : "PENDING"
+      }, {
+        "id" : "9a2a8c0c-5512-4dba-a8fc-272b12f827c0",
+        "status" : "PENDING"
+      }, {
+        "id" : "0988278a-d7ec-41a8-ad7c-bb8a9d0be996",
+        "status" : "PENDING"
+      }, {
+        "id" : "a0f8a4a7-b6c1-4234-b57a-1d737b64b0d4",
+        "status" : "PENDING"
+      }, {
+        "id" : "3f01b44d-4b7f-4777-9fb3-69d2d245b926",
+        "status" : "PENDING"
+      }, {
+        "id" : "6ab747fc-121d-4b5e-82c4-0f48df884eae",
+        "status" : "PENDING"
+      }, {
+        "id" : "05d77b25-56fa-467f-8220-b02e1ad9fad8",
+        "status" : "PENDING"
+      }, {
+        "id" : "6411648c-fae6-492b-bacc-10c441278f42",
+        "status" : "PENDING"
+      }, {
+        "id" : "4d54c8e2-858d-4bb9-af7f-4912668a17f4",
+        "status" : "PENDING"
+      }, {
+        "id" : "ff9bb5e3-e734-4568-845b-b14e55bb8d31",
+        "status" : "PENDING"
+      }, {
+        "id" : "b81664b3-1a25-47b3-aff0-9df4feaabe96",
+        "status" : "PENDING"
+      }, {
+        "id" : "54169a24-e857-44d2-97a0-c731f7bd64da",
+        "status" : "PENDING"
+      }, {
+        "id" : "6f31d682-91f7-45a9-9c98-c9ac89d367ae",
+        "status" : "PENDING"
+      }, {
+        "id" : "c7968d15-4b8d-40f0-be3f-e9ff5cee02b0",
+        "status" : "PENDING"
+      }, {
+        "id" : "013bacba-3910-4271-a019-c78de85b1dff",
+        "status" : "PENDING"
+      }, {
+        "id" : "9a0386b8-99e7-4131-85d9-52b278ad3e54",
+        "status" : "PENDING"
+      }, {
+        "id" : "90dc2d11-8e70-4345-998d-65566d16c7e1",
+        "status" : "PENDING"
+      }, {
+        "id" : "02498399-42b7-47dd-88b4-c5a2da97a1f1",
+        "status" : "PENDING"
+      }, {
+        "id" : "8d39646a-ec7a-4a07-a941-a645d4535123",
+        "status" : "PENDING"
+      }, {
+        "id" : "5d53b5de-b579-4a7e-b27f-312d6b6ed67d",
+        "status" : "PENDING"
+      }, {
+        "id" : "2890ed22-c5b3-4c69-9c15-8d18da1115c6",
+        "status" : "PENDING"
+      }, {
+        "id" : "281ec368-cc5d-415a-8d6c-15a548c6f8d6",
+        "status" : "PENDING"
+      }, {
+        "id" : "f7cc7046-ecf1-4065-9aea-035fd72547ec",
+        "status" : "PENDING"
+      }, {
+        "id" : "7887335e-50cf-47f3-b998-9068b944c360",
+        "status" : "PENDING"
+      }, {
+        "id" : "b225e4de-2bdc-42eb-bf64-25330939478a",
+        "status" : "PENDING"
+      }, {
+        "id" : "c1ba0183-34da-46b6-997c-1f2d1b322a88",
+        "status" : "PENDING"
+      }, {
+        "id" : "2c573f36-9900-4855-90cd-1bf8961f0940",
+        "status" : "PENDING"
+      }, {
+        "id" : "282194e0-60ea-4d25-b9be-6f3b63b0a363",
+        "status" : "PENDING"
+      }, {
+        "id" : "0b97afac-6bd1-4cc1-8a6d-fbf7b5de429b",
+        "status" : "PENDING"
+      }, {
+        "id" : "71f186ef-c4a7-4be1-ba5d-78813787fe69",
+        "status" : "PENDING"
+      }, {
+        "id" : "46737335-8a73-447e-932a-f7d0beed0527",
+        "status" : "PENDING"
+      }, {
+        "id" : "8bfb37ed-d556-4f33-a0ad-131f22783a9d",
+        "status" : "PENDING"
+      }, {
+        "id" : "e278f393-3334-4a3b-b5a2-9aca4a19da7d",
+        "status" : "PENDING"
+      }, {
+        "id" : "524587bb-6f92-4198-963b-e0ad5a3afba7",
+        "status" : "PENDING"
+      }, {
+        "id" : "dd30a86a-f32c-4df3-883e-3a46d0536da7",
+        "status" : "PENDING"
+      }, {
+        "id" : "4b196ceb-f518-436a-9223-8e3fa32aa490",
+        "status" : "PENDING"
+      }, {
+        "id" : "1a27823f-6d56-4a97-9f57-a79d70557e47",
+        "status" : "PENDING"
+      }, {
+        "id" : "c4c55e49-f213-4600-8c47-cfe9e9d38304",
+        "status" : "PENDING"
+      }, {
+        "id" : "aaf511dc-6da5-43e1-894a-00234f263628",
+        "status" : "PENDING"
+      }, {
+        "id" : "d0d5e743-52f0-4829-8d61-ae9b98ce01f1",
+        "status" : "PENDING"
+      }, {
+        "id" : "13ea3428-1471-4aad-bb89-e7f3e1baa415",
+        "status" : "PENDING"
+      }, {
+        "id" : "a2db92f7-91f1-4c9c-9b0f-cff99a436a3e",
+        "status" : "PENDING"
+      }, {
+        "id" : "9f201ddc-e519-4bda-95cc-803cd7a56f74",
+        "status" : "PENDING"
+      }, {
+        "id" : "ca3371d3-cc8a-4818-9548-6f57156bac77",
+        "status" : "PENDING"
+      }, {
+        "id" : "d489a8b8-5d83-4e18-82d6-75c99875ca1f",
+        "status" : "PENDING"
+      }, {
+        "id" : "ae43ce60-8ba8-4cff-b459-473b81a86065",
+        "status" : "PENDING"
+      }, {
+        "id" : "365c8d38-11b2-4a51-b1c6-7a381ea23b6a",
+        "status" : "PENDING"
+      }, {
+        "id" : "0a728b5c-67e4-41cf-a6fc-fe4787c9a593",
+        "status" : "PENDING"
+      }, {
+        "id" : "96ebe65e-2ae0-4d9c-ad2c-8cbadef4c1bc",
+        "status" : "PENDING"
+      }, {
+        "id" : "ed43e7e9-3f81-4863-9af9-70a144cb7605",
+        "status" : "PENDING"
+      }, {
+        "id" : "e8fa5c42-6878-4721-ab54-9b90a3981bc2",
+        "status" : "PENDING"
+      }, {
+        "id" : "76a89170-ec50-4fa6-9d6a-45302920df51",
+        "status" : "PENDING"
+      }, {
+        "id" : "2e341d20-9da4-40b9-8fea-e76ca2875ce2",
+        "status" : "PENDING"
+      }, {
+        "id" : "4e9708c2-a412-44a0-8c3a-508a4d8b8de2",
+        "status" : "PENDING"
+      }, {
+        "id" : "0b4c7708-6a1a-4965-9879-873c1a429963",
+        "status" : "PENDING"
+      }, {
+        "id" : "3451f880-fb40-48f1-a38c-3ed5f8c9292c",
+        "status" : "PENDING"
+      }, {
+        "id" : "6af2f34e-aa0f-47b2-83ab-295f1fc19a99",
+        "status" : "PENDING"
+      }, {
+        "id" : "e7c65df7-3526-413f-a3ba-f5a5b748cd4a",
+        "status" : "PENDING"
+      }, {
+        "id" : "3a377575-6714-4258-9709-2bf75edb893a",
+        "status" : "PENDING"
+      }, {
+        "id" : "5582b3c0-c926-41c9-9594-054c78a28bda",
+        "status" : "PENDING"
+      }, {
+        "id" : "49578702-8643-46df-90d3-a7057171a333",
+        "status" : "PENDING"
+      }, {
+        "id" : "7d482637-e7df-49b0-9922-ba23d0f4b447",
+        "status" : "PENDING"
+      }, {
+        "id" : "0642cec0-458b-4d9b-a04a-00d2b3a502bd",
+        "status" : "PENDING"
+      }, {
+        "id" : "91170ff5-8b6c-437a-8d53-63db4fb60299",
+        "status" : "PENDING"
+      }, {
+        "id" : "cc97dc26-c66a-426d-b2c1-3960be1f6f1d",
+        "status" : "PENDING"
+      }, {
+        "id" : "b99c81d6-a891-4355-bbda-96188446cd35",
+        "status" : "PENDING"
+      }, {
+        "id" : "a3345fbe-0e04-4f1a-8906-ab19ad16d78e",
+        "status" : "PENDING"
+      }, {
+        "id" : "31f09091-21d2-419d-a13e-c9f05f6d1f48",
+        "status" : "PENDING"
+      }, {
+        "id" : "54a3bcd7-5a35-41db-91ea-14ae2f4c8b9a",
+        "status" : "PENDING"
+      }, {
+        "id" : "8fd2ea8c-8fc3-48ab-8edc-e1dd9ee5ad6e",
+        "status" : "PENDING"
+      }, {
+        "id" : "71619ac8-1e4b-468c-bd2a-99a048cfe0df",
+        "status" : "PENDING"
+      }, {
+        "id" : "49528efa-2481-4086-8e69-bc1d17540b2c",
+        "status" : "PENDING"
+      }, {
+        "id" : "d22d7804-881a-4b1e-94f9-ef30e206652c",
+        "status" : "PENDING"
+      }, {
+        "id" : "6f1ddbc7-4fe4-4371-87db-e65dbe679584",
+        "status" : "PENDING"
+      }, {
+        "id" : "cbcf3601-ec22-4d16-a854-6394724239fd",
+        "status" : "PENDING"
+      }, {
+        "id" : "316481b2-4a7c-4de8-a2d4-70ceaa50b330",
+        "status" : "PENDING"
+      }, {
+        "id" : "0d5b578b-d239-4368-a58c-67e6cead0aea",
+        "status" : "PENDING"
+      }, {
+        "id" : "9d5b9a36-36d9-4156-8697-cf349b2e37eb",
+        "status" : "PENDING"
+      }, {
+        "id" : "3aa6d4a2-8da1-41ff-9b6c-d28b8c901017",
+        "status" : "PENDING"
+      }, {
+        "id" : "ac9b6997-b36b-4a6e-aaeb-1857ddc5a6b9",
+        "status" : "PENDING"
+      }, {
+        "id" : "cb46df58-bc3e-4a87-8644-ae2cbfb40c43",
+        "status" : "PENDING"
+      }, {
+        "id" : "089c6583-be52-41f1-9d47-b6daedef2ec6",
+        "status" : "PENDING"
+      }, {
+        "id" : "c71eb063-9c42-4a14-b64c-a10ed60177b5",
+        "status" : "PENDING"
+      }, {
+        "id" : "b252fc98-7fc7-4014-a544-4d57c98473b2",
+        "status" : "PENDING"
+      }, {
+        "id" : "805b3f32-9ccd-4afc-a236-a465e33df57b",
+        "status" : "PENDING"
+      }, {
+        "id" : "44ba0203-e30a-42b8-a0c8-04262bc62687",
+        "status" : "PENDING"
+      }, {
+        "id" : "07ad21ea-08d1-4eb4-8570-c2579efca2e7",
+        "status" : "PENDING"
+      }, {
+        "id" : "5c0dc79a-5a9f-4f47-97cd-8cf451e60ff2",
+        "status" : "PENDING"
+      }, {
+        "id" : "a25fa766-4934-4e4c-9731-d980b0be641f",
+        "status" : "PENDING"
+      }, {
+        "id" : "2b8e9b1c-7179-43e7-a9aa-3f7517abfc1e",
+        "status" : "PENDING"
+      }, {
+        "id" : "edb92937-b184-4430-a1b5-9412e7e7bd43",
+        "status" : "PENDING"
+      }, {
+        "id" : "7f8b050e-74a1-4fd0-992c-66ed63cee0eb",
+        "status" : "PENDING"
+      }, {
+        "id" : "518653df-90da-4264-b898-7508f304114d",
+        "status" : "PENDING"
+      }, {
+        "id" : "9ba7bd04-6ee7-4cf9-8b42-4a55f271e131",
+        "status" : "PENDING"
+      }, {
+        "id" : "bc8ad7e0-f507-44b8-80f1-fcb6775dad7b",
+        "status" : "PENDING"
+      }, {
+        "id" : "e2533856-8da4-4965-b31a-a1001e2a4e61",
+        "status" : "PENDING"
+      }, {
+        "id" : "2efb79c7-cb6f-4620-90bf-c25aa1aac3ea",
+        "status" : "PENDING"
+      }, {
+        "id" : "3415a204-b98e-4720-bd1c-f2fac40875c3",
+        "status" : "PENDING"
+      }, {
+        "id" : "c4e1896d-506d-4c1a-9152-fc7d87598be0",
+        "status" : "PENDING"
+      }, {
+        "id" : "45a01d63-a32e-407d-80f8-0ef1392c700f",
+        "status" : "PENDING"
+      }, {
+        "id" : "74aa117c-1901-47f3-9b90-d7d03132bedc",
+        "status" : "PENDING"
+      }, {
+        "id" : "51a1a2b8-4933-4468-ad21-fb744574cf92",
+        "status" : "PENDING"
+      }, {
+        "id" : "cfa9fdfc-b28d-4fef-bd58-f13c6accfb9c",
+        "status" : "PENDING"
+      }, {
+        "id" : "12ca3e14-d493-476d-a0d4-c52497879009",
+        "status" : "PENDING"
+      }, {
+        "id" : "ca1f85df-ac8d-47d9-a8be-1de32890d759",
+        "status" : "PENDING"
+      }, {
+        "id" : "ab0c5b23-b986-4817-b0a7-2aced0135805",
+        "status" : "PENDING"
+      }, {
+        "id" : "9e58938d-7ec9-48dc-b2ac-b08f7ab1a40b",
+        "status" : "PENDING"
+      }, {
+        "id" : "a583af47-d268-475c-b028-3759678be366",
+        "status" : "PENDING"
+      }, {
+        "id" : "0efad069-7144-4c83-a850-1768ef72a535",
+        "status" : "PENDING"
+      }, {
+        "id" : "80b1d6c0-0f92-4c58-990a-27add208e663",
+        "status" : "PENDING"
+      }, {
+        "id" : "717e821b-55d4-482d-aa5c-9192859d27b9",
+        "status" : "PENDING"
+      }, {
+        "id" : "2fbf3be2-4696-4d99-9e50-02c622e3a0cc",
+        "status" : "PENDING"
+      }, {
+        "id" : "6941a1ab-f72a-43d2-841a-71d88241695f",
+        "status" : "PENDING"
+      }, {
+        "id" : "f9c3ee14-9c44-42ea-bc35-fd93cd974508",
+        "status" : "PENDING"
+      }, {
+        "id" : "78475e51-4980-40cf-aa9e-3929a4a888bc",
+        "status" : "PENDING"
+      }, {
+        "id" : "2cfd9f64-f6fe-413e-89b3-0c6ecead713c",
+        "status" : "PENDING"
+      }, {
+        "id" : "76155914-c9bc-450a-94bf-513d92faa8e9",
+        "status" : "PENDING"
+      }, {
+        "id" : "21e905a6-ff86-49ca-90b7-51fbc05a6b45",
+        "status" : "PENDING"
+      }, {
+        "id" : "2cc70877-eaa3-46b5-87e6-9c137de57d81",
+        "status" : "PENDING"
+      }, {
+        "id" : "4ab2847a-2814-4236-a2b8-a0ca55693702",
+        "status" : "PENDING"
+      }, {
+        "id" : "f1f74883-57c3-4265-9a90-d8d477fb7c47",
+        "status" : "PENDING"
+      }, {
+        "id" : "da7dac24-8cf9-42bf-8340-e7a6c3b85474",
+        "status" : "PENDING"
+      }, {
+        "id" : "e9388499-0785-481b-91d9-10c7619791cd",
+        "status" : "PENDING"
+      }, {
+        "id" : "22f4535a-af28-4844-af54-3a7564b06920",
+        "status" : "PENDING"
+      }, {
+        "id" : "c4220442-2e4b-4246-91bd-444be5748dfa",
+        "status" : "PENDING"
+      }, {
+        "id" : "e0ad34fa-e055-44b9-a30c-94e51600f298",
+        "status" : "PENDING"
+      }, {
+        "id" : "c53d09ae-860d-4ba3-9270-10431170f80a",
+        "status" : "PENDING"
+      }, {
+        "id" : "307e9c30-bc4a-40bb-a307-38af02e0d514",
+        "status" : "PENDING"
+      }, {
+        "id" : "c970e5c7-3078-47b4-a0f1-f6d97caf0175",
+        "status" : "PENDING"
+      }, {
+        "id" : "81d51342-4350-4db3-a471-5dec35804aea",
+        "status" : "PENDING"
+      }, {
+        "id" : "15925821-aae6-4fcd-99f8-9c094e243b67",
+        "status" : "PENDING"
+      }, {
+        "id" : "250c4186-7123-4deb-8536-11b6c47ff6a0",
+        "status" : "PENDING"
+      }, {
+        "id" : "0b82c53c-7561-4711-a30b-6be27eefd153",
+        "status" : "PENDING"
+      }, {
+        "id" : "04042c1d-9f03-4e75-ad60-026b821eae8e",
+        "status" : "PENDING"
+      }, {
+        "id" : "81a24d19-65a2-4ea6-8891-651c37ff0950",
+        "status" : "PENDING"
+      }, {
+        "id" : "555cfba5-f5ba-4a8c-be73-d786708d90aa",
+        "status" : "PENDING"
+      }, {
+        "id" : "66ca9f1d-9fb5-4d52-8a47-aa1499483191",
+        "status" : "PENDING"
+      }, {
+        "id" : "23839baf-9acc-4b1e-89a1-78f1880af734",
+        "status" : "PENDING"
+      }, {
+        "id" : "0f4e227f-2fd8-4901-b220-91c6f682df57",
+        "status" : "PENDING"
+      }, {
+        "id" : "80cc8dfd-5134-43e3-8360-7762d81a12ec",
+        "status" : "PENDING"
+      }, {
+        "id" : "2fcac7f6-6f9a-487d-bfc8-7cc55ae3e982",
+        "status" : "PENDING"
+      }, {
+        "id" : "0986c778-5b1e-4de6-ae77-b0b191d41ce9",
+        "status" : "PENDING"
+      }, {
+        "id" : "11fe4579-8291-4ecd-a44f-cca14e294ee1",
+        "status" : "PENDING"
+      }, {
+        "id" : "7ba783bb-5260-406e-b81e-eac1868888db",
+        "status" : "PENDING"
+      }, {
+        "id" : "188daa5e-0fc0-4236-a7f5-3ddc3904c56c",
+        "status" : "PENDING"
+      }, {
+        "id" : "d626f94e-075e-49ca-a0fe-d3ed3e815ebc",
+        "status" : "PENDING"
+      }, {
+        "id" : "64c867da-92f6-4574-8d7e-b6a0aaa38974",
+        "status" : "PENDING"
+      }, {
+        "id" : "52e78458-898d-4565-ac94-8abf9a20e06a",
+        "status" : "PENDING"
+      }, {
+        "id" : "e99b6587-ca97-4d37-a81a-23084e8c9c8c",
+        "status" : "PENDING"
+      }, {
+        "id" : "ab07a10f-95a3-43f9-9102-0e91a397a577",
+        "status" : "PENDING"
+      }, {
+        "id" : "8c340d5f-df5a-4cf7-8a1a-a474e3ee5789",
+        "status" : "PENDING"
+      }, {
+        "id" : "1c70739d-8975-460e-9858-e6a5c4d0a443",
+        "status" : "PENDING"
+      }, {
+        "id" : "99905352-5b53-4b55-8a4f-c0ac2f457bf5",
+        "status" : "PENDING"
+      }, {
+        "id" : "da8aae58-8678-4d7d-b6da-202d46d82b6a",
+        "status" : "PENDING"
+      }, {
+        "id" : "dc03adcd-6be8-4563-b0ea-a0c4da921005",
+        "status" : "PENDING"
+      }, {
+        "id" : "07a937c8-2bbf-4011-bf48-35791a9a4a96",
+        "status" : "PENDING"
+      }, {
+        "id" : "ea0d0d85-bebf-433f-8a5f-826f2fa0fae4",
+        "status" : "PENDING"
+      } ],
+      "name" : "from:realDonaldTrump"
+    },
+    "806ad8cc-5cc5-41f7-80c7-1e1ade976509" : {
+      "ids" : [ {
+        "id" : "4a4dcebf-9f53-4cf9-a19f-5c01e0b2a7b9",
+        "status" : "PENDING"
+      }, {
+        "id" : "df3fa4e3-1a82-4982-8b04-40a41618ff55",
+        "status" : "PENDING"
+      }, {
+        "id" : "2e2dc628-157f-434d-8e02-661d8e7fde68",
+        "status" : "PENDING"
+      }, {
+        "id" : "bf377990-5195-4ef5-a01a-19fefec5c7a8",
+        "status" : "PENDING"
+      }, {
+        "id" : "6d632260-edcd-466b-809f-ea101ffbc53a",
+        "status" : "PENDING"
+      }, {
+        "id" : "968917de-a3c5-4578-bb3f-b8deeb03253e",
+        "status" : "PENDING"
+      }, {
+        "id" : "48fbc343-f378-416d-8208-0e107b6a786e",
+        "status" : "PENDING"
+      }, {
+        "id" : "09b10226-c2d2-4675-9669-3ec2aa0b1a56",
+        "status" : "PENDING"
+      }, {
+        "id" : "dd7d3551-ab8d-40bc-bc44-0b0f3985f502",
+        "status" : "PENDING"
+      }, {
+        "id" : "2ef11df3-7a16-4060-9d11-6ad641399768",
+        "status" : "PENDING"
+      }, {
+        "id" : "7dc0cd1d-7aaa-49d2-9e39-7bc4254ee7a2",
+        "status" : "PENDING"
+      }, {
+        "id" : "87ac7f5e-18b2-4386-a946-b9d6e350393f",
+        "status" : "PENDING"
+      }, {
+        "id" : "d26c42c3-a597-43e8-bbd2-98f7501a9498",
+        "status" : "PENDING"
+      }, {
+        "id" : "07413505-d49f-4eab-bc2b-93925dbe3f23",
+        "status" : "PENDING"
+      }, {
+        "id" : "b9cd2145-72e8-4cdd-bc0a-816f97d58ae8",
+        "status" : "PENDING"
+      }, {
+        "id" : "1c4284b1-a330-4063-9968-5741f3e6b789",
+        "status" : "PENDING"
+      }, {
+        "id" : "fbf0a888-74d0-4729-a2f0-91bea81b89cf",
+        "status" : "PENDING"
+      }, {
+        "id" : "5990621c-9c37-4c9a-9306-1607d0caf760",
+        "status" : "PENDING"
+      }, {
+        "id" : "bebb5faf-31f8-440f-b26a-5778f5e14c03",
+        "status" : "PENDING"
+      } ],
+      "name" : "GiletsJaunes"
+    },
+    "93c3760a-3aef-4c25-b781-7ea9f8ac0276" : {
+      "ids" : [ {
+        "id" : "816c663c-7087-474b-b2f9-6a1d6758d13d",
+        "status" : "PENDING"
+      }, {
+        "id" : "3f6253dc-0d1d-46ec-a882-efd26dc28081",
+        "status" : "PENDING"
+      }, {
+        "id" : "42b8c9b9-3621-4fa5-9bac-37f5a7149c16",
+        "status" : "PENDING"
+      }, {
+        "id" : "c6c9a130-9cf7-4bc9-ab53-ca85a176c231",
+        "status" : "PENDING"
+      }, {
+        "id" : "acfa17d7-5a3d-4bd9-9028-596865ef5138",
+        "status" : "PENDING"
+      }, {
+        "id" : "9378cef3-9516-4e5b-9a25-2574a8e84b3c",
+        "status" : "PENDING"
+      }, {
+        "id" : "8d61be70-c403-45be-87ca-975d8922b1d9",
+        "status" : "PENDING"
+      }, {
+        "id" : "5c32b856-9342-421f-9963-3e44023927e8",
+        "status" : "PENDING"
+      }, {
+        "id" : "d1b0653b-7c24-4e86-8ab2-b3cbfadf4a8f",
+        "status" : "PENDING"
+      }, {
+        "id" : "3052dee6-7633-477f-84e7-88ca97ee2f2c",
+        "status" : "PENDING"
+      }, {
+        "id" : "f6b07d31-e274-4717-8627-3449221a1474",
+        "status" : "PENDING"
+      }, {
+        "id" : "d84cf186-44db-42e3-a17f-058e86558886",
+        "status" : "PENDING"
+      }, {
+        "id" : "ac168598-99b2-4928-8c55-4fa8ba6910dd",
+        "status" : "PENDING"
+      }, {
+        "id" : "cd25b28f-eea6-4c9d-b97a-9bf0c156b812",
+        "status" : "PENDING"
+      }, {
+        "id" : "b064b600-d402-4422-b549-3342079e9b68",
+        "status" : "PENDING"
+      }, {
+        "id" : "b15cf4a8-d8e3-4fa2-81cf-d958d39b5152",
+        "status" : "PENDING"
+      }, {
+        "id" : "64571742-dba0-4b4e-96fa-29471d727d3c",
+        "status" : "PENDING"
+      }, {
+        "id" : "cee33114-2db4-4f08-964a-fd3020971ef4",
+        "status" : "PENDING"
+      }, {
+        "id" : "d9eb8881-c372-48fc-935d-74e61e29414f",
+        "status" : "PENDING"
+      }, {
+        "id" : "f90e34cb-921a-4fcb-878c-c00a4d9b5ff1",
+        "status" : "PENDING"
+      } ],
+      "name" : "HongKongProtests"
+    },
+    "c23f246c-756b-4494-940a-b720dcae7237" : {
+      "id" : "c23f246c-756b-4494-940a-b720dcae7237",
+      "ids" : [ {
+        "id" : "6dad08c9-24da-4bcc-b8cf-c90e3d0133a4",
+        "status" : "PENDING"
+      }, {
+        "id" : "cb28d29c-3d03-4f50-8ef1-cb1f944b4da0",
+        "status" : "PENDING"
+      }, {
+        "id" : "4582dcd6-1116-4f79-afd4-d7576a7ffd5a",
+        "status" : "PENDING"
+      }, {
+        "id" : "63138aa6-56fc-400c-aa47-d1353f5d30f3",
+        "status" : "PENDING"
+      }, {
+        "id" : "ccd29bca-5c27-400d-aa20-359038ef2058",
+        "status" : "PENDING"
+      }, {
+        "id" : "b851212f-0978-4757-91b8-cceb30e7d46f",
+        "status" : "PENDING"
+      }, {
+        "id" : "e6200c58-bb2c-494e-91d9-15df498a5af1",
+        "status" : "PENDING"
+      }, {
+        "id" : "b887fe89-ca6f-4932-98cd-f854419297e7",
+        "status" : "PENDING"
+      }, {
+        "id" : "3307adf9-4992-4805-850b-882fc94a223c",
+        "status" : "PENDING"
+      }, {
+        "id" : "7b5ac5c3-4ad6-460c-9d72-749d6b3bfba2",
+        "status" : "PENDING"
+      }, {
+        "id" : "75204c78-77bf-4101-82e3-5f6239d1d581",
+        "status" : "PENDING"
+      }, {
+        "id" : "18c536fb-965a-43ba-b3d8-821468653646",
+        "status" : "PENDING"
+      }, {
+        "id" : "e2daf913-0a7f-4a05-948f-b1422e2e3c6f",
+        "status" : "PENDING"
+      }, {
+        "id" : "00795207-485e-4290-b97c-a4947d657bdb",
+        "status" : "PENDING"
+      }, {
+        "id" : "7c82ae3a-c10c-41f2-a84f-13baaaa7710e",
+        "status" : "PENDING"
+      }, {
+        "id" : "318b5936-521c-414d-a023-b8adb4bf4c54",
+        "status" : "PENDING"
+      }, {
+        "id" : "56fca5f1-470a-44f5-95c7-39d477fcc8b9",
+        "status" : "PENDING"
+      }, {
+        "id" : "c7ecb6b0-ab5e-4239-947e-08eb927499eb",
+        "status" : "PENDING"
+      }, {
+        "id" : "fbeb7005-7e69-40ee-bb78-2aa39940f525",
+        "status" : "PENDING"
+      }, {
+        "id" : "add51756-23b0-4d7a-ae7e-12b64a2d069b",
+        "status" : "PENDING"
+      }, {
+        "id" : "abd18605-1c48-4e10-9678-036e85589b55",
+        "status" : "PENDING"
+      }, {
+        "id" : "a87411e3-f1ec-49b7-83bf-8aab80101500",
+        "status" : "PENDING"
+      }, {
+        "id" : "5ad03550-10ba-48e1-a033-860eb63ef2b6",
+        "status" : "PENDING"
+      }, {
+        "id" : "6df6f7f1-25b1-4448-918d-29e0706e7e24",
+        "status" : "PENDING"
+      }, {
+        "id" : "68d59df0-c1cf-4194-bbaa-1c9e8e70c059",
+        "status" : "PENDING"
+      }, {
+        "id" : "8b56d6bd-822e-4fcc-a29f-2cd199c3b09e",
+        "status" : "PENDING"
+      }, {
+        "id" : "6d5bf5c4-3f83-41d2-88e6-65af38564a15",
+        "status" : "PENDING"
+      }, {
+        "id" : "634b50f6-b8dc-4c5c-9da1-7dc963266b89",
+        "status" : "PENDING"
+      }, {
+        "id" : "f5ed2a6e-3bb1-4b5d-a7ff-5a18df1b00b3",
+        "status" : "PENDING"
+      }, {
+        "id" : "4dd4fb8f-4507-41df-bcd8-fc2113d4277d",
+        "status" : "PENDING"
+      }, {
+        "id" : "4f43551a-99d5-4c02-8685-912d10c09a10",
+        "status" : "PENDING"
+      }, {
+        "id" : "a6b3ce0a-51fe-4d68-934f-404a9a9f79f6",
+        "status" : "PENDING"
+      }, {
+        "id" : "d1986a06-6f91-4403-92fc-7826d13fbee7",
+        "status" : "PENDING"
+      }, {
+        "id" : "072e6c89-dbfe-4cea-9e23-eb05abba9ba6",
+        "status" : "PENDING"
+      }, {
+        "id" : "0debd460-683a-427f-a023-3fdffe76ff37",
+        "status" : "PENDING"
+      }, {
+        "id" : "44712828-be71-4044-b237-730d120217a0",
+        "status" : "PENDING"
+      }, {
+        "id" : "844f9ad6-091d-44e0-9cf6-b977f8f2f1ef",
+        "status" : "PENDING"
+      }, {
+        "id" : "59355642-454b-41eb-a50d-d6dc1d19a5ad",
+        "status" : "PENDING"
+      }, {
+        "id" : "938f23cd-92db-4dc1-be1d-204cd898c14a",
+        "status" : "PENDING"
+      }, {
+        "id" : "0780912b-4d71-43cc-a805-b88084bbed45",
+        "status" : "PENDING"
+      }, {
+        "id" : "392afcde-daac-4f0b-a8bf-aba61f30f882",
+        "status" : "PENDING"
+      }, {
+        "id" : "aff46bfa-8d53-4c6e-bab6-19c9946366a9",
+        "status" : "PENDING"
+      }, {
+        "id" : "1b8ebfbf-f1a7-428b-9098-2708c1d80870",
+        "status" : "PENDING"
+      }, {
+        "id" : "285d7f97-be74-43e9-acba-e8dd7525b172",
+        "status" : "PENDING"
+      }, {
+        "id" : "9e7c432b-4b70-446f-b5d8-1ce5399aa20e",
+        "status" : "PENDING"
+      }, {
+        "id" : "f6004d99-4219-4b1b-b196-d8ae87d218fd",
+        "status" : "PENDING"
+      }, {
+        "id" : "9e79bcfb-9456-4570-8b46-7a95c3832e74",
+        "status" : "PENDING"
+      }, {
+        "id" : "9a198027-210e-41b0-8a24-6067502dcd57",
+        "status" : "PENDING"
+      }, {
+        "id" : "e17e8cb0-d195-4665-a287-793a8a05f7c2",
+        "status" : "PENDING"
+      }, {
+        "id" : "bf551862-832f-4a04-bcaa-f711eeca9f1e",
+        "status" : "PENDING"
+      }, {
+        "id" : "9762ce4f-df4a-4a9f-80d5-5dbfbc85d9c8",
+        "status" : "PENDING"
+      }, {
+        "id" : "43c1e654-b2d9-46c2-8bf6-828b17cef155",
+        "status" : "PENDING"
+      }, {
+        "id" : "4f74f4d8-d8e2-4bbb-89e7-2e6807899690",
+        "status" : "PENDING"
+      }, {
+        "id" : "36767be3-9f03-4ae9-b22f-fd2cb012d3a0",
+        "status" : "PENDING"
+      }, {
+        "id" : "2721e0ac-c5cc-47e0-8590-e95cdb5773ae",
+        "status" : "PENDING"
+      }, {
+        "id" : "32f4ce0b-341e-42da-aa1a-dc6668ed466e",
+        "status" : "PENDING"
+      }, {
+        "id" : "939cb147-2bfb-4fe4-bd74-f2062f1d3d13",
+        "status" : "PENDING"
+      }, {
+        "id" : "20c48b84-0e82-4f42-85d5-ce46c0c7e099",
+        "status" : "PENDING"
+      }, {
+        "id" : "0253d196-86cd-4479-87cd-6032109e8bb0",
+        "status" : "PENDING"
+      }, {
+        "id" : "96bd53a9-987b-4ab8-8f31-55d6a33d7c64",
+        "status" : "PENDING"
+      }, {
+        "id" : "371ee4b4-ae29-421f-b5a1-6e694bf9479c",
+        "status" : "PENDING"
+      }, {
+        "id" : "fe34fd6e-01f7-428c-b535-57f4d0aa5604",
+        "status" : "PENDING"
+      }, {
+        "id" : "d9a8823e-24c2-4c20-8fd1-03d504202601",
+        "status" : "PENDING"
+      }, {
+        "id" : "9f9fbf06-faa6-4d9c-aa2f-6710659015bd",
+        "status" : "PENDING"
+      }, {
+        "id" : "0a358ac4-9935-464a-b57b-8c0143787a0d",
+        "status" : "PENDING"
+      }, {
+        "id" : "152b83c6-1718-44b2-99e0-0386fe21438d",
+        "status" : "PENDING"
+      }, {
+        "id" : "52c11f3d-5a1a-4a83-9b12-3236554c2310",
+        "status" : "PENDING"
+      }, {
+        "id" : "1c691e58-fde0-42fd-b5a1-3114a3b6bad9",
+        "status" : "PENDING"
+      }, {
+        "id" : "1afed370-4733-429a-9300-481b37ef9265",
+        "status" : "PENDING"
+      }, {
+        "id" : "475df4fb-1dc9-4413-b6b7-8a10af96b83d",
+        "status" : "PENDING"
+      }, {
+        "id" : "81d33506-04bb-476a-97e4-9268c29bc267",
+        "status" : "PENDING"
+      }, {
+        "id" : "3d9d39cc-5508-4f8b-9dcc-49f591b180bd",
+        "status" : "PENDING"
+      }, {
+        "id" : "6e356c99-2832-4ee0-bf28-650c44e569f9",
+        "status" : "PENDING"
+      }, {
+        "id" : "0da30873-27b0-42c7-8eff-8febf2dcac3d",
+        "status" : "PENDING"
+      }, {
+        "id" : "1788f734-f403-4d40-9f1d-9b5fb8f63cbe",
+        "status" : "PENDING"
+      }, {
+        "id" : "7d2a2903-c16b-4caa-86b7-ff617816ba25",
+        "status" : "PENDING"
+      }, {
+        "id" : "b2286918-9996-4631-b3fd-f50a906503a5",
+        "status" : "PENDING"
+      }, {
+        "id" : "ee6a99c9-3bcd-4d64-a581-14ac466fe43e",
+        "status" : "PENDING"
+      }, {
+        "id" : "38808d30-bf2d-4720-9961-f3f1658efd82",
+        "status" : "PENDING"
+      }, {
+        "id" : "009ed7cb-3d05-44cf-b643-7105599fd56e",
+        "status" : "PENDING"
+      }, {
+        "id" : "c3517042-67ba-4d2d-baad-08ed0f33f985",
+        "status" : "PENDING"
+      }, {
+        "id" : "b25bd22b-e006-4b5e-9e7e-48cb64de97e9",
+        "status" : "PENDING"
+      }, {
+        "id" : "fe64d456-b9ff-47d7-84bf-442ff431d09b",
+        "status" : "PENDING"
+      }, {
+        "id" : "0e050102-5f45-4a40-9cc6-11deeae60dec",
+        "status" : "PENDING"
+      }, {
+        "id" : "ca4f583d-6b97-42fa-ab9c-a27f67d085d6",
+        "status" : "PENDING"
+      }, {
+        "id" : "70a2f3a8-3be9-43f1-8e04-06d658c58443",
+        "status" : "PENDING"
+      }, {
+        "id" : "4ee05ce4-93aa-4254-81e5-34d7d0ce4f58",
+        "status" : "PENDING"
+      }, {
+        "id" : "100469a5-28e9-4a02-99a5-a056e52ab4a1",
+        "status" : "PENDING"
+      }, {
+        "id" : "7e3da70e-478f-401e-9776-6dc0e0c284d9",
+        "status" : "PENDING"
+      }, {
+        "id" : "16b92b79-ea1c-48ff-9da9-4c8507894643",
+        "status" : "PENDING"
+      }, {
+        "id" : "5a380c5d-f40e-4bff-a218-d444eb6c962d",
+        "status" : "PENDING"
+      }, {
+        "id" : "8f503519-0ba3-4cc3-bc2d-23f8953d959f",
+        "status" : "PENDING"
+      }, {
+        "id" : "2f41ba49-c382-4e61-b0f3-812a2b010b83",
+        "status" : "PENDING"
+      }, {
+        "id" : "9efa9aee-7eee-47a4-a9ab-2d5935dfa10e",
+        "status" : "PENDING"
+      }, {
+        "id" : "961457ba-2df2-4713-88dd-e8c2ce11de4f",
+        "status" : "PENDING"
+      }, {
+        "id" : "4bf60d7a-2554-4774-9822-4f479bd52c20",
+        "status" : "PENDING"
+      }, {
+        "id" : "6ea182e1-d81f-4d22-8bfd-4f8b2fcac0c5",
+        "status" : "PENDING"
+      }, {
+        "id" : "c0877535-10c5-4f05-9af8-0c719728f299",
+        "status" : "PENDING"
+      }, {
+        "id" : "323b93ae-f23b-4d99-841d-6ee24e26b3b8",
+        "status" : "PENDING"
+      }, {
+        "id" : "865a97c2-69b0-4d74-a009-44940828a58a",
+        "status" : "PENDING"
+      }, {
+        "id" : "d05e3794-a5d1-414c-ab9e-03d00e696ce2",
+        "status" : "PENDING"
+      }, {
+        "id" : "7edf9c1b-600d-495a-b402-e66a4228d64d",
+        "status" : "PENDING"
+      }, {
+        "id" : "4d22ded7-d48f-45e7-a97a-dea176932500",
+        "status" : "PENDING"
+      }, {
+        "id" : "4fd42fb5-6e8f-4f22-89d7-83720bbc202d",
+        "status" : "PENDING"
+      }, {
+        "id" : "0b858cb5-a77e-4e7a-8e1c-52768440e6ae",
+        "status" : "PENDING"
+      }, {
+        "id" : "964676ff-c952-4ca7-ae5f-871d1a151d91",
+        "status" : "PENDING"
+      }, {
+        "id" : "613d9196-8547-4464-880d-ff18beaeb8b3",
+        "status" : "PENDING"
+      }, {
+        "id" : "cf21395a-85f9-4125-8fb5-5bcc39c3a378",
+        "status" : "PENDING"
+      }, {
+        "id" : "cf560b5a-a06f-454e-bc41-96e6babd45ae",
+        "status" : "PENDING"
+      }, {
+        "id" : "67c16cfa-b658-48ff-b358-038c1e8a7ced",
+        "status" : "PENDING"
+      }, {
+        "id" : "34925ebc-694d-4c01-8fd0-1052953774a8",
+        "status" : "PENDING"
+      }, {
+        "id" : "860d95a3-ca24-4b2f-932e-4450cba2e655",
+        "status" : "PENDING"
+      } ],
+      "name" : "webapp"
+    },
+    "cd7d2338-a196-44f1-800c-ad1a08f2dc59" : {
+      "id" : "cd7d2338-a196-44f1-800c-ad1a08f2dc59",
+      "ids" : [ {
+        "id" : "aa2cdfd4-717a-4fdd-88ad-921e7a13615c",
+        "status" : "PENDING"
+      }, {
+        "id" : "73a4135c-b6c5-4ece-b6c1-8ac11a94b8b7",
+        "status" : "PENDING"
+      }, {
+        "id" : "2e17d493-5829-4deb-aa8c-47e7c20999d5",
+        "status" : "PENDING"
+      }, {
+        "id" : "d4404ce4-69d2-4794-b294-ee892271bff2",
+        "status" : "PENDING"
+      }, {
+        "id" : "3ce4998d-78b4-49ec-ae6e-8ba5c59f185c",
+        "status" : "PENDING"
+      }, {
+        "id" : "814fd96e-e198-4615-9d80-7b5e19e1abe5",
+        "status" : "PENDING"
+      }, {
+        "id" : "ea73fa32-55e2-44bb-bd4c-71664a53e530",
+        "status" : "PENDING"
+      }, {
+        "id" : "00c1982d-1888-43f0-b9fb-ea3ecdc5f24d",
+        "status" : "PENDING"
+      }, {
+        "id" : "98a65c88-bb9e-485b-9ae9-4cc72ed49bd6",
+        "status" : "PENDING"
+      }, {
+        "id" : "49165330-939c-44b5-b36e-921ab7399c9a",
+        "status" : "PENDING"
+      }, {
+        "id" : "d77a0e54-0f35-4f13-94a4-adb3fa98897d",
+        "status" : "PENDING"
+      }, {
+        "id" : "47d99d1b-5d92-4252-b720-9dd1a90f173e",
+        "status" : "PENDING"
+      }, {
+        "id" : "e5606e2d-47ba-4991-887b-a18c31b61421",
+        "status" : "PENDING"
+      }, {
+        "id" : "e9d8bbe2-6f48-471e-9230-9a0bcd70e7e3",
+        "status" : "PENDING"
+      }, {
+        "id" : "7480a9fa-e5e9-4cae-9f0a-ffb7313fda23",
+        "status" : "PENDING"
+      }, {
+        "id" : "5d4f7d9f-01eb-44bd-9fb4-2d1a7bb29ca2",
+        "status" : "PENDING"
+      }, {
+        "id" : "a389240f-c4c8-4dc2-bd30-06206018e92c",
+        "status" : "PENDING"
+      }, {
+        "id" : "1c65a7ea-01b2-40c6-b888-509e8aaa4a45",
+        "status" : "PENDING"
+      }, {
+        "id" : "03b8c85a-7492-4cff-a8d1-035ff6d27cbf",
+        "status" : "PENDING"
+      }, {
+        "id" : "3c8c2179-91a8-4db8-835b-f86ce75a100a",
+        "status" : "PENDING"
+      } ],
+      "name" : "from:cnn"
+    },
+    "e1783d34-03a8-49f4-88db-2a5994b1f4d6" : {
+      "id" : "e1783d34-03a8-49f4-88db-2a5994b1f4d6",
+      "ids" : [ {
+        "id" : "a520b7c9-ef80-4e5a-a6b3-bc20e36ecd5b",
+        "status" : "PENDING"
+      }, {
+        "id" : "588bc9fc-4f85-4997-9a1e-b262c61a4736",
+        "status" : "PENDING"
+      }, {
+        "id" : "7259a4c9-2452-4d9c-b67c-df8917707974",
+        "status" : "PENDING"
+      }, {
+        "id" : "9f48187c-2c6e-4eaa-911b-e9d3049bbe27",
+        "status" : "PENDING"
+      }, {
+        "id" : "547464bd-c9b3-45d7-b89d-25287d7affee",
+        "status" : "PENDING"
+      }, {
+        "id" : "291cca58-b005-47f7-ae45-df3d577b71bc",
+        "status" : "PENDING"
+      }, {
+        "id" : "f4e35da7-8d53-4bb2-b55e-91777db77308",
+        "status" : "PENDING"
+      }, {
+        "id" : "6ed85726-afe9-46b0-ac9f-137bce6dc4d5",
+        "status" : "PENDING"
+      }, {
+        "id" : "5130db6c-db96-4646-8728-d1e545bb7d01",
+        "status" : "PENDING"
+      }, {
+        "id" : "4b2e6b20-2d9b-412b-b44a-d6eec72007e5",
+        "status" : "PENDING"
+      }, {
+        "id" : "f49730a0-0993-41a7-bcc1-031421a7ea20",
+        "status" : "PENDING"
+      }, {
+        "id" : "ce894796-091e-4ab1-87a7-754654da4a81",
+        "status" : "PENDING"
+      }, {
+        "id" : "f5f13f6b-b708-4ce7-88a9-c917b5aff55e",
+        "status" : "PENDING"
+      }, {
+        "id" : "083f8e31-1488-409a-a159-8ae3b8deb277",
+        "status" : "PENDING"
+      }, {
+        "id" : "4549d659-448f-4ffd-968f-d09c6f7da1a0",
+        "status" : "PENDING"
+      }, {
+        "id" : "77975e6a-105e-4c3b-ad51-1f27cc4ca6bc",
+        "status" : "PENDING"
+      }, {
+        "id" : "b6bc6217-2f16-46dd-9e26-ec6918a13cb2",
+        "status" : "PENDING"
+      }, {
+        "id" : "f5bcfcb3-7922-4413-995f-0c4efe4e7894",
+        "status" : "PENDING"
+      }, {
+        "id" : "d1e46d2b-497e-40fb-87e4-244b3c6aa8e2",
+        "status" : "PENDING"
+      }, {
+        "id" : "5dcd4e94-3bf3-413e-aec1-ad684b5793c3",
+        "status" : "PENDING"
+      } ],
+      "name" : "from:SputnikInt"
+    }
+  },
+  "Projects" : {
+    "2b44eb0b-8774-4403-af3b-357b79a37fff" : {
+      "description" : "Vega Showcase visualizations to test this app.\nFirebase only project without elasticsearch server.",
+      "id" : "2b44eb0b-8774-4403-af3b-357b79a37fff",
+      "layoutName" : "Custom",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 6,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 6,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 6,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "16b87061-14e7-42e2-937e-cfb274f64501",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "Vega Showcase",
+      "visualizations" : [ "16b87061-14e7-42e2-937e-cfb274f64501", "9055df0b-f205-4260-bbee-5a801f14bda9" ]
+    },
+    "4f5691ea-6130-454d-a257-511a307d6c39" : {
+      "description" : "Twitter Profile of President of the USA",
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "4f5691ea-6130-454d-a257-511a307d6c39",
+      "index_tweets" : "tweets_realdonaldtrump",
+      "layoutName" : "Twitter User",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 8
+        }, {
+          "h" : 8,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 4
+        }, {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "from:realDonaldTrump",
+      "progress" : 100,
+      "visualizations" : [ "f3094f0b-4754-448c-8955-e8635e9e51c3", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "0078ef95-08d1-4296-b772-40e26c472b8e" ]
+    },
+    "806ad8cc-5cc5-41f7-80c7-1e1ade976509" : {
+      "description" : "Twitter Trends - Protests in France Gilets Jaunes",
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "806ad8cc-5cc5-41f7-80c7-1e1ade976509",
+      "index_tweets" : "tweets_giletsjaunes",
+      "layoutName" : "Custom",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 6
+        }, {
+          "h" : 9,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 8,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 2
+        }, {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "GiletsJaunes",
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    },
+    "93c3760a-3aef-4c25-b781-7ea9f8ac0276" : {
+      "description" : "Twitter trends - Protests in Hong Kong",
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "93c3760a-3aef-4c25-b781-7ea9f8ac0276",
+      "index_tweets" : "tweets_hongkongprotests",
+      "layoutName" : "Twitter Trend",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 2
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 8,
+          "y" : 6
+        }, {
+          "h" : 9,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "moved" : false,
+          "static" : false,
+          "w" : 6,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 8,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 2
+        }, {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "HongKongProtests",
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    },
+    "c23f246c-756b-4494-940a-b720dcae7237" : {
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "c23f246c-756b-4494-940a-b720dcae7237",
+      "index_tweets" : "tweets_webapp",
+      "name" : "webapp",
+      "progress" : 5.357142857142858
+    },
+    "cd7d2338-a196-44f1-800c-ad1a08f2dc59" : {
+      "description" : "Twitter Profile CNN",
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "cd7d2338-a196-44f1-800c-ad1a08f2dc59",
+      "index_tweets" : "tweets_cnn",
+      "layoutName" : "Twitter Media",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 4
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "moved" : false,
+          "static" : false,
+          "w" : 8,
+          "x" : 4,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 10
+        }, {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 8
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "from:CNN",
+      "progress" : 100,
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    },
+    "e1783d34-03a8-49f4-88db-2a5994b1f4d6" : {
+      "description" : "Twitter Profile of Sputnik International",
+      "elasticsearch" : "https://search-vedashboard-fm3cqg32fhgoacerc4hw4sxjeu.eu-central-1.es.amazonaws.com",
+      "id" : "e1783d34-03a8-49f4-88db-2a5994b1f4d6",
+      "index_tweets" : "tweets_sputnikint",
+      "layoutName" : "Twitter Trend",
+      "layouts" : {
+        "lg" : [ {
+          "h" : 8,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 10
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 4
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "moved" : false,
+          "static" : false,
+          "w" : 8,
+          "x" : 4,
+          "y" : 0
+        }, {
+          "h" : 8,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 4,
+          "y" : 10
+        }, {
+          "h" : 2,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "moved" : false,
+          "static" : false,
+          "w" : 12,
+          "x" : 0,
+          "y" : 8
+        } ],
+        "md" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "sm" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ],
+        "xs" : [ {
+          "h" : 4,
+          "i" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        }, {
+          "h" : 4,
+          "i" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+          "minH" : 2,
+          "minW" : 2,
+          "moved" : false,
+          "static" : false,
+          "w" : 4,
+          "x" : 0,
+          "y" : 0
+        } ]
+      },
+      "name" : "from:SputnikInt",
+      "progress" : 100,
+      "visualizations" : [ "0078ef95-08d1-4296-b772-40e26c472b8e", "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0", "a4ae03f1-290a-4817-bbaa-657ed4df6087", "c5ca9be4-827b-42bf-a8c4-71304aaacbb4", "cf8a613c-9552-49a2-8473-606ad7d5a0b6", "f3094f0b-4754-448c-8955-e8635e9e51c3" ]
+    }
+  },
+  "Visualizations" : {
+    "Twitter" : {
+      "0078ef95-08d1-4296-b772-40e26c472b8e" : {
+        "description" : "Twitter. Represents most shared medias url",
+        "esFilterQuery" : {
+          "script" : {
+            "script" : {
+              "lang" : "painless",
+              "params" : {
+                "value" : "value"
+              },
+              "source" : "boolean compare(Supplier s, def v) {return s.get() == v;}compare(() -> { def st = doc['tweet.raw'].value;\ndef ret = '';\n\nint start = st.indexOf('http');\nif(start > -1) {\nret = st.substring(start);\n}\nelse {\nstart = st.indexOf('www');\nif(start > -1) {ret = st.substring(start);}\nelse {start = st.indexOf('://');if(start > -1) {ret = st.substring(start);}}\n}\n\nint end = ret.indexOf(' ');\nif(end > -1){ret = ret.substring(0, end - 2);}\n\ndef dStart = ret.indexOf('://');\nif(dStart > -1){ret = ret.substring(dStart + 3);}\n\ndStart = ret.indexOf('www.');\nif(dStart > -1){ret = ret.substring(dStart + 4);}\n\n\ndef dEnd = ret.indexOf('/');\nif(dEnd > -1){ret = ret.substring(0, dEnd);}\n\nreturn ret; }, params.value);"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "medias" : {
+              "terms" : {
+                "exclude" : "\"\"|\"twitter.com\"",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "script" : {
+                  "lang" : "painless",
+                  "source" : "def st = doc['tweet.raw'].value;\ndef ret = '';\n\nint start = st.indexOf('http');\nif(start > -1) {\nret = st.substring(start);\n}\nelse {\nstart = st.indexOf('www');\nif(start > -1) {ret = st.substring(start);}\nelse {start = st.indexOf('://');if(start > -1) {ret = st.substring(start);}}\n}\n\nint end = ret.indexOf(' ');\nif(end > -1){ret = ret.substring(0, end - 2);}\n\ndef dStart = ret.indexOf('://');\nif(dStart > -1){ret = ret.substring(dStart + 3);}\n\ndStart = ret.indexOf('www.');\nif(dStart > -1){ret = ret.substring(dStart + 4);}\n\n\ndef dEnd = ret.indexOf('/');\nif(dEnd > -1){ret = ret.substring(0, dEnd);}\n\nreturn ret;"
+                },
+                "size" : 30,
+                "valueType" : "string"
+              }
+            }
+          }
+        },
+        "filterName" : "media",
+        "filterValuesPath" : [ "script.script.params.value" ],
+        "id" : "0078ef95-08d1-4296-b772-40e26c472b8e",
+        "name" : "Most shared Medias",
+        "responseDataPath" : "aggregations.medias.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/pie.png?alt=media&token=de5652cf-52cb-476d-916c-bf0e4e8c5b84",
+        "type" : "PieChartMedias",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "field" : "doc_count",
+              "sort" : true,
+              "type" : "pie"
+            }, {
+              "as" : "tooltip",
+              "expr" : "datum.key + ' ' + datum.doc_count",
+              "type" : "formula"
+            } ]
+          } ],
+          "height" : 350,
+          "legends" : [ {
+            "encode" : {
+              "symbols" : {
+                "update" : {
+                  "shape" : {
+                    "value" : "square"
+                  }
+                }
+              }
+            },
+            "fill" : "color",
+            "labelFontSize" : 16,
+            "title" : "Legend"
+          } ],
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "stroke" : {
+                  "value" : "#f00"
+                },
+                "tooltip" : {
+                  "signal" : "datum.tooltip"
+                }
+              },
+              "hover" : {
+                "fillOpacity" : [ {
+                  "value" : 0.8
+                } ],
+                "outerRadius" : {
+                  "signal" : "width / 1.9"
+                },
+                "strokeWidth" : {
+                  "value" : 1
+                }
+              },
+              "update" : {
+                "endAngle" : {
+                  "field" : "endAngle"
+                },
+                "fillOpacity" : [ {
+                  "value" : 1
+                } ],
+                "outerRadius" : {
+                  "signal" : "width / 2"
+                },
+                "startAngle" : {
+                  "field" : "startAngle"
+                },
+                "strokeWidth" : {
+                  "value" : 0
+                },
+                "x" : {
+                  "signal" : "width / 2"
+                },
+                "y" : {
+                  "signal" : "height / 2"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "arc"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : {
+              "scheme" : "category20"
+            },
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "arc:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 350
+        }
+      },
+      "16b87061-14e7-42e2-937e-cfb274f64501" : {
+        "description" : "Vega Showcase. World Map example.",
+        "id" : "16b87061-14e7-42e2-937e-cfb274f64501",
+        "name" : "Vega World Map example",
+        "paddingHorizontal" : 60,
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/worldmap.png?alt=media&token=4b130f8c-ff1a-4fee-9157-481345a568c4",
+        "type" : "WorldMap",
+        "vegaSpec" : {
+          "autosize" : "none",
+          "data" : [ {
+            "format" : {
+              "feature" : "countries",
+              "type" : "topojson"
+            },
+            "name" : "world",
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/world-110m.json"
+          }, {
+            "name" : "graticule",
+            "transform" : [ {
+              "step" : [ 15, 15 ],
+              "type" : "graticule"
+            } ]
+          } ],
+          "height" : 500,
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "stroke" : {
+                  "value" : "#ddd"
+                },
+                "strokeWidth" : {
+                  "value" : 1
+                }
+              }
+            },
+            "from" : {
+              "data" : "graticule"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#e5e8d3"
+                },
+                "stroke" : {
+                  "value" : "#bbb"
+                },
+                "strokeWidth" : {
+                  "value" : 0.5
+                }
+              }
+            },
+            "from" : {
+              "data" : "world"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          } ],
+          "projections" : [ {
+            "center" : [ 0, {
+              "signal" : "centerY"
+            } ],
+            "name" : "projection",
+            "rotate" : [ {
+              "signal" : "rotateX"
+            }, 0, 0 ],
+            "scale" : {
+              "signal" : "scale"
+            },
+            "translate" : [ {
+              "signal" : "tx"
+            }, {
+              "signal" : "ty"
+            } ],
+            "type" : "mercator"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "tx",
+            "update" : "width / 2"
+          }, {
+            "name" : "ty",
+            "update" : "height / 2"
+          }, {
+            "name" : "scale",
+            "on" : [ {
+              "events" : {
+                "consume" : true,
+                "type" : "wheel"
+              },
+              "update" : "clamp(scale * pow(1.0005, -event.deltaY * pow(16, event.deltaMode)), 150, 3000)"
+            } ],
+            "value" : 150
+          }, {
+            "name" : "angles",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "[rotateX, centerY]"
+            } ],
+            "value" : [ 0, 0 ]
+          }, {
+            "name" : "cloned",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "copy('projection')"
+            } ]
+          }, {
+            "name" : "start",
+            "on" : [ {
+              "events" : "mousedown",
+              "update" : "invert(cloned, xy())"
+            } ]
+          }, {
+            "name" : "drag",
+            "on" : [ {
+              "events" : "[mousedown, window:mouseup] > window:mousemove",
+              "update" : "invert(cloned, xy())"
+            } ]
+          }, {
+            "name" : "delta",
+            "on" : [ {
+              "events" : {
+                "signal" : "drag"
+              },
+              "update" : "[drag[0] - start[0], start[1] - drag[1]]"
+            } ]
+          }, {
+            "name" : "rotateX",
+            "on" : [ {
+              "events" : {
+                "signal" : "delta"
+              },
+              "update" : "angles[0] + delta[0]"
+            } ],
+            "value" : 0
+          }, {
+            "name" : "centerY",
+            "on" : [ {
+              "events" : {
+                "signal" : "delta"
+              },
+              "update" : "clamp(angles[1] + delta[1], -60, 60)"
+            } ],
+            "value" : 0
+          } ],
+          "width" : 900
+        }
+      },
+      "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0" : {
+        "description" : "Twitter. 30 most frequent words in the tweets.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "tweet" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "words" : {
+              "terms" : {
+                "field" : "tweet",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "size" : 30
+              }
+            }
+          }
+        },
+        "field" : "hashtags",
+        "filterName" : "word",
+        "filterValuesPath" : [ "match_phrase.tweet.query" ],
+        "id" : "5fbaa7ea-b1e4-486b-9fb1-402523ca00b0",
+        "name" : "Wordcloud of common Words",
+        "responseDataPath" : "aggregations.words.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/wordcloud.png?alt=media&token=37c431a2-4771-45b6-86ff-199b8797f4f4",
+        "type" : "Tweets WordCloud",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : true,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "fontSize" : {
+                "field" : "doc_count"
+              },
+              "fontSizeRange" : [ 16, 56 ],
+              "padding" : 4,
+              "size" : [ 600, 350 ],
+              "text" : {
+                "field" : "key"
+              },
+              "type" : "wordcloud"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fontWeight" : {
+                  "value" : "bold"
+                }
+              },
+              "update" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "alphabetic"
+                },
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "fontSize" : {
+                  "field" : "fontSize"
+                },
+                "fontWeight" : {
+                  "value" : "normal"
+                },
+                "text" : {
+                  "field" : "key"
+                },
+                "x" : {
+                  "field" : "x"
+                },
+                "y" : {
+                  "field" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : [ "#d5a928", "#652c90", "#939597" ],
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "text:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "text:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "text:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 600
+        }
+      },
+      "6b48bc81-5ea0-4b73-bcf3-08d49990092c" : {
+        "description" : "Vega Showcase. Extern Url Vega Source",
+        "id" : "6b48bc81-5ea0-4b73-bcf3-08d49990092c",
+        "name" : "Vega Top-K Plot",
+        "paddingHorizontal" : 60,
+        "type" : "Vega Top-K Plot",
+        "vegaSpec" : {
+          "autosize" : "fit",
+          "axes" : [ {
+            "format" : "$,d",
+            "orient" : "bottom",
+            "scale" : "x",
+            "tickCount" : 5
+          }, {
+            "orient" : "left",
+            "scale" : "y"
+          } ],
+          "data" : [ {
+            "name" : "directors",
+            "transform" : [ {
+              "expr" : "datum.Director != null && datum.Worldwide_Gross != null",
+              "type" : "filter"
+            }, {
+              "as" : [ "Gross" ],
+              "fields" : [ "Worldwide_Gross" ],
+              "groupby" : [ "Director" ],
+              "ops" : [ {
+                "signal" : "op"
+              } ],
+              "type" : "aggregate"
+            }, {
+              "as" : [ "rank" ],
+              "ops" : [ "row_number" ],
+              "sort" : {
+                "field" : "Gross",
+                "order" : "descending"
+              },
+              "type" : "window"
+            }, {
+              "expr" : "datum.rank <= k",
+              "type" : "filter"
+            } ],
+            "url" : "https://raw.githubusercontent.com/vega/vega/master/packages/vega/test/data/movies.json"
+          } ],
+          "height" : 410,
+          "marks" : [ {
+            "encode" : {
+              "update" : {
+                "height" : {
+                  "band" : 1,
+                  "scale" : "y"
+                },
+                "x" : {
+                  "scale" : "x",
+                  "value" : 0
+                },
+                "x2" : {
+                  "field" : "Gross",
+                  "scale" : "x"
+                },
+                "y" : {
+                  "field" : "Director",
+                  "scale" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "directors"
+            },
+            "type" : "rect"
+          } ],
+          "padding" : 5,
+          "scales" : [ {
+            "domain" : {
+              "data" : "directors",
+              "field" : "Gross"
+            },
+            "name" : "x",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "directors",
+              "field" : "Director",
+              "sort" : {
+                "field" : "Gross",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "y",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 30,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "bind" : {
+              "input" : "select",
+              "options" : [ "average", "median", "sum" ]
+            },
+            "name" : "op",
+            "value" : "average"
+          }, {
+            "name" : "label",
+            "value" : {
+              "average" : "Average",
+              "median" : "Median",
+              "sum" : "Total"
+            }
+          } ],
+          "title" : {
+            "anchor" : "start",
+            "frame" : "group",
+            "text" : {
+              "signal" : "'Top Directors by ' + label[op] + ' Worldwide Gross'"
+            }
+          },
+          "width" : 500
+        }
+      },
+      "9055df0b-f205-4260-bbee-5a801f14bda9" : {
+        "description" : "Vega Showcase. US Unemployment Map example.",
+        "id" : "9055df0b-f205-4260-bbee-5a801f14bda9",
+        "name" : "Vega US Unemployment Map example",
+        "paddingHorizontal" : 60,
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/usmap.png?alt=media&token=0f2df041-171d-4aca-8112-f2520c4eaa53",
+        "type" : "Map-US",
+        "vegaSpec" : {
+          "autosize" : "none",
+          "data" : [ {
+            "format" : {
+              "delimiter" : "\t",
+              "parse" : "auto",
+              "type" : "tsv"
+            },
+            "name" : "unemp",
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/unemployment.tsv"
+          }, {
+            "format" : {
+              "feature" : "counties",
+              "type" : "topojson"
+            },
+            "name" : "counties",
+            "transform" : [ {
+              "fields" : [ "id" ],
+              "from" : "unemp",
+              "key" : "id",
+              "type" : "lookup",
+              "values" : [ "rate" ]
+            }, {
+              "expr" : "datum.rate != null",
+              "type" : "filter"
+            } ],
+            "url" : "https://raw.githubusercontent.com/vega/vega-datasets/master/data/us-10m.json"
+          } ],
+          "height" : 500,
+          "legends" : [ {
+            "fill" : "color",
+            "format" : "0.1%",
+            "orient" : "bottom-right",
+            "title" : "Unemployment"
+          } ],
+          "marks" : [ {
+            "encode" : {
+              "enter" : {
+                "tooltip" : {
+                  "signal" : "format(datum.rate, '0.1%')"
+                }
+              },
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "field" : "rate",
+                  "scale" : "color"
+                }
+              }
+            },
+            "from" : {
+              "data" : "counties"
+            },
+            "transform" : [ {
+              "projection" : "projection",
+              "type" : "geoshape"
+            } ],
+            "type" : "shape"
+          } ],
+          "projections" : [ {
+            "name" : "projection",
+            "type" : "albersUsa"
+          } ],
+          "scales" : [ {
+            "domain" : [ 0, 0.15 ],
+            "name" : "color",
+            "range" : {
+              "count" : 7,
+              "scheme" : "blues"
+            },
+            "type" : "quantize"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "width" : 960
+        }
+      },
+      "a4ae03f1-290a-4817-bbaa-657ed4df6087" : {
+        "description" : "Twitter. 30 most frequent hashtags.",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "hashtags" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "words" : {
+              "terms" : {
+                "field" : "hashtags",
+                "order" : {
+                  "_count" : "desc"
+                },
+                "size" : 30
+              }
+            }
+          }
+        },
+        "filterName" : "hashtag",
+        "filterValuesPath" : [ "match_phrase.hashtags.query" ],
+        "id" : "a4ae03f1-290a-4817-bbaa-657ed4df6087",
+        "name" : "Wordcloud of Hashtags",
+        "responseDataPath" : "aggregations.words.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/wordcloud.png?alt=media&token=37c431a2-4771-45b6-86ff-199b8797f4f4",
+        "type" : "Hashtags WordCloud",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : true,
+            "type" : "fit"
+          },
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "fontSize" : {
+                "field" : "doc_count"
+              },
+              "fontSizeRange" : [ 16, 56 ],
+              "padding" : 4,
+              "size" : [ 600, 350 ],
+              "text" : {
+                "field" : "key"
+              },
+              "type" : "wordcloud"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fontWeight" : {
+                  "value" : "bold"
+                }
+              },
+              "update" : {
+                "align" : {
+                  "value" : "center"
+                },
+                "baseline" : {
+                  "value" : "alphabetic"
+                },
+                "fill" : {
+                  "field" : "key",
+                  "scale" : "color"
+                },
+                "fontSize" : {
+                  "field" : "fontSize"
+                },
+                "fontWeight" : {
+                  "value" : "normal"
+                },
+                "text" : {
+                  "field" : "key"
+                },
+                "x" : {
+                  "field" : "x"
+                },
+                "y" : {
+                  "field" : "y"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 20,
+            "left" : 20,
+            "right" : 20,
+            "top" : 10
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "key"
+            },
+            "name" : "color",
+            "range" : [ "#d5a928", "#652c90", "#939597" ],
+            "type" : "ordinal"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "name" : "click",
+            "on" : [ {
+              "events" : "text:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "text:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "text:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 600
+        }
+      },
+      "c5ca9be4-827b-42bf-a8c4-71304aaacbb4" : {
+        "description" : "Twitter. Shingles/Frequent phrases between 2-5 words in tweets content",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "analyzer_shingle" : {
+              "terms" : {
+                "field" : "tweet",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "c5ca9be4-827b-42bf-a8c4-71304aaacbb4",
+        "name" : "Frequent phrases in tweets",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.analyzer_shingle.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
+        "type" : "BarChart",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "axes" : [ {
+            "labelFontSize" : 12,
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "labelFontSize" : 12,
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "values" : [ {
+              "doc_count" : 28,
+              "key" : "A"
+            }, {
+              "doc_count" : 55,
+              "key" : "B"
+            }, {
+              "doc_count" : 43,
+              "key" : "C"
+            }, {
+              "doc_count" : 91,
+              "key" : "D"
+            }, {
+              "doc_count" : 81,
+              "key" : "E"
+            }, {
+              "doc_count" : 53,
+              "key" : "F"
+            }, {
+              "doc_count" : 19,
+              "key" : "G"
+            }, {
+              "doc_count" : 87,
+              "key" : "H"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                },
+                "height" : {
+                  "band" : 1,
+                  "scale" : "yscale"
+                },
+                "tooltip" : {
+                  "signal" : "{\"User\": datum.key, \"Tweets\": datum.doc_count}"
+                },
+                "x" : {
+                  "scale" : "xscale",
+                  "value" : 0
+                },
+                "x2" : {
+                  "field" : "doc_count",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "key",
+                  "scale" : "yscale"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "baseline" : {
+                  "value" : "middle"
+                },
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0
+                }, {
+                  "value" : 1
+                } ],
+                "fontSize" : {
+                  "value" : 16
+                },
+                "fontWeight" : {
+                  "value" : "bold"
+                },
+                "text" : {
+                  "signal" : "tooltip.doc_count"
+                },
+                "x" : {
+                  "band" : 1,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.doc_count"
+                },
+                "y" : {
+                  "offset" : 8,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.key"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 2,
+            "left" : 20,
+            "right" : 10,
+            "top" : 5
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "doc_count"
+            },
+            "name" : "xscale",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "key",
+              "sort" : {
+                "field" : "doc_count",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "yscale",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 50,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "click",
+            "on" : [ {
+              "events" : "rect:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "cf8a613c-9552-49a2-8473-606ad7d5a0b6" : {
+        "description" : "Twitter. Most active profiles by tweets count",
+        "esFilterQuery" : {
+          "match_phrase" : {
+            "username" : {
+              "query" : "value"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "users" : {
+              "terms" : {
+                "field" : "username",
+                "size" : 50
+              }
+            }
+          }
+        },
+        "filterName" : "username",
+        "filterValuesPath" : [ "match_phrase.username.query" ],
+        "id" : "cf8a613c-9552-49a2-8473-606ad7d5a0b6",
+        "name" : "Most Involved Profiles",
+        "paddingHorizontal" : 60,
+        "responseDataPath" : "aggregations.users.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/bar.png?alt=media&token=80df63d7-233d-4529-83d9-2ca53c0d2a99",
+        "type" : "BarChartUsers",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "resize" : false,
+            "type" : "fit"
+          },
+          "axes" : [ {
+            "labelFontSize" : 12,
+            "orient" : "bottom",
+            "scale" : "xscale"
+          }, {
+            "labelFontSize" : 12,
+            "orient" : "left",
+            "scale" : "yscale"
+          } ],
+          "data" : [ {
+            "name" : "table",
+            "transform" : [ {
+              "as" : [ "rank" ],
+              "ops" : [ "row_number" ],
+              "sort" : {
+                "field" : "doc_count",
+                "order" : "descending"
+              },
+              "type" : "window"
+            }, {
+              "expr" : "datum.rank <= k",
+              "type" : "filter"
+            } ]
+          } ],
+          "height" : 400,
+          "marks" : [ {
+            "encode" : {
+              "hover" : {
+                "fill" : {
+                  "value" : "red"
+                }
+              },
+              "update" : {
+                "fill" : {
+                  "value" : "steelblue"
+                },
+                "height" : {
+                  "band" : 1,
+                  "scale" : "yscale"
+                },
+                "tooltip" : {
+                  "signal" : "{\"User\": datum.key, \"Tweets\": datum.doc_count}"
+                },
+                "x" : {
+                  "scale" : "xscale",
+                  "value" : 0.1
+                },
+                "x2" : {
+                  "field" : "doc_count",
+                  "scale" : "xscale"
+                },
+                "y" : {
+                  "field" : "key",
+                  "scale" : "yscale"
+                }
+              }
+            },
+            "from" : {
+              "data" : "table"
+            },
+            "type" : "rect"
+          }, {
+            "encode" : {
+              "enter" : {
+                "fill" : {
+                  "value" : "#333"
+                }
+              },
+              "update" : {
+                "baseline" : {
+                  "value" : "middle"
+                },
+                "fillOpacity" : [ {
+                  "test" : "datum === tooltip",
+                  "value" : 0.1
+                }, {
+                  "value" : 1
+                } ],
+                "fontSize" : {
+                  "value" : 16
+                },
+                "fontWeight" : {
+                  "value" : "bold"
+                },
+                "text" : {
+                  "signal" : "tooltip.doc_count"
+                },
+                "x" : {
+                  "band" : 1,
+                  "scale" : "xscale",
+                  "signal" : "tooltip.doc_count"
+                },
+                "y" : {
+                  "offset" : 8,
+                  "scale" : "yscale",
+                  "signal" : "tooltip.key"
+                }
+              }
+            },
+            "type" : "text"
+          } ],
+          "padding" : {
+            "bottom" : 2,
+            "left" : 20,
+            "right" : 10,
+            "top" : 5
+          },
+          "scales" : [ {
+            "domain" : {
+              "data" : "table",
+              "field" : "doc_count"
+            },
+            "name" : "xscale",
+            "nice" : true,
+            "range" : "width",
+            "type" : "linear"
+          }, {
+            "domain" : {
+              "data" : "table",
+              "field" : "key",
+              "sort" : {
+                "field" : "doc_count",
+                "op" : "max",
+                "order" : "descending"
+              }
+            },
+            "name" : "yscale",
+            "padding" : 0.1,
+            "range" : "height",
+            "type" : "band"
+          } ],
+          "schema" : "https://vega.github.io/schema/vega/v5.json",
+          "signals" : [ {
+            "bind" : {
+              "input" : "range",
+              "max" : 50,
+              "min" : 10,
+              "step" : 1
+            },
+            "name" : "k",
+            "value" : 20
+          }, {
+            "name" : "tooltip",
+            "on" : [ {
+              "events" : "rect:mouseover",
+              "update" : "datum"
+            }, {
+              "events" : "rect:mouseout",
+              "update" : "{}"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          }, {
+            "name" : "click",
+            "on" : [ {
+              "events" : "rect:click",
+              "update" : "datum"
+            } ],
+            "value" : {
+              "empty" : "empty"
+            }
+          } ],
+          "width" : 400
+        }
+      },
+      "f3094f0b-4754-448c-8955-e8635e9e51c3" : {
+        "description" : "Use this chart for filtering date. It will not respond to filters. Should be static item in layout to prevend drop&drag.",
+        "esFilterQuery" : {
+          "range" : {
+            "date" : {
+              "format" : "epoch_millis",
+              "gte" : "fromvalue",
+              "lt" : "tovalue"
+            }
+          }
+        },
+        "esQueryBody" : {
+          "aggs" : {
+            "tweets" : {
+              "date_histogram" : {
+                "field" : "date",
+                "interval" : "1d",
+                "min_doc_count" : 1,
+                "time_zone" : "Europe/Berlin"
+              }
+            }
+          }
+        },
+        "filterName" : "daterange",
+        "filterValuesPath" : [ "range.date.gte", "range.date.lt" ],
+        "id" : "f3094f0b-4754-448c-8955-e8635e9e51c3",
+        "ignoreFilters" : true,
+        "isVegaLite" : true,
+        "name" : "Filter for date",
+        "responseDataPath" : "aggregations.tweets.buckets",
+        "thumbnail" : "https://firebasestorage.googleapis.com/v0/b/vtanalytics-2c894.appspot.com/o/datefilter.png?alt=media&token=45851d45-ed95-4f44-ba8d-4402877b4545",
+        "type" : "DatetimeChart",
+        "vegaSpec" : {
+          "autosize" : {
+            "contains" : "padding",
+            "type" : "fit"
+          },
+          "data" : {
+            "name" : "table",
+            "values" : [ {
+              "doc_count" : 123,
+              "key_as_string" : "2019-01-01"
+            }, {
+              "doc_count" : 50,
+              "key_as_string" : "2019-01-02"
+            }, {
+              "doc_count" : 89,
+              "key_as_string" : "2019-01-03"
+            } ]
+          },
+          "encoding" : {
+            "x" : {
+              "field" : "key_as_string",
+              "timeUnit" : "yearmonthdate",
+              "type" : "temporal"
+            },
+            "y" : {
+              "axis" : {
+                "grid" : true,
+                "tickCount" : 3
+              },
+              "field" : "doc_count",
+              "type" : "quantitative"
+            }
+          },
+          "height" : 300,
+          "mark" : "area",
+          "padding" : 20,
+          "schema" : "https://vega.github.io/schema/vega-lite/v3.json",
+          "selection" : {
+            "click" : {
+              "encodings" : [ "x" ],
+              "type" : "interval"
+            }
+          },
+          "width" : 500
+        }
+      }
+    }
+  }
+}

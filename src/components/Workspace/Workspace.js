@@ -27,6 +27,11 @@ import {
   selectIsResizable,
 } from '../../redux/reducers/ui-workspace';
 import {
+  disableEditMode,
+  enableEditMode,
+} from '../../redux/actions/ui-workspace';
+
+import {
   // selectWorkspaceById,
   selectWorkspaceProjectId,
   selectWorkspaceLayoutName,
@@ -124,9 +129,9 @@ class Workspace extends React.Component {
     projectId: undefined,
     workspaceId: undefined,
     projectName: undefined,
-    editMode: false,
-    editIsResizable: false,
-    editIsDraggable: false,
+    editMode: true,
+    editIsResizable: true,
+    editIsDraggable: true,
   };
 
   static propTypes = {
@@ -159,7 +164,7 @@ class Workspace extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      showVisualizations: false,
+      showVisualizations: true,
       showQuickView: false,
     };
   }
@@ -174,6 +179,12 @@ class Workspace extends React.Component {
     // console.log(this.props);
     // setTimeout(() => {
     //   this.setState({ showVisualizations: true });
+    // }, 0);
+    // setTimeout(() => {
+    //   dispatch(enableEditMode());
+    //   setTimeout(() => {
+    //     dispatch(disableEditMode());
+    //   }, 1);
     // }, 0);
 
     if (!loaded) {
@@ -210,6 +221,8 @@ class Workspace extends React.Component {
     //   dispatch(invalidateVisualizationsDataByWorkspaceId(workspaceId));
     //   return true;
     // }
+    // console.log(showVisualizations);
+    // console.log(nextState.showVisualizations);
     // console.log(loaded);
     // console.log(nextProps.loaded);
     if (
@@ -266,6 +279,14 @@ class Workspace extends React.Component {
     // project.layouts = layouts;
     // this.setState({ layouts });
     dispatch(changeLayouts(workspaceId, layouts));
+    // setTimeout(() => {
+    //   console.log('set showVisualizations false');
+    //   this.setState({ showVisualizations: false });
+    //   setTimeout(() => {
+    //     console.log('set showVisualizations true');
+    //     this.setState({ showVisualizations: true });
+    //   }, 3000);
+    // }, 3000);
   }
 
   dispatchAddFilter = (filter) => {
@@ -286,11 +307,11 @@ class Workspace extends React.Component {
   render() {
     const {
       showQuickView,
-    //   // filters,
-    //   // project,
-    //   showVisualizations,
+      // filters,
+      // project,
+      showVisualizations,
     } = this.state;
-    const showVisualizations = true;
+    // const showVisualizations = true;
     const {
       filters,
       visualizations,
@@ -304,27 +325,13 @@ class Workspace extends React.Component {
       esIndex,
       loaded,
     } = this.props;
-
     // console.log('render');
     return (
       <GuestLayout history={history}>
-        <Quickview isActive={showQuickView} />
+        <Quickview isActive={showQuickView} onClose={this.toggleQuickView} />
         <ChangeLayoutModal />
         <SaveLayoutModal />
         <AddVisualModal history={history} />
-        {/* <div className="tabs">
-          <ul>
-            <li className="is-active"><a>Pictures</a></li>
-            <li><a>Music</a></li>
-            <li><a>Videos</a></li>
-            <li><a>Documents</a></li>
-            <li><a>Documents</a></li>
-            <li><a>Documents</a></li>
-            <li><a>Documents</a></li>
-            <li><a>Documents</a></li>
-            <li><a>Documents</a></li>
-          </ul>
-        </div> */}
         <Toolbar
           workspaceId={workspaceId}
           onSaveToServer={this.onLayoutSaveToServer}
@@ -351,6 +358,7 @@ class Workspace extends React.Component {
                   lg: 12, md: 10, sm: 6, xs: 4, xxs: 2,
                 }}
                 rowHeight={80}
+                margin={[10, 10]}
                 layouts={layouts}
               >
                 {visualizations.map(viz => (
