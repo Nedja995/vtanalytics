@@ -161,7 +161,7 @@ class EditorDatasourceModal extends Component {
                   Index
                   <div className="control">
                     <input
-                      defaultValue="tweets_cnn"
+                      defaultValue="tweets_webapp"
                       id="elasticsearchIndex"
                       name="elasticsearchIndex"
                       className={`input ${error === 'elasticsearchIndex' ? 'is-danger' : ''}`}

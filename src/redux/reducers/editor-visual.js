@@ -23,7 +23,7 @@ const initialState = {
   isFetching: false,
   isActiveSaveModal: false,
   isActiveDatasourceModal: false,
-  elasticsearchEnabled: false,
+  elasticsearchEnabled: true,
   esIndex: '',
   elasticsearch: '',
 };

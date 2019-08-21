@@ -26,9 +26,9 @@ const initialState = {
   showSaveLayoutModal: false,
   showChangeLayoutModal: false,
   errorMessage: '',
-  editMode: false,
-  editIsDraggable: false,
-  editIsResizable: false,
+  editMode: true,
+  editIsDraggable: true,
+  editIsResizable: true,
 };
 
 export const reducer = (state = initialState, action) => {

@@ -1,4 +1,4 @@
-self.paw__env={"PAW_CACHE":"false","PAW_VERBOSE":"false","PAW_ENV":"production","PAW_CONFIG_PATH":"/home/vinca/__PROJECTS/vtanalytics/prod-pawconfig.json","PAW_HOT":"false"};importScripts("/precache-manifest.cfa753efcb5b74e7521a5f28984b4f0f.js", "https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
+self.paw__env={"PAW_CACHE":"false","PAW_VERBOSE":"false","PAW_ENV":"production","PAW_CONFIG_PATH":"/home/vinca/__PROJECTS/vtanalytics/prod-pawconfig.json","PAW_HOT":"false"};importScripts("/precache-manifest.5e068f9a517044fb43fd13334d44ac1b.js", "https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 // eslint-disable-next-line
 const serviceWorker = self;
@@ -73,4 +73,4 @@ serviceWorker.workbox.routing.setDefaultHandler(({ event }) => {
 // eslint-disable-next-line
 serviceWorker.workbox.precaching.precacheAndRoute(serviceWorker.__precacheManifest);
 
-;self.paw__offline_assets = ["/css/4140ee3313492931c254.css","/js/4140ee3313492931c254.js","/css/1dd762f73ddeb88f9362.css","/js/1dd762f73ddeb88f9362.js"];self.paw__injected_variables = {"workboxDebug":true,"port":"80","host":"0.0.0.0","appRootUrl":"","cdnUrl":"","serverSideRender":true,"serviceWorker":true,"singlePageApplication":false,"asyncCSS":true,"polyfill":"cdn","clientRootElementId":"app","hstsEnabled":true,"hstsmaxAge":31536000,"hstsIncludeSubDomains":true,"hstsPreload":false,"noJS":false,"react":"cdn","resourcesBaseUrl":"/"};
+;self.paw__offline_assets = ["/css/409e78a5f697ea3cb91b.css","/js/409e78a5f697ea3cb91b.js","/css/1dd762f73ddeb88f9362.css","/js/1dd762f73ddeb88f9362.js"];self.paw__injected_variables = {"workboxDebug":true,"port":"80","host":"0.0.0.0","appRootUrl":"","cdnUrl":"","serverSideRender":true,"serviceWorker":true,"singlePageApplication":false,"asyncCSS":true,"polyfill":"cdn","clientRootElementId":"app","hstsEnabled":true,"hstsmaxAge":31536000,"hstsIncludeSubDomains":true,"hstsPreload":false,"noJS":false,"react":"cdn","resourcesBaseUrl":"/"};
